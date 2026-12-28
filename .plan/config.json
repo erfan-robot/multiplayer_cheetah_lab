@@ -13,7 +13,7 @@
   "properties": {},
   "createdAt": "2026-12-28T17:20:39.551Z",
   "checks": {
-    "quick": "deno task test:runner && deno task plan validate",
-    "full": "deno task test"
+    "quick": "deno task test:architecture && deno task test:runner && deno task plan validate",
+    "full": "deno task test:architecture && deno task test"
   }
 }

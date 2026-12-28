@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdfa-d8ae-7d9a-b187-95127cd3f5c6",
+  "number": 13,
+  "title": "Group Cheetah lab by cohesive, copyable feature modules",
+  "kind": "feature",
+  "description": "Own isolated branch. Move all 19 existing project source/scene/resource files and adjacent Godot UID files into lab composition, networking, interaction, player and simulation modules. Rewrite real paths and test/build references, preserve behavior and native API. Expand deterministic architecture exporter and enforce expected module DAG; show dependent feature folders for copying. No vendor changes, no physics draft merge or deployment.",
+  "status": "done",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Erfan wants stable cross-project folder boundaries based on dependencies rather than asset type.",
+  "acceptance": [
+    {
+      "text": "All 19 project artifacts moved exactly once",
+      "met": true
+    },
+    {
+      "text": "UID and non-path code identity preserved, no obsolete live resource references",
+      "met": true
+    },
+    {
+      "text": "Static graph uses five feature folders and no cycles, validates module import boundaries, shows direct/transitive module dependencies",
+      "met": true
+    },
+    {
+      "text": "Original Solo/status/visual tests and all five host-client profiles pass identical strict checks with no vendor modification",
+      "met": true
+    },
+    {
+      "text": "Deno architecture tests and PR workflow pass, document migration mapping and limitations",
+      "met": true
+    }
+  ],
+  "files": [
+    "modules",
+    "lab",
+    "project.godot",
+    "tests/build.gd",
+    "tests/probe.gd",
+    "tools/architecture.ts",
+    "tools/architecture.test.ts",
+    "deno.json",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T18:47:43.022Z",
+  "updatedAt": "2026-12-28T18:58:33.914Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Feature-first branch complete, source/UID identity and exact graph equivalence proven, new policy validates the five-module DAG. Native full test passed, branch CI verified; no merge into main.",
+    "verifiedBy": "deno task test PASS 50.049s, 3 unit/status/visual/solo and five equal paired hashes; architecture checks and PR CI 52363350224/52363350213 successful, head59bcf6047e86cff38effef439888134d5deae49b."
+  },
+  "completedAt": "2026-12-28T18:58:33.914Z"
+}

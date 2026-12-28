@@ -4,12 +4,20 @@ on:
     branches: [main]
     paths:
       - 'tests/**'
+      - 'modules/**'
+      - 'lab/**'
+      - 'tools/architecture*.ts'
+      - 'project.godot'
       - 'deno.json'
       - 'tools/plantool'
       - '.github/workflows/deno-check.yml'
   pull_request:
     paths:
       - 'tests/**'
+      - 'modules/**'
+      - 'lab/**'
+      - 'tools/architecture*.ts'
+      - 'project.godot'
       - 'deno.json'
       - 'tools/plantool'
       - '.github/workflows/deno-check.yml'
@@ -28,6 +36,7 @@ jobs:
         with:
           deno-version: v2.9.10
       - run: deno task test:runner
+      - run: deno task test:architecture
       - run: deno task plan validate
       # The verified native Godot/purr integration suite remains a local gate.
       # This lightweight job does not download or execute the native toolchain.

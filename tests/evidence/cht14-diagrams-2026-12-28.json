@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-14",
+  "sourceGraph": {
+    "moduleNodes": 5,
+    "moduleEdges": 6,
+    "fileNodes": 19,
+    "fileEdges": 31
+  },
+  "architectureTestsPassed": 4,
+  "repeatIdentical": true,
+  "architectureArtifactHashes": {
+    "architecture.html": "6328303c27f39de177e2d5a6b5dd4997d15962c0abf9ad0d4d812fa0cda41370",
+    "architecture.svg": "04b9691d6018ca6a945be5bdf12817593cb0a018aba49516f0d32074f5253efe",
+    "modules.puml": "88bd811c382f11c53856e1103c6af4de05a7a2247fcbeedec3de234ea9a7f82b",
+    "files.puml": "0c50601fdcf31d1928e09231cfa37ed369e9522cafcf49e5bba8f21e20ed2a12"
+  },
+  "plantumlLocalRender": {
+    "version": "1.2026.10",
+    "views": "modules and files",
+    "successful": true,
+    "securityProfile": "SANDBOX",
+    "jarSha256": "71972b58fe9208a78bbed614c806042b8404ca5f24022581d986bd9a1cc9463e"
+  },
+  "svgXmlParsed": true,
+  "svgVisualInspection": "PNG exported and visually inspected",
+  "publicArtifactNames": [
+    ".nojekyll",
+    "architecture.html",
+    "architecture.svg",
+    "files.puml",
+    "index.html",
+    "modules.puml"
+  ],
+  "limits": "Architecture HTML/SVG/PlantUML source deterministic for identical graph and revision; roadmap metadata may have a build timestamp. Only static scoped references, not runtime sequence/state/call graphs. No PlantUML runtime dependency or external service in Pages pipeline. Local render is build-time verification only."
+}

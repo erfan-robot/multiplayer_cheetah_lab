@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdfe-d4c8-71bd-a99e-fd0fbe5f8034",
+  "ticketId": "01a2bdfa-d8ae-7d9a-b187-95127cd3f5c6",
+  "body": "19 artifacts + 13 byte-identical UID sidecars relocated; all source bytes equivalent after declared path substitution, vendor/submodule unchanged. Graph exact same 31 file edges mapped; 8→5 modules, 26→19 cross-file refs, 18→6 module edges, 4→0 cyclic modules. Strict architecture 3 tests and actual DAG check green, full native suite 50.049s, 3 runner tests and all 5 paired equal confirmed hashes. Await PR CI before done. Evidence tests/evidence/cht13-module-refactor-2026-12-28.json.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T18:52:04.168Z"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be00-51c9-7da2-a348-707ea1f375c7",
+  "number": 14,
+  "title": "Generate dependency diagrams and PlantUML from source graph",
+  "kind": "feature",
+  "description": "Generate a responsive SVG module DAG, clickable module nodes and two downloadable PlantUML source views (module and file/class references) from the existing static graph. No remote rendering, Java or browser dependency for SVG. Extend strict public output allowlist and tests. No speculative sequence diagrams or full class call graph.",
+  "status": "done",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Erfan wants multiple visual architecture views generated from the same deterministic graph, without manually maintaining diagrams.",
+  "acceptance": [
+    {
+      "text": "SVG diagram deterministic and uses exact static module nodes and edges with directional arrows",
+      "met": true
+    },
+    {
+      "text": "PlantUML module and file/class views serialize all actual nodes and references deterministically, no private source or unsafe directives",
+      "met": true
+    },
+    {
+      "text": "Existing architecture cards and roadmap remain intact, generated artifact allowlist and Deno tests pass",
+      "met": true
+    },
+    {
+      "text": "PR CI succeeds, no separate deployment from experiment branch",
+      "met": true
+    }
+  ],
+  "files": [
+    "tools/architecture.ts",
+    "tools/architecture_diagrams.ts",
+    "tools/architecture.test.ts",
+    "docs/MODULE-STRUCTURE.md",
+    ".github/workflows/deno-check.yml"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T18:53:41.705Z",
+  "updatedAt": "2026-12-28T18:58:34.106Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Responsive SVG module graph and two downloadable PlantUML text projections generated from same validated graph. Repeated outputs identical, both PlantUML variants locally sandbox-rendered and SVG visually inspected. PR build verified; no deployment from draft.",
+    "verifiedBy": "4 architecture tests, exact six-file artifact, 5 module nodes/6 directed edges, 19 file nodes/31 typed references; PR CI runs 52363350224 and 52363350213 successful."
+  },
+  "completedAt": "2026-12-28T18:58:34.106Z"
+}

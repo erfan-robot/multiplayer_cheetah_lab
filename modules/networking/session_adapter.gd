@@ -5,7 +5,7 @@ extends Node
 ## Signal Bus boundary for local session messages.
 signal notice(message: String)
 ## Mutable configuration shared with the Inspector.
-@export var config: NetworkConfig = preload("res://resources/network_config.tres")
+@export var config: NetworkConfig = preload("res://modules/networking/network_config.tres")
 ## Transport impairment control for local tests.
 var bridge: LinkLab = LinkLab.new()
 ## Last address requested by this client.

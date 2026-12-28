@@ -1,6 +1,6 @@
 # Architektur und Integrationsentscheidung
 
-[Automatisch erzeugte Architekturübersicht mit aktuellen Quellreferenzen](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Dieses Dokument beschreibt Main; der native Cheetah-3D-Kollisionsversuch liegt separat als Draft-PR vor.
+[Automatisch erzeugte Architekturübersicht mit aktuellen Quellreferenzen](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Dieses Dokument beschreibt die analytische Lab-Variante im Feature-first-Refactor. Der native Cheetah-3D-Kollisionsversuch liegt als separater Draft-PR vor. [Modulstruktur und überprüfte Abhängigkeiten](docs/MODULE-STRUCTURE.md).
 
 ## Datenfluss
 
@@ -22,7 +22,7 @@ LabView liest pro Frame die sichtbaren Zustände und hält ein Mesh pro Sitzplat
 | ControlledScript | LabView.draw_state, LabPawn.is_owner | lokale Kamera und Animation. Netzwerkspieler erhalten keine zweite Bewegungsroutine |
 | FSM | LabPawn.tick-Anbindung und typisierte Match-Felder | Zustände, Wechsel und Timer im Match. Animations-FSM bleibt lokal |
 | PlayerBlackboard | seat, direction, vertical, jumping, using_box, owner_id | Gameplay-Felder als Match-Zustand, lokales Blackboard als lesende Projektion |
-| Resources | tests/build.gd, resources/*.tres | Balance im Inspector, skalare Werte vor dem Build übertragen, identische Builds verteilen |
+| Resources | tests/build.gd, modules/*/*_config.tres | Balance im Inspector, skalare Werte vor dem Build übertragen, identische Builds verteilen |
 
 Dies sind Integrationsstellen, keine vollständigen Implementierungen der vorhandenen Core-Systeme. Session.start und der Raumzugriff sind inzwischen hinter LabSession gekapselt (CHT-8). LabSessionStatus ist das typisierte lokale Status-DTO (CHT-9); das rohe Snapshot-Dictionary bleibt kompatibel. LabAvatarView hält ausschließlich die lesende lokale Avatarprojektion (CHT-5).
 
