@@ -1,5 +1,7 @@
 # Mimico · Cheetah Lab 0.1
 
+[Roadmap](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Live architecture](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html)
+
 Isoliertes Zwei-Spieler-Projekt. Zum Test bitte einen eigenen Ordner verwenden. Kein Hauptprojekt und keine Kontodaten nötig.
 
 ## Start
