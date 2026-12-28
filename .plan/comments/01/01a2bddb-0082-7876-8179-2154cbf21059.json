@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bddb-0082-7876-8179-2154cbf21059",
+  "ticketId": "01a2bdab-26ce-7903-bc85-702a8fcb863b",
+  "body": "Native collision experiment isolated from main; pinned docs require SimulatedCharacterBody3D, velocity and move_and_slide in tick, single capsule, static authored geometry. Validate first full baseline before adding new step/door/slope checks.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T18:12:56.066Z"
+}
