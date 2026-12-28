@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://modules/simulation/arena.gd" id="1"]
 [ext_resource type="PackedScene" path="res://modules/player/player.tscn" id="2"]
@@ -6,6 +6,42 @@
 [ext_resource type="Script" path="res://modules/simulation/beacon.gd" id="4"]
 
 [ext_resource type="Script" path="res://lab/main.gd" id="5"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(16, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="WallX"]
+size = Vector3(0.24, 4, 10.48)
+
+[sub_resource type="BoxShape3D" id="WallZ"]
+size = Vector3(16, 4, 0.24)
+
+[sub_resource type="BoxShape3D" id="Deck"]
+size = Vector3(4, 0.65, 3)
+
+[sub_resource type="StandardMaterial3D" id="FixtureMaterial"]
+albedo_color = Color(0.55, 0.65, 0.78, 1)
+
+[sub_resource type="BoxShape3D" id="StepShape"]
+size = Vector3(1.5, 0.2, 1.2)
+
+[sub_resource type="BoxMesh" id="StepMesh"]
+size = Vector3(1.5, 0.2, 1.2)
+material = SubResource("FixtureMaterial")
+
+[sub_resource type="BoxShape3D" id="DoorPostShape"]
+size = Vector3(0.24, 2.4, 0.8)
+
+[sub_resource type="BoxMesh" id="DoorPostMesh"]
+size = Vector3(0.24, 2.4, 0.8)
+material = SubResource("FixtureMaterial")
+
+[sub_resource type="BoxShape3D" id="RampShape"]
+size = Vector3(2.4, 0.18, 1.4)
+
+[sub_resource type="BoxMesh" id="RampMesh"]
+size = Vector3(2.4, 0.18, 1.4)
+material = SubResource("FixtureMaterial")
 
 [node name="Lab" type="Node3D"]
 script = ExtResource("5")
@@ -21,3 +57,96 @@ spawn_x = 2.5
 script = ExtResource("4")
 period = 180
 amplitude = 3.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Floor")
+
+[node name="West" type="StaticBody3D" parent="."]
+position = Vector3(-8.12, 2, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="West"]
+shape = SubResource("WallX")
+
+[node name="East" type="StaticBody3D" parent="."]
+position = Vector3(8.12, 2, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="East"]
+shape = SubResource("WallX")
+
+[node name="North" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, -5.12)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="North"]
+shape = SubResource("WallZ")
+
+[node name="South" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, 5.12)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="South"]
+shape = SubResource("WallZ")
+
+[node name="Deck" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.325, -3.5)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="Deck"]
+shape = SubResource("Deck")
+
+[node name="Step" type="StaticBody3D" parent="."]
+position = Vector3(-2.5, 0.1, 2.2)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="Step"]
+shape = SubResource("StepShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Step"]
+mesh = SubResource("StepMesh")
+
+[node name="DoorLow" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, 1.5)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="DoorLow"]
+shape = SubResource("DoorPostShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorLow"]
+mesh = SubResource("DoorPostMesh")
+
+[node name="DoorHigh" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.2, 3.5)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="DoorHigh"]
+shape = SubResource("DoorPostShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="DoorHigh"]
+mesh = SubResource("DoorPostMesh")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+position = Vector3(2.5, 0.42, 2.5)
+rotation = Vector3(0, 0, 0.261799)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("RampShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ramp"]
+mesh = SubResource("RampMesh")

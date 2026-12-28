@@ -1,9 +1,6 @@
 # CHT-13 · Fachliche Module und kopierbare Äste
 
-Der Feature-first-Refactor gruppiert dieselben Projektartefakte nach
-Verantwortlichkeiten statt Dateitypen. Dieser Branch verändert keine
-Spielregeln oder Physik und übernimmt den separaten CHT-6-Physik-Draft
-noch nicht.
+Der ursprüngliche Feature-first-Refactor gruppierte dieselben Projektartefakte nach Verantwortlichkeiten statt Dateitypen. Die folgenden Strukturmessungen dokumentieren diesen historischen Refactor, noch ohne CHT-6. Die native Physik wird in einem darauf basierenden Kandidaten geprüft.
 
 ```text
 modules/
@@ -116,7 +113,7 @@ Testbelege bleiben unverändert.
 | `scripts/simulation/arena.gd` | `modules/simulation/arena.gd` |
 | `scripts/simulation/beacon.gd` | `modules/simulation/beacon.gd` |
 
-Der unabhängige Physik-Draft referenziert teilweise alte Pfade; beim späteren Zusammenführen müssen dessen Änderungen bewusst auf die neuen Pfade übertragen und erneut getestet werden. Keine automatische Übernahme von CHT-6.
+Der unabhängige Physik-Draft referenzierte alte Pfade. CHT-6 wurde anhand dieser Zuordnung auf einen separaten Kandidaten übertragen, wobei die Ausgangsdateien vor jeder Änderung bytegenau nach Pfadersetzung geprüft wurden. Main bleibt bis zur Freigabe der Physik unverändert.
 
 ## Darstellungsvarianten (CHT-14)
 

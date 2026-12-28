@@ -41,7 +41,7 @@ Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) 
 
 ## Konfiguration und Debug
 
-Die drei .tres liegen bei ihren fachlichen Modulen: `modules/networking`, `modules/player` und `modules/simulation`. Direkt im Inspector bearbeiten und speichern. Für geänderte Simulationswerte Editor schließen und aus dem Projektordner ausführen
+Die native Cheetah-Physik in diesem Kandidaten verwendet feste Maße für Arena, Deck und Kapselradius; der Build weist abweichende Geometriewerte zurück. Siehe [nativer Kollisionsversuch](docs/NATIVE-PHYSICS-EXPERIMENT.md). Die drei .tres liegen bei ihren fachlichen Modulen: `modules/networking`, `modules/player` und `modules/simulation`. Direkt im Inspector bearbeiten und speichern. Für geänderte Simulationswerte Editor schließen und aus dem Projektordner ausführen
 
 ```sh
 godot --headless --import
@@ -88,7 +88,7 @@ deno task test
 ```
 
 `deno task test` startet die typisierten Deno-Runner-Tests und die
-unveränderte Godot-Baseline (keine Node- oder Python-Installation nötig).
+Godot-Baseline einschließlich nativer Geometrie und simultaner Netzwerkaktion (keine Node- oder Python-Installation nötig).
 Godot 4.7.2 und der passende Cheetah-Compiler bleiben Voraussetzung.
 Der ursprüngliche Python-Runner ist als `deno task test:reference`
 weiter verfügbar. `plan validate` prüft nur Planung, nicht den Godot-Build.

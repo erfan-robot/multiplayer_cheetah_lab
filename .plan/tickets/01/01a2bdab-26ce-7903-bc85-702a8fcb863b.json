@@ -5,7 +5,7 @@
   "title": "Evaluate small real-level collision and network robustness",
   "kind": "task",
   "description": "Separate branch for documented Cheetah 3D bodies, step/door/slope geometry; verify spawn, land, boundary and same-tick interaction under latency; record tick cost and bandwidth. No speculative custom network stack or parallel physics.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,18 +14,24 @@
   "acceptance": [
     {
       "text": "Chosen collision API verified against pinned docs",
-      "met": false
+      "met": true
     },
     {
       "text": "Bounded repeatable test outcomes observed",
-      "met": false
+      "met": true
     },
     {
       "text": "Performance and failure limits documented",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:40.142Z",
-  "updatedAt": "2026-12-28T17:20:40.142Z"
+  "updatedAt": "2026-12-28T19:55:40.062Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Native candidate transferred onto merged feature-first layout; all path-map base bytes verified. Deno 62.099 s and Python 59.979 s independent full runner passes, five paired profiles per runner, same-tick attempt 292/305, equal confirmed hashes, one switch change and 258/251 client replays. No platform or external relay claims. Candidate awaits merge review.",
+    "verifiedBy": "deno task test; deno task test:reference; deno task test:architecture; deno task test:runner"
+  },
+  "completedAt": "2026-12-28T19:55:40.062Z"
 }

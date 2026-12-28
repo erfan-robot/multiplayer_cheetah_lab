@@ -10,7 +10,7 @@ python3 tests/run.py
 
 Der Runner importiert, übernimmt die Resource-Werte, baut das Match, startet Solo und anschließend je ein frisches Host-/Client-Paar. Er erwartet die ausgelieferten Standardwerte, freie UDP-Ports 7777 und 7778 sowie eine freie lokale Loopback-Verbindung. Timeout, Diagnosen, fehlendes PASS und ungleiche Snapshots brechen den Lauf ab. Bei gestörtem Systemstart kann eine Wiederholung nach dem ersten Import erforderlich sein. Der Test verändert die eingetragenen Werte in den Szenen und project.godot entsprechend den Resources.
 
-## Ausgeführt unter Linux x86_64 mit Godot 4.7.2
+## Historische analytische Baseline unter Linux x86_64 mit Godot 4.7.2
 
 | Pfad | RTT beim Ablesen | erneut simulierte Client-Ticks | bestätigter Tick | Welthash beider Prozesse |
 |---|---:|---:|---:|---|
@@ -32,7 +32,7 @@ Messwerte sind Stichproben, keine garantierten Grenzwerte. Zufall, Scheduling un
 4. B auf Blackout setzen, bis der Host den Spieler entfernt. Auf Clean zurückstellen, eventuell Leave und dann Rejoin. Erwartet werden zwei Figuren, kein verwaister Avatar und der alte Boxzähler. Bei regulärem Leave wird eine neue Solositzung erzeugt.
 5. Online und Web nach README separat testen. Die lokale Testreihe deckt weder die visuelle Qualität noch die Erreichbarkeit externer Dienste ab.
 
-## Unabhängige Reproduktion am 28.12.2026
+## Unabhängige Reproduktion der analytischen Baseline am 28.12.2026
 
 Alle 317 mitgelieferten Add-on-Dateien entsprechen bytegenau dem offiziellen
 Cheetah-Godot-Commit `91376faa0c2df786d8020eccca7c919d9f7c644c`.
@@ -89,3 +89,16 @@ Python-Runner führen die Godot-Kindprozesse den vorhandenen Projekt-Build
 aus und können die vorhandenen skalaren Resource-Werte in die Szenen
 übertragen. Zum Test deshalb eine isolierte Arbeitskopie nutzen. Kein
 externer Relay-Test oder Accountzugriff.
+
+
+## Native Physik auf der übernommenen Modulstruktur (CHT-6)
+
+Die unveränderten fünf Netzwerkprofile, Status-/Avatar-Witnesses und Solo werden
+zusätzlich zum nativen Geometrie-Probe und konkurrierenden Same-Tick-Test
+ausgeführt. Der Geometrie-Probe beobachtet Aufsteigen auf die Stufe, offene
+Tür, Anstieg auf der Rampe, Sprung/Landung und Kontakt am geschlossenen
+Türpfosten. Zwei Spieler dürfen sich noch nicht gegenseitig blockieren.
+Der Same-Tick-Test prüft beide echten Eingabeversuche, genau eine akzeptierte
+Betätigung, Client-Replay und einen gleich bestätigten Hash. Der native
+Kandidat und seine Grenzen sind unter [Physikversuch](../docs/NATIVE-PHYSICS-EXPERIMENT.md)
+und im separaten [Integrationsbeleg](evidence/cht6-feature-layout-integration-2026-12-28.json) dokumentiert.

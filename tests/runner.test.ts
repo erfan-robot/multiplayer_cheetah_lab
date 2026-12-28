@@ -3,6 +3,7 @@ import {
   finishProcess,
   type ProcessResult,
   requirePairAgreement,
+  sameTickWitness,
   startProcess,
   validateResult,
 } from "./run.ts";
@@ -94,4 +95,22 @@ Deno.test("reads stdout and stderr together without a blocked pipe", async () =>
   ]);
   const r = await finishProcess(p, 5000);
   assert(r.success && r.stdout.length > 70000 && r.stderr.length > 70000);
+});
+
+Deno.test("same-tick witness rejects missing, mismatched and zero-hash evidence", () => {
+  const a = "ATTEMPTS [42, 42] target=42 changes=1 actor=1";
+  const h = "SAME_TICK_HASH 99 1234567890abcdef";
+  const text = a + "\n" + h + "\nPASS same_tick client\n";
+  assert(sameTickWitness(result(text), "client") === a + h);
+  for (
+    const bad of [
+      text.replace("[42, 42]", "[41, 42]"),
+      text.replace("changes=1", "changes=2"),
+      text.replace("1234567890abcdef", "0000000000000000"),
+      text.replace(h, ""),
+      text.replace("PASS same_tick client", "PASS client"),
+    ]
+  ) {
+    throws(() => sameTickWitness(result(bad), "client"));
+  }
 });

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-6",
+  "priorNativeDraft": "c67a1c96c3170d0696af5099194d31a5c9ef2471",
+  "integratedBase": "ec73b42a4f6992ffdc1f9d17b64f50868b0dc26a",
+  "releasePlanBase": "39e69136b9da7377f43fb686f486f38f8c78f107",
+  "method": "Direct path mapping applied to old native draft. For every modified source/test file, the old analytic base transformed by the complete feature path map was byte-identical to current main before replacement. New source/test paths transformed using same map. Historical evidence preserved. Fresh git clone with pinned submodule; isolated Linux home, loopback only. First launch failed before tests because /usr/bin/time was absent; reran using shell time. No code change required.",
+  "toolchain": {
+    "godot": "4.7.2 stable official ed1daf0bf Linux x86_64",
+    "purr": "0.56.0",
+    "deno": "2.9.10"
+  },
+  "denoRunnerTestsPassed": 4,
+  "deno": {
+    "result": "PASS",
+    "wallSeconds": 62.099,
+    "geometry": [
+      "step (-2.5, 0.203, 2.231833) grounded=true",
+      "doorway (0.881268, 0.003, 2.298657) grounded=true",
+      "slope (2.641266, 0.567961, 2.298657) grounded=true",
+      "blocked doorpost (0.523, 0.003, 1.38199) wall=true"
+    ],
+    "nativeProfile": {
+      "systems_ms": 0.05069257,
+      "tick_ms": 0.0515354266666666,
+      "ticks": 300
+    },
+    "pairs": [
+      {
+        "mode": 0,
+        "verifiedTick": 211,
+        "hash": "cfdf6d474dd2e109",
+        "equal": true
+      },
+      {
+        "mode": 1,
+        "verifiedTick": 228,
+        "hash": "2ed5aa6526ef555a",
+        "equal": true
+      },
+      {
+        "mode": 2,
+        "verifiedTick": 221,
+        "hash": "61c05ff10ae55506",
+        "equal": true
+      },
+      {
+        "mode": 3,
+        "verifiedTick": 228,
+        "hash": "2ed5aa6526ef555a",
+        "equal": true
+      },
+      {
+        "mode": 4,
+        "verifiedTick": 228,
+        "hash": "aff0c0c975d8d872",
+        "equal": true
+      }
+    ],
+    "sameTick": {
+      "attemptTick": 292,
+      "target": 292,
+      "acceptedChanges": 1,
+      "actor": 1,
+      "confirmedTick": 383,
+      "hash": "aaa00c4998eaa9cc",
+      "equal": true,
+      "profiles": [
+        {
+          "received_bytes": 56338,
+          "received_rate": 5567,
+          "replayed_ticks": 258,
+          "role": "client",
+          "sent_bytes": 13556,
+          "sent_rate": 2468,
+          "tick_ms": 0.111929891891892,
+          "ticks": 481
+        },
+        {
+          "received_bytes": 13515,
+          "received_rate": 2579,
+          "replayed_ticks": 0,
+          "role": "host",
+          "sent_bytes": 57214,
+          "sent_rate": 3970,
+          "tick_ms": 0.188190507692308,
+          "ticks": 260
+        }
+      ]
+    }
+  },
+  "pythonReference": {
+    "result": "PASS",
+    "wallSeconds": 59.979,
+    "geometry": [
+      "step (-2.5, 0.203, 2.231833) grounded=true",
+      "doorway (0.881268, 0.003, 2.298657) grounded=true",
+      "slope (2.641266, 0.567961, 2.298657) grounded=true",
+      "blocked doorpost (0.523, 0.003, 1.38199) wall=true"
+    ],
+    "nativeProfile": {
+      "systems_ms": 0.05944617,
+      "tick_ms": 0.0602805466666667,
+      "ticks": 300
+    },
+    "pairs": [
+      {
+        "mode": 0,
+        "verifiedTick": 241,
+        "hash": "dab28d30384ca61e",
+        "equal": true
+      },
+      {
+        "mode": 1,
+        "verifiedTick": 231,
+        "hash": "7eaf79d2bee0ce0c",
+        "equal": true
+      },
+      {
+        "mode": 2,
+        "verifiedTick": 224,
+        "hash": "a2d2b12a9b4f19a9",
+        "equal": true
+      },
+      {
+        "mode": 3,
+        "verifiedTick": 222,
+        "hash": "6f3d15b12b9d6ee2",
+        "equal": true
+      },
+      {
+        "mode": 4,
+        "verifiedTick": 230,
+        "hash": "fe925710f6242df2",
+        "equal": true
+      }
+    ],
+    "sameTick": {
+      "attemptTick": 305,
+      "target": 305,
+      "acceptedChanges": 1,
+      "actor": 1,
+      "confirmedTick": 396,
+      "hash": "357382113542ff2c",
+      "equal": true,
+      "profiles": [
+        {
+          "received_bytes": 56479,
+          "received_rate": 6149,
+          "replayed_ticks": 251,
+          "role": "client",
+          "sent_bytes": 14806,
+          "sent_rate": 2604,
+          "tick_ms": 0.0865675924369748,
+          "ticks": 476
+        },
+        {
+          "received_bytes": 14769,
+          "received_rate": 2601,
+          "replayed_ticks": 0,
+          "role": "host",
+          "sent_bytes": 57334,
+          "sent_rate": 4133,
+          "tick_ms": 0.1527955,
+          "ticks": 260
+        }
+      ]
+    }
+  },
+  "limits": "Paired loopback tests on fixed synthetic geometry only; no Apple Silicon, Windows, external relay, Web, visual fidelity or production-scale performance claims. The repeated independent test runner is not a second model or independent implementation. Timings are test wall time, not coding productivity."
+}
