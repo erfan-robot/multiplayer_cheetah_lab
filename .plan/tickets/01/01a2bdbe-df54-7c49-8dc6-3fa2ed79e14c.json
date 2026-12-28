@@ -5,7 +5,7 @@
   "title": "Add typed HUD status projection and deterministic defaults",
   "kind": "task",
   "description": "Use a small typed read-only status DTO with current state, server/open role, player, room, tick, confirmed tick, RTT, cumulative replay and resync values. Retain LabSession.snapshot() dictionary for compatibility or explicitly migrate every caller. Use actual adapter API, preserve HUD labels/defaults, test deterministic provided states and run full baseline.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,23 +14,32 @@
   "acceptance": [
     {
       "text": "Typed status fields preserve existing defaults and room/tick",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing probe Dictionary callers remain valid",
-      "met": false
+      "met": true
     },
     {
       "text": "Deterministic status mapping test and full local baseline pass",
-      "met": false
+      "met": true
     }
   ],
   "files": [
     "scripts/networking/session_adapter.gd",
+    "scripts/networking/session_status.gd",
     "scripts/app/main.gd",
-    "tests/probe.gd"
+    "tests/probe.gd",
+    "tests/status_probe.gd",
+    "tests/run.py"
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:42:12.564Z",
-  "updatedAt": "2026-12-28T17:42:12.564Z"
+  "updatedAt": "2026-12-28T17:49:07.027Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "LabSessionStatus typed disposable projection provides connection/role/player/room/tick/verified tick/RTT/replay/resync fields and defaults. UI uses typed status_view, old snapshot Dictionary preserved for probes. Added deterministic actual Godot status probe plus live projection equality to existing runner; complete suite PASS, five paired hashes equal, 49.875s.",
+    "verifiedBy": "tests/evidence/cht9-typed-status-2026-12-28.json; approved baseline toolchain; no source simulation/transport changes."
+  },
+  "completedAt": "2026-12-28T17:49:07.027Z"
 }

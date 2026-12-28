@@ -69,3 +69,8 @@ func leave() -> void:
 ## Read-only snapshot for the GameManager.
 func snapshot() -> Dictionary:
 	return _runner.status
+
+
+## Typed projection for local presentation; keep snapshot() for existing callers.
+func status_view() -> LabSessionStatus:
+	return LabSessionStatus.from_raw(snapshot(), room_name(), match_tick(), Engine.physics_ticks_per_second)

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-9",
+  "base": "02ce0ecea4fde0990367884501d7688d81ea2936",
+  "method": "actual Next Batch lookup and explicit referenced source paths; direct implementation of typed DTO after reviewed model plan",
+  "phaseUtcSeconds": {
+    "context-start": "2026-12-28T17:47:12Z",
+    "context-end": "2026-12-28T17:47:12Z",
+    "edit-start": "2026-12-28T17:47:12Z",
+    "edit-end": "2026-12-28T17:47:12Z",
+    "test-start": "2026-12-28T17:47:19Z"
+  },
+  "preparedBatchStandaloneBytes": 4783,
+  "declaredSourceFileBytes": 9023,
+  "declaredSourceFiles": 3,
+  "testStatusProbe": "PASS",
+  "fullTestWallSeconds": 49.875,
+  "soloPassed": true,
+  "pairs": [
+    {
+      "mode": 0,
+      "verifiedTick": 206,
+      "hash": "be8483d9b3dcae38",
+      "equal": true
+    },
+    {
+      "mode": 1,
+      "verifiedTick": 216,
+      "hash": "caaf57644a3f37a0",
+      "equal": true
+    },
+    {
+      "mode": 2,
+      "verifiedTick": 207,
+      "hash": "0a371740bd64546a",
+      "equal": true
+    },
+    {
+      "mode": 3,
+      "verifiedTick": 243,
+      "hash": "1ae1c9ce932901bb",
+      "equal": true
+    },
+    {
+      "mode": 4,
+      "verifiedTick": 211,
+      "hash": "db58c7e077e31526",
+      "equal": true
+    }
+  ],
+  "fullSuite": "PASS",
+  "limits": "Source and parent requirements were already known before timed commands; second-resolution edit/context wall timestamps cannot estimate active reasoning. CHT-8 and CHT-9 different scope, no matched coding productivity percentage. Local full suite includes new deterministic typed projection test and extra actual state witnesses; no relay/web/visual claim."
+}

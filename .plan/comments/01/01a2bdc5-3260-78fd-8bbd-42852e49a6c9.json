@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdc5-3260-78fd-8bbd-42852e49a6c9",
+  "ticketId": "01a2bdbe-df54-7c49-8dc6-3fa2ed79e14c",
+  "body": "LabSessionStatus typed disposable projection provides connection/role/player/room/tick/verified tick/RTT/replay/resync fields and defaults. UI uses typed status_view, old snapshot Dictionary preserved for probes. Added deterministic actual Godot status probe plus live projection equality to existing runner; complete suite PASS, five paired hashes equal, 49.875s.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:49:07.041Z"
+}

@@ -5,7 +5,7 @@
   "title": "Complete LabSession adapter and typed status contract",
   "kind": "task",
   "description": "Encapsulate remaining Session.start and Session.room accesses from scripts/app/main.gd behind LabSession adapter; define explicit status DTO fields preserving HUD and connection behavior. Use existing simulated state only; no extra gameplay.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "No direct Session access in menu code",
-      "met": false
+      "met": true
     },
     {
       "text": "Status DTO preserves existing HUD data",
-      "met": false
+      "met": true
     },
     {
       "text": "Solo and two-player regression suite passes",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -32,5 +32,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:39.982Z",
-  "updatedAt": "2026-12-28T17:20:39.982Z"
+  "updatedAt": "2026-12-28T17:49:07.529Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Child CHT-8 removes direct Session.start/room/Match.tick accesses from menu and CHT-9 adds typed LabSessionStatus projection, preserving old probe Dictionary. Both independent full local tests passed; visual/relay/Web still separate.",
+    "verifiedBy": "CHT-8 and CHT-9 evidence; all 5 paired profiles and deterministic status probe."
+  },
+  "completedAt": "2026-12-28T17:49:07.529Z"
 }

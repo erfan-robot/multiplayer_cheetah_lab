@@ -38,6 +38,7 @@ if __name__ == "__main__":
             out.write(ext+"\n")
     finish(start("--import"),limit=240)
     finish(start("--script","tests/build.gd"),limit=180)
+    finish(start("--script","tests/status_probe.gd"))
     finish(probe("solo",0),"solo")
     for mode in range(5):
         print("MODE",mode,flush=True)

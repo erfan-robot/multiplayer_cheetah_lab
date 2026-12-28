@@ -63,15 +63,11 @@ func _button(title: String, action: Callable) -> void:
 	_bar.add_child(button)
 
 func _process(_delta: float) -> void:
-	var state: Dictionary = _network.snapshot()
-	var count: int = int(state.get("again_ticks",0))
+	var state: LabSessionStatus = _network.status_view()
+	var count: int = state.again_ticks
 	if count > _reruns:
 		_bursts += 1
-	_reruns = count
-	var role: String = "Host" if state.get("open", false) else "Solo"
-	if not state.get("server",false):
-		role = "Client"
-	var status: int = int(state.get("state",0))
-	_hud.text = "%s   %s #%d   Raum %s   %s" % [["Offline","Verbinde","Online"][status],role,state.get("player",0),_network.room_name(),_message]
-	_hud.text += "\nTick %d / bestätigt %d   %d Hz   RTT %d ms   Rollbacks ≥%d   Replay-Ticks %d   Resync %d" % [_network.match_tick(),state.get("verified_tick",0),Engine.physics_ticks_per_second,state.get("ping_ms",0),_bursts,count,state.get("resyncs",0)]
+		_reruns = count
+	_hud.text = "%s   %s #%d   Raum %s   %s" % [state.connection_label(),state.role_label(),state.player,state.room,_message]
+	_hud.text += "\nTick %d / bestätigt %d   %d Hz   RTT %d ms   Rollbacks ≥%d   Replay-Ticks %d   Resync %d" % [state.tick,state.verified_tick,state.tick_rate,state.ping_ms,_bursts,count,state.resyncs]
 	_hud.text += "\n" + _view.draw_state($Switch as LabSwitch, $Beacon as LabBeacon)

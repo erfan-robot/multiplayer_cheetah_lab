@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdc5-3454-7ee3-b37f-4e2f1803363f",
+  "ticketId": "01a2bdab-262e-76b5-a5e5-1ebf78dd048b",
+  "body": "Child CHT-8 removes direct Session.start/room/Match.tick accesses from menu and CHT-9 adds typed LabSessionStatus projection, preserving old probe Dictionary. Both independent full local tests passed; visual/relay/Web still separate.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:49:07.540Z"
+}

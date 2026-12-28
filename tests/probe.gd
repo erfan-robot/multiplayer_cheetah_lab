@@ -99,6 +99,11 @@ func _report() -> void:
 	if _net.room_name() != Session.room or _net.match_tick() != Match.tick:
 		_fail("adapter status boundary")
 		return
+	var raw: Dictionary = _net.snapshot()
+	var status: LabSessionStatus = _net.status_view()
+	if status.state != int(raw.get("state", 0)) or status.server != bool(raw.get("server", false)) or status.open != bool(raw.get("open", false)) or status.player != int(raw.get("player", 0)) or status.verified_tick != int(raw.get("verified_tick", 0)) or status.again_ticks != int(raw.get("again_ticks", 0)) or status.ping_ms != int(raw.get("ping_ms", 0)) or status.resyncs != int(raw.get("resyncs", 0)) or status.room != Session.room or status.tick != Match.tick:
+		_fail("typed status projection")
+		return
 	var seats: Array[String] = []
 	for p: LabPawn in Simulated.find_all(LabPawn):
 		seats.append("%d %s %.3f %s" % [p.seat,p.position,p.vertical,p.direction])
