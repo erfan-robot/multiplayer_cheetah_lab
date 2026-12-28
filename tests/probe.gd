@@ -206,5 +206,5 @@ func _visual_witness() -> bool:
 func _visual_source_state(beacon: LabBeacon) -> Dictionary:
 	var pawns: Dictionary = {}
 	for pawn: LabPawn in Simulated.find_all(LabPawn):
-		pawns[pawn.seat] = [pawn.owner_id,pawn.position,pawn.vertical,pawn.direction,pawn.jumping,pawn.using_box]
+		pawns[pawn.seat] = [pawn.owner_id,pawn.position,pawn.vertical,pawn.direction,pawn.jumping,pawn.using_box,pawn.grounded,pawn.wall_contact,pawn.attempt_tick]
 	return {"pawns": pawns, "switch": [_box.changes,_box.actor,_box.remaining], "beacon": [beacon.phase,beacon.position]}

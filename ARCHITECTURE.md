@@ -1,14 +1,14 @@
 # Architektur und Integrationsentscheidung
 
-[Automatisch erzeugte Architekturübersicht mit aktuellen Quellreferenzen](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Dieses Dokument beschreibt die analytische Lab-Variante im Feature-first-Refactor. Der native Cheetah-3D-Kollisionsversuch liegt als separater Draft-PR vor. [Modulstruktur und überprüfte Abhängigkeiten](docs/MODULE-STRUCTURE.md).
+[Automatisch erzeugte Architekturübersicht mit aktuellen Quellreferenzen](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Dieses Dokument beschreibt die native Cheetah-3D-Kollisionsvariante, die auf dem übernommenen Feature-first-Refactor aufsetzt. Sie bleibt bis zur Abnahme in einem separaten Kandidaten-Branch. [Modulstruktur und überprüfte Abhängigkeiten](docs/MODULE-STRUCTURE.md).
 
 ## Datenfluss
 
 Die Hauptszene besitzt Arena, Schalter und den violetten Würfel. LabArena erzeugt bei player_joined einen LabPawn, wählt den freien Platz und übergibt Ownership. Beim Austritt entfernt sich der Pawn im simulierten Ereignis. Eine Spieler-ID gilt für eine Sitzung. Die Farbe bezeichnet den Platz. Eine erneute Anmeldung stellt kein Profil wieder her.
 
-Der einzige Simulationsschritt ist Cheetahs tick. Der Controller liest den Input seines Owners, begrenzt die horizontale Bewegung und integriert die Vertikalgeschwindigkeit. X/Z werden für die erhöhte Plattform getrennt aufgelöst. Die vier Außenwände sind unbegrenzt hohe Spielgrenzen, die niedrigen Meshes zeigen ihre Lage. Der Fußpunkt liegt auf y=0 oder der Deckhöhe. Die Plattform reicht von z=-2 bis zur Nordwand und ist vier Meter breit. Spieler blockieren einander nicht. Box und bewegter Würfel sind keine physischen Hindernisse. Für die Standardgeschwindigkeiten reicht die diskrete Auflösung. Sehr hohe Geschwindigkeiten oder veränderte Geometrien erfordern neue Tests.
+Der einzige Simulationsschritt ist Cheetahs Tick. LabPawn ist ein `SimulatedCharacterBody3D` mit Kapsel; der Controller liest den Input seines Owners, setzt die horizontale Geschwindigkeit, integriert Sprung und Gravitation und ruft Cheetahs dokumentiertes `move_and_slide()` auf. Die statischen Collider für Boden, Außenwände, Deck, Stufe, Türpfosten und Rampe sind in der Hauptszene definiert. Spieler kollidieren weiterhin nicht miteinander. Box und bewegter Würfel sind logische Interaktionsobjekte. Grounded, Wall-Kontakt und vertikale Geschwindigkeit werden innerhalb des simulierten Ticks erfasst. Der lokale Avatar liest diese Werte ausschließlich. Keine parallele Godot-Bewegungsroutine. Dieser Abschnitt beschreibt die festgelegte kleine Testgeometrie, nicht jedes mögliche Level.
 
-E löst bei steigender Flanke innerhalb der Reichweite eine Zustandsänderung am Schalter aus. Der Cooldown verhindert doppelte Betätigung während der Sperre. Zwei Eingaben im gleichen Tick werden nach der Simulationsreihenfolge behandelt. Die Anzeige leitet Farbe aus dem Zähler ab. Die Würfelphase ist ganzzahlig und umlaufend. Keine lokalen Effekte, Wanduhren, zufälligen Werte oder Godot-Physik im Match. Cheetah führt Prediction, Wiederholung und Korrektur aus. Das Lab verändert nur Datagramme außerhalb der Simulation.
+E löst bei steigender Flanke innerhalb der Reichweite zur autoritativen Start-of-Tick-Position eine Zustandsänderung am Schalter aus. Der Cooldown verhindert doppelte Betätigung während der Sperre. Zwei Eingaben im gleichen Tick werden nach der Simulationsreihenfolge behandelt. Die Anzeige leitet Farbe aus dem Zähler ab. Die Würfelphase ist ganzzahlig und umlaufend. Keine lokalen Effekte, Wanduhren, zufälligen Werte oder unabhängige Godot-Physikroutinen im Match. Cheetah führt Prediction, Wiederholung und Korrektur aus. Das Lab verändert nur Datagramme außerhalb der Simulation.
 
 LabView liest pro Frame die sichtbaren Zustände und hält ein Mesh pro Sitzplatz. Die statische Kamera und der HUD gehören zum lokalen Client. Für einmalige Effekte bei der späteren Integration bestätigte Ereignisse nutzen. Den sichtbaren Transform nicht in den simulierten Zustand zurückschreiben.
 
@@ -21,7 +21,7 @@ LabView liest pro Frame die sichtbaren Zustände und hält ein Mesh pro Sitzplat
 | InputManager | LabPawn._advance, dokumentierte Aktionen aus input.md | Belegung über Input Map, ggf. typisiertes SimulatedInput für ein bereits vorhandenes Mapping |
 | ControlledScript | LabView.draw_state, LabPawn.is_owner | lokale Kamera und Animation. Netzwerkspieler erhalten keine zweite Bewegungsroutine |
 | FSM | LabPawn.tick-Anbindung und typisierte Match-Felder | Zustände, Wechsel und Timer im Match. Animations-FSM bleibt lokal |
-| PlayerBlackboard | seat, direction, vertical, jumping, using_box, owner_id | Gameplay-Felder als Match-Zustand, lokales Blackboard als lesende Projektion |
+| PlayerBlackboard | seat, direction, vertical, jumping, using_box, grounded, wall_contact, attempt_tick, owner_id | Gameplay-Felder als Match-Zustand, lokales Blackboard als lesende Projektion |
 | Resources | tests/build.gd, modules/*/*_config.tres | Balance im Inspector, skalare Werte vor dem Build übertragen, identische Builds verteilen |
 
 Dies sind Integrationsstellen, keine vollständigen Implementierungen der vorhandenen Core-Systeme. Session.start und der Raumzugriff sind inzwischen hinter LabSession gekapselt (CHT-8). LabSessionStatus ist das typisierte lokale Status-DTO (CHT-9); das rohe Snapshot-Dictionary bleibt kompatibel. LabAvatarView hält ausschließlich die lesende lokale Avatarprojektion (CHT-5).
@@ -34,7 +34,7 @@ Eigene Aufgaben bleiben Spielregeln, Ressourcen-Pipeline, Avatar und Animation, 
 
 1. Den echten Player als rein visuelles Kind eines lokalen View-Knotens einsetzen. Lokalen Sitz über is_owner identifizieren. Alle eigenen _physics_process-Bewegungen für diese Figur deaktivieren.
 2. Eine Aktion und einen FSM-Wechsel pro Schritt übertragen. Nur typisierte, rückspielbare Werte übernehmen. Nach jedem Schritt tests/run.py ausführen.
-3. Einen kleinen echten Levelabschnitt mit Treppe, Hang und schmaler Tür auswählen. Die analytischen Grenzen in einem separaten Zweig durch Cheetahs dokumentierte 3D-Körper aus addons/purr/docs/physics.md ersetzen. Keine parallele Auflösung durch Godot. Spawn, Randkontakt, Landung und E im gleichen Tick testen.
+3. Die native Testgeometrie aus CHT-6 auf einen tatsächlichen Levelabschnitt übertragen. Spawn, Randkontakt, Landung und gleichzeitiges E erneut prüfen; keine parallele Physikauflösung einbauen. Siehe [Kollisionsversuch](docs/NATIVE-PHYSICS-EXPERIMENT.md).
 4. Auf Apple Silicon und einem zweiten Gerät denselben Build, Rejoin, Relay und Web prüfen. Kosten pro Tick, CPU-Spitzen bei Replays, Bandbreite und sichtbare Korrekturen mit dem realen Spieler messen. Vor einer Migration des Core Frameworks Zielwerte festlegen und einen längeren Test mit wechselnden Netzbedingungen durchführen.
 
 [Plattform- und Transportabnahme](docs/PLATFORM-ACCEPTANCE.md) trennt lokale, externe und Browser-Nachweise.

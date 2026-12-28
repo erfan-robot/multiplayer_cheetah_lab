@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be39-0ea7-7ac0-afab-ef705bb31a1d",
+  "ticketId": "01a2bdab-26ce-7903-bc85-702a8fcb863b",
+  "body": "Native candidate transferred onto merged feature-first layout; all path-map base bytes verified. Deno 62.099 s and Python 59.979 s independent full runner passes, five paired profiles per runner, same-tick attempt 292/305, equal confirmed hashes, one switch change and 258/251 client replays. No platform or external relay claims. Candidate awaits merge review.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:55:40.071Z"
+}
