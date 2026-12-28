@@ -31,3 +31,28 @@ Messwerte sind Stichproben, keine garantierten Grenzwerte. Zufall, Scheduling un
 3. B per Join Lab verbinden, Latency wählen, mehrmals Richtung wechseln. Die lokale Figur reagiert vor Ablauf der RTT. A zwischendurch springen lassen. Bei B Replay-Ticks und danach den Stillstand vergleichen. Loss, Jitter und Late input einzeln prüfen. Das Farbfeedback darf nach Korrektur nicht mehrfach als dauerhafte Aktivierung zählen.
 4. B auf Blackout setzen, bis der Host den Spieler entfernt. Auf Clean zurückstellen, eventuell Leave und dann Rejoin. Erwartet werden zwei Figuren, kein verwaister Avatar und der alte Boxzähler. Bei regulärem Leave wird eine neue Solositzung erzeugt.
 5. Online und Web nach README separat testen. Die lokale Testreihe deckt weder die visuelle Qualität noch die Erreichbarkeit externer Dienste ab.
+
+## Unabhängige Reproduktion am 28.12.2026
+
+Alle 317 mitgelieferten Add-on-Dateien entsprechen bytegenau dem offiziellen
+Cheetah-Godot-Commit `91376faa0c2df786d8020eccca7c919d9f7c644c`.
+Godot Standard 4.7.2 (`ed1daf0bf`) und die Compiler-Version 0.56.0 wurden
+aus den offiziellen Archiven bezogen, mit den veröffentlichten SHA512-
+bzw. SHA256-Werten geprüft und in einem isolierten lokalen Verzeichnis
+verwendet.
+
+Der erste Import scheiterte ausschließlich daran, dass Godot sein
+ObjectDB-Snapshot-Verzeichnis unter dem Projekt-Userdata-Verzeichnis
+nicht rekursiv anlegte. Das erwartete Verzeichnis wurde im isolierten
+Userdata-Ordner vorab erstellt. Am Projektquellcode und Test-Runner wurde
+nichts verändert. Der erneute vollständige Lauf bestand in 45,749 s:
+Solo, direktes Paar inklusive Rejoin, Latenz, Verlust, Jitter und
+verspätete Pakete. Alle fünf Paare hatten identischen bestätigten Tick,
+Welthash und geprüften Settled-State. Keine Relay-, Web- oder visuelle
+Abnahme. Einzelwertmessungen, auch für Rollback und RTT, sind noch keine
+Garantien.
+
+Ausführliches [Maschinenprotokoll](evidence/baseline-2026-12-28.json)
+und [Konsolenlog](evidence/baseline-2026-12-28.log) inklusive des
+ersten fehlgeschlagenen Imports. Diese Laufzeiten sind technische
+Wartezeit, kein Nachweis eingesparter KI-Arbeitszeit.

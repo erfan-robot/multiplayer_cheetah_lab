@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-2",
+  "sourceRevision": "e817399aeda15c6e3a2b08a934a96dc9b001f241",
+  "sourceTree": "101ab3ed4583932444e7d35c972948d8666672db",
+  "vendor": {
+    "repo": "https://github.com/PurrNet/Cheetah-Godot",
+    "pin": "91376faa0c2df786d8020eccca7c919d9f7c644c",
+    "matchedFiles": 317,
+    "suppliedFiles": 317,
+    "nativeBinariesAllMatch": true,
+    "purrArchiveSha256": "c00652abf9c3797ad3c06fb452738a6caab0de39ba4b852fb6307f20daa38413",
+    "purrVersion": "0.56.0"
+  },
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "archiveSha512": "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+  },
+  "runs": [
+    {
+      "result": "failed environment setup only",
+      "elapsedSeconds": 5.161,
+      "error": "Godot ObjectDB Snapshots directory could not be created; precreated its exact expected folder in isolated Godot user data."
+    },
+    {
+      "result": "SUITE PASS",
+      "elapsedSeconds": 45.749,
+      "sourceRunner": "tests/run.py unchanged",
+      "modes": {
+        "solo": {
+          "solo": {
+            "state": "[\"1 (-0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 1 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 145,
+              "predicted_tick": 145,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 0,
+              "received_bytes": 0,
+              "sent_rate": 0,
+              "received_rate": 0
+            },
+            "hash": null
+          }
+        },
+        "0": {
+          "client": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 7,
+              "verified_tick": 231,
+              "predicted_tick": 234,
+              "resyncs": 0,
+              "again_ticks": 6,
+              "sent_bytes": 6563,
+              "received_bytes": 9204,
+              "sent_rate": 2651,
+              "received_rate": 3442
+            },
+            "hash": [
+              "191",
+              "a86365f415818c7f"
+            ]
+          },
+          "host": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 194,
+              "predicted_tick": 194,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 7062,
+              "received_bytes": 4787,
+              "sent_rate": 3472,
+              "received_rate": 2642
+            },
+            "hash": [
+              "191",
+              "a86365f415818c7f"
+            ]
+          }
+        },
+        "1": {
+          "client": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 200,
+              "verified_tick": 246,
+              "predicted_tick": 260,
+              "resyncs": 0,
+              "again_ticks": 150,
+              "sent_bytes": 10325,
+              "received_bytes": 25252,
+              "sent_rate": 2856,
+              "received_rate": 8349
+            },
+            "hash": [
+              "217",
+              "0d60c36cb5045cee"
+            ]
+          },
+          "host": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 220,
+              "predicted_tick": 220,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 21621,
+              "received_bytes": 8375,
+              "sent_rate": 8401,
+              "received_rate": 2977
+            },
+            "hash": [
+              "217",
+              "0d60c36cb5045cee"
+            ]
+          }
+        },
+        "2": {
+          "client": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 14,
+              "verified_tick": 233,
+              "predicted_tick": 237,
+              "resyncs": 0,
+              "again_ticks": 13,
+              "sent_bytes": 5497,
+              "received_bytes": 10868,
+              "sent_rate": 2123,
+              "received_rate": 3830
+            },
+            "hash": [
+              "194",
+              "98b5521798c77a14"
+            ]
+          },
+          "host": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 197,
+              "predicted_tick": 197,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 8803,
+              "received_bytes": 3850,
+              "sent_rate": 4188,
+              "received_rate": 2221
+            },
+            "hash": [
+              "194",
+              "98b5521798c77a14"
+            ]
+          }
+        },
+        "3": {
+          "client": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 69,
+              "verified_tick": 245,
+              "predicted_tick": 251,
+              "resyncs": 0,
+              "again_ticks": 26,
+              "sent_bytes": 7498,
+              "received_bytes": 22581,
+              "sent_rate": 2569,
+              "received_rate": 8330
+            },
+            "hash": [
+              "208",
+              "73cc1382f5c50424"
+            ]
+          },
+          "host": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 211,
+              "predicted_tick": 211,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 17977,
+              "received_bytes": 5595,
+              "sent_rate": 8011,
+              "received_rate": 2636
+            },
+            "hash": [
+              "208",
+              "73cc1382f5c50424"
+            ]
+          }
+        },
+        "4": {
+          "client": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.75, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 14,
+              "verified_tick": 254,
+              "predicted_tick": 260,
+              "resyncs": 0,
+              "again_ticks": 130,
+              "sent_bytes": 6431,
+              "received_bytes": 14284,
+              "sent_rate": 2209,
+              "received_rate": 5128
+            },
+            "hash": [
+              "217",
+              "807a26ecb4b4d56f"
+            ]
+          },
+          "host": {
+            "state": "[\"1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)\", \"2 (0.75, 0.0, 0.0) 0.000 (0.0, 0.0)\"] 1 2 0",
+            "net": {
+              "ping_ms": 0,
+              "verified_tick": 220,
+              "predicted_tick": 220,
+              "resyncs": 0,
+              "again_ticks": 0,
+              "sent_bytes": 11166,
+              "received_bytes": 4875,
+              "sent_rate": 6890,
+              "received_rate": 1544
+            },
+            "hash": [
+              "217",
+              "807a26ecb4b4d56f"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "limits": "Local loopback only; no external relay, Web, account credentials or visual validation. Reported net/rollback figures are one observation, not guarantees. Import/build generated files in detached worktree not committed. Times are end-to-end wall durations not active labor."
+}

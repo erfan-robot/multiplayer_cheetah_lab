@@ -5,7 +5,7 @@
   "title": "Reproduce the supplied two-player headless baseline",
   "kind": "task",
   "description": "Verify official Cheetah vendor pin and compiler checksum, Godot 4.7.2 Standard or explicitly record version difference. Run Solo, local UDP host/client, leave/rejoin and all five disturbance modes; compare confirmed world hashes. Do not claim online or Web validation.",
-  "status": "todo",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,15 +14,15 @@
   "acceptance": [
     {
       "text": "Verify exact toolchain provenance",
-      "met": false
+      "met": true
     },
     {
       "text": "Local test suite has independent reproducible results or a specific blocker",
-      "met": false
+      "met": true
     },
     {
       "text": "No external relay or account credentials used",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -33,5 +33,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:39.745Z",
-  "updatedAt": "2026-12-28T17:20:39.745Z"
+  "updatedAt": "2026-12-28T17:35:48.690Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Verified all 317 supplied vendor files exactly against upstream Cheetah commit. Official Godot 4.7.2 and purr 0.56.0 downloads matched SHA512/SHA256. First import failed at Godot ObjectDB snapshot directory (5.161s); precreated only local user-data path, no project changes. Original runner passed complete 45.749s suite, solo and all 5 paired modes, identical confirmed tick/hash and settled player/box states; no external relay, Web or visual claim.",
+    "verifiedBy": "tests/evidence/baseline-2026-12-28.json and .log independently captured from detached worktree at source e817399; plan validate and check."
+  },
+  "completedAt": "2026-12-28T17:35:48.690Z"
 }

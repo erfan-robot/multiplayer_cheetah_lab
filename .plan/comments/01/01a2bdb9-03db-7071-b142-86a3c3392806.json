@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdb9-03db-7071-b142-86a3c3392806",
+  "ticketId": "01a2bdab-2541-782c-9ccb-c2c0effb40b7",
+  "body": "Verified all 317 supplied vendor files exactly against upstream Cheetah commit. Official Godot 4.7.2 and purr 0.56.0 downloads matched SHA512/SHA256. First import failed at Godot ObjectDB snapshot directory (5.161s); precreated only local user-data path, no project changes. Original runner passed complete 45.749s suite, solo and all 5 paired modes, identical confirmed tick/hash and settled player/box states; no external relay, Web or visual claim.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:35:48.699Z"
+}

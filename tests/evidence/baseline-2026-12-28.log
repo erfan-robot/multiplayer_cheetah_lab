@@ -1,0 +1,351 @@
+FIRST ATTEMPT (environment setup only)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Could not create ObjectDB Snapshots directory: user:/<workspace>/cheetah-baseline-test
+   at: _get_and_create_snapshot_storage_dir (modules/objectdb_profiler/editor/objectdb_profiler_panel.cpp:162)
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registering global classes... (117 steps)
+[   0% ] update_scripts_classes | PurrBuild
+[   0% ] update_scripts_classes | PurrBuild2D
+[   1% ] update_scripts_classes | PurrBuildAnimator
+[   2% ] update_scripts_classes | PurrBuildCSharp
+[   3% ] update_scripts_classes | PurrDebugger
+[   4% ] update_scripts_classes | PurrDock
+[   5% ] update_scripts_classes |
+[   5% ] update_scripts_classes |
+[   6% ] update_scripts_classes | PurrExport
+[   7% ] update_scripts_classes | PurrGDParser
+[   8% ] update_scripts_classes | PurrLineTints
+[   9% ] update_scripts_classes |
+[  10% ] update_scripts_classes | PurrLower
+[  11% ] update_scripts_classes | PurrLowerCarried
+[  11% ] update_scripts_classes | PurrLowerCtx
+[  12% ] update_scripts_classes | PurrLowerData
+[  13% ] update_scripts_classes | PurrLowerFunctions
+[  14% ] update_scripts_classes | PurrLowerInputs
+[  15% ] update_scripts_classes | PurrLowerJoints
+[  16% ] update_scripts_classes | PurrLowerLayers
+[  16% ] update_scripts_classes | PurrLowerLists
+[  17% ] update_scripts_classes | PurrLowerMath
+[  18% ] update_scripts_classes | PurrLowerRects
+[  19% ] update_scripts_classes | PurrLowerScene
+[  20% ] update_scripts_classes | PurrLowerShape
+[  21% ] update_scripts_classes | PurrLowerSides
+[  22% ] update_scripts_classes | PurrLowerSpawner
+[  22% ] update_scripts_classes | PurrLowerVehicle
+[  23% ] update_scripts_classes | PurrProfileTab
+[  24% ] update_scripts_classes | PurrRegistration
+[  25% ] update_scripts_classes |
+[  26% ] update_scripts_classes | PurrSchedule
+[  27% ] update_scripts_classes | PurrScheduleWindow
+[  27% ] update_scripts_classes | PurrServerAuth
+[  28% ] update_scripts_classes |
+[  29% ] update_scripts_classes | PurrTargets
+[  30% ] update_scripts_classes | PurrToolchain
+[  31% ] update_scripts_classes | PurrTravelTab
+[  32% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  34% ] update_scripts_classes | Audience
+[  35% ] update_scripts_classes | AuthenticationResult
+[  36% ] update_scripts_classes | BehaviorStatus
+[  37% ] update_scripts_classes | BehaviorTree
+[  38% ] update_scripts_classes | Chunks
+[  38% ] update_scripts_classes |
+[  39% ] update_scripts_classes | Geometry
+[  40% ] update_scripts_classes | Match
+[  41% ] update_scripts_classes | MatchAuthenticator
+[  42% ] update_scripts_classes | Navigation
+[  43% ] update_scripts_classes | PlayerCamera
+[  44% ] update_scripts_classes | PurrAnimator
+[  44% ] update_scripts_classes | PurrAuthentication
+[  45% ] update_scripts_classes | PurrAuthenticatorServer
+[  46% ] update_scripts_classes | PurrCar
+[  47% ] update_scripts_classes | PurrConsensus
+[  48% ] update_scripts_classes | PurrData
+[  49% ] update_scripts_classes | PurrJoint3D
+[  50% ] update_scripts_classes | PurrLanFinder
+[  50% ] update_scripts_classes | PurrLineMap
+[  51% ] update_scripts_classes | PurrMeshCollider
+[  52% ] update_scripts_classes | PurrPacket
+[  53% ] update_scripts_classes | PurrPlayerSpawner2D
+[  54% ] update_scripts_classes | PurrPlayerSpawner3D
+[  55% ] update_scripts_classes | PurrProfile
+[  55% ] update_scripts_classes | PurrRunner
+[  56% ] update_scripts_classes | PurrSchema
+[  57% ] update_scripts_classes | PurrStarts
+[  58% ] update_scripts_classes | PurrTravel
+[  59% ] update_scripts_classes | PurrUdpNetwork
+[  60% ] update_scripts_classes | PurrWebSimulation
+[  61% ] update_scripts_classes | Session
+[  61% ] update_scripts_classes | Simulated
+[  62% ] update_scripts_classes | SimulatedAnimatableBody2D
+[  63% ] update_scripts_classes | SimulatedAnimatableBody3D
+[  64% ] update_scripts_classes | SimulatedArea2D
+[  65% ] update_scripts_classes | SimulatedArea3D
+[  66% ] update_scripts_classes | SimulatedCharacterBody2D
+[  66% ] update_scripts_classes | SimulatedCharacterBody3D
+[  67% ] update_scripts_classes | SimulatedComponent
+[  68% ] update_scripts_classes | SimulatedEvents
+[  69% ] update_scripts_classes | SimulatedIdentity
+[  70% ] update_scripts_classes | SimulatedIdentity2D
+[  71% ] update_scripts_classes | SimulatedInput
+[  72% ] update_scripts_classes |
+[  72% ] update_scripts_classes | SimulatedRigidBody2D
+[  73% ] update_scripts_classes | SimulatedRigidBody3D
+[  74% ] update_scripts_classes | SimulatedSystem
+[  75% ] update_scripts_classes | SimulatedTask
+[  76% ] update_scripts_classes | SimulatedVehicleBody3D
+[  77% ] update_scripts_classes | Stages
+[  77% ] update_scripts_classes | TrackedTransform
+[  78% ] update_scripts_classes | Visibility
+[  79% ] update_scripts_classes | VisibilityGroup
+[  80% ] update_scripts_classes |
+[  81% ] update_scripts_classes |
+[  82% ] update_scripts_classes | PurrNetAuth
+[  83% ] update_scripts_classes | PurrNetCatalog
+[  83% ] update_scripts_classes | PurrNetClient
+[  84% ] update_scripts_classes |
+[  85% ] update_scripts_classes | PurrNetLinkRow
+[  86% ] update_scripts_classes | PurrNetPackagesWindow
+[  87% ] update_scripts_classes | PurrNetProjectLink
+[  88% ] update_scripts_classes |
+[  88% ] update_scripts_classes | NetworkConfig
+[  89% ] update_scripts_classes | PlayerConfig
+[  90% ] update_scripts_classes | SimulationConfig
+[  91% ] update_scripts_classes | LabSwitch
+[  92% ] update_scripts_classes | LinkLab
+[  93% ] update_scripts_classes | LabSession
+[  94% ] update_scripts_classes | LabPawn
+[  94% ] update_scripts_classes | LabView
+[  95% ] update_scripts_classes | LabArena
+[  96% ] update_scripts_classes | LabBeacon
+[  97% ] update_scripts_classes |
+[  98% ] update_scripts_classes |
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Scanning actions... (24 steps)
+[   0% ] _update_scan_actions | PurrAnimator.svg
+[   4% ] _update_scan_actions | PurrCar.svg
+[   8% ] _update_scan_actions | PurrChunkViewer.svg
+[  12% ] _update_scan_actions | PurrJoint3D.svg
+[  16% ] _update_scan_actions | PurrMeshCollider.svg
+[  20% ] _update_scan_actions | PurrPlayerSpawner2D.svg
+[  24% ] _update_scan_actions | PurrPlayerSpawner3D.svg
+[  28% ] _update_scan_actions | PurrRunner.svg
+[  32% ] _update_scan_actions | SimulatedAnimatableBody2D.svg
+[  36% ] _update_scan_actions | SimulatedAnimatableBody3D.svg
+[  40% ] _update_scan_actions | SimulatedArea2D.svg
+[  44% ] _update_scan_actions | SimulatedArea3D.svg
+[  48% ] _update_scan_actions | SimulatedCharacterBody2D.svg
+[  52% ] _update_scan_actions | SimulatedCharacterBody3D.svg
+[  56% ] _update_scan_actions | SimulatedComponent.svg
+[  60% ] _update_scan_actions | SimulatedEvents.svg
+[  64% ] _update_scan_actions | SimulatedIdentity2D.svg
+[  68% ] _update_scan_actions | SimulatedIdentity.svg
+[  72% ] _update_scan_actions | SimulatedRigidBody2D.svg
+[  76% ] _update_scan_actions | SimulatedRigidBody3D.svg
+[  80% ] _update_scan_actions | SimulatedStaticBody2D.svg
+[  84% ] _update_scan_actions | SimulatedStaticBody3D.svg
+[  88% ] _update_scan_actions | SimulatedVehicleBody3D.svg
+[  92% ] _update_scan_actions | purricon.png
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importing Assets (24 steps)
+[   0% ] reimport | Preparing files to reimport...
+[   4% ] reimport | Preparing files to reimport...
+[   8% ] reimport | Preparing files to reimport...
+[  12% ] reimport | Preparing files to reimport...
+[  16% ] reimport | Preparing files to reimport...
+[  20% ] reimport | Preparing files to reimport...
+[  24% ] reimport | Preparing files to reimport...
+[  28% ] reimport | Preparing files to reimport...
+[  32% ] reimport | Preparing files to reimport...
+[  36% ] reimport | Preparing files to reimport...
+[  40% ] reimport | Preparing files to reimport...
+[  44% ] reimport | Preparing files to reimport...
+[  48% ] reimport | Preparing files to reimport...
+[  52% ] reimport | Preparing files to reimport...
+[  56% ] reimport | Preparing files to reimport...
+[  60% ] reimport | Preparing files to reimport...
+[  64% ] reimport | Preparing files to reimport...
+[  68% ] reimport | Preparing files to reimport...
+[  72% ] reimport | Preparing files to reimport...
+[  76% ] reimport | Preparing files to reimport...
+[  80% ] reimport | Preparing files to reimport...
+[  84% ] reimport | Preparing files to reimport...
+[  88% ] reimport | Preparing files to reimport...
+[  92% ] reimport | Preparing files to reimport...
+[   0% ] reimport | Executing pre-reimport operations...
+[   0% ] reimport | SimulatedVehicleBody3D.svg
+[   4% ] reimport | SimulatedStaticBody3D.svg
+[   8% ] reimport | SimulatedStaticBody2D.svg
+[  12% ] reimport | SimulatedRigidBody3D.svg
+[  16% ] reimport | SimulatedRigidBody2D.svg
+[  20% ] reimport | SimulatedIdentity.svg
+[  24% ] reimport | SimulatedIdentity2D.svg
+[  28% ] reimport | SimulatedEvents.svg
+[  32% ] reimport | SimulatedComponent.svg
+[  36% ] reimport | SimulatedCharacterBody3D.svg
+[  40% ] reimport | SimulatedCharacterBody2D.svg
+[  44% ] reimport | SimulatedArea3D.svg
+[  48% ] reimport | SimulatedArea2D.svg
+[  52% ] reimport | SimulatedAnimatableBody3D.svg
+[  56% ] reimport | SimulatedAnimatableBody2D.svg
+[  60% ] reimport | PurrRunner.svg
+[  64% ] reimport | PurrPlayerSpawner3D.svg
+[  68% ] reimport | PurrPlayerSpawner2D.svg
+[  72% ] reimport | PurrMeshCollider.svg
+[  76% ] reimport | PurrJoint3D.svg
+[  80% ] reimport | PurrChunkViewer.svg
+[  84% ] reimport | PurrCar.svg
+[  88% ] reimport | PurrAnimator.svg
+[  92% ] reimport | purricon.png
+[  96% ] reimport | Finalizing Asset Import...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importing Assets (24 steps)
+[   0% ] reimport | Executing post-reimport operations...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+
+Traceback (most recent call last):
+  File "<workspace>/cheetah-baseline-test/tests/run.py", line 39, in <module>
+    finish(start("--import"),limit=240)
+  File "<workspace>/cheetah-baseline-test/tests/run.py", line 20, in finish
+    raise RuntimeError(role or "setup")
+RuntimeError: setup
+
+SECOND ATTEMPT (unchanged runner)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 26, "predicted_tick": 26, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 0, "received_bytes": 0, "server": true, "open": false, "consensus": 0, "room": "", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 0, "received_rate": 0, "again_rate": 0, "ahead_ticks": 0 }
+EARLY (-2.051376, 0.0, 0.0)
+STATE ["1 (-0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 1 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 145, "predicted_tick": 145, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 0, "received_bytes": 0, "server": true, "open": false, "consensus": 0, "room": "", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 0, "received_rate": 0, "again_rate": 0, "ahead_ticks": 0 }
+PASS solo
+
+MODE 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 7, "verified_tick": 113, "predicted_tick": 115, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 1342, "received_bytes": 2437, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 2640, "received_rate": 3333, "again_rate": 0, "ahead_ticks": 2 }
+EARLY (2.048774, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 7, "verified_tick": 231, "predicted_tick": 234, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6563, "received_bytes": 9204, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 6, "sent_rate": 2651, "received_rate": 3442, "again_rate": 0, "ahead_ticks": 3 }
+HASH 191 a86365f415818c7f
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 115, "predicted_tick": 115, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 2531, "received_bytes": 1303, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 3285, "received_rate": 2639, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 194, "predicted_tick": 194, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7062, "received_bytes": 4787, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 3472, "received_rate": 2642, "again_rate": 0, "ahead_ticks": 0 }
+HASH 191 a86365f415818c7f
+PASS host
+
+MODE 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 193, "verified_tick": 127, "predicted_tick": 141, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 4337, "received_bytes": 8659, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 71, "sent_rate": 2179, "received_rate": 9234, "again_rate": 98, "ahead_ticks": 14 }
+EARLY (2.083179, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 200, "verified_tick": 246, "predicted_tick": 260, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 10325, "received_bytes": 25252, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 150, "sent_rate": 2856, "received_rate": 8349, "again_rate": 0, "ahead_ticks": 14 }
+HASH 217 0d60c36cb5045cee
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 117, "predicted_tick": 117, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7156, "received_bytes": 3332, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 13007, "received_rate": 7710, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 220, "predicted_tick": 220, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 21621, "received_bytes": 8375, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 8401, "received_rate": 2977, "again_rate": 0, "ahead_ticks": 0 }
+HASH 217 0d60c36cb5045cee
+PASS host
+
+MODE 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 20, "verified_tick": 115, "predicted_tick": 118, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 1258, "received_bytes": 2885, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 2216, "received_rate": 3986, "again_rate": 0, "ahead_ticks": 3 }
+EARLY (2.075509, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 14, "verified_tick": 233, "predicted_tick": 237, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 5497, "received_bytes": 10868, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 13, "sent_rate": 2123, "received_rate": 3830, "again_rate": 0, "ahead_ticks": 4 }
+HASH 194 98b5521798c77a14
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 116, "predicted_tick": 116, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 3017, "received_bytes": 1083, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 4024, "received_rate": 1960, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 197, "predicted_tick": 197, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 8803, "received_bytes": 3850, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 4188, "received_rate": 2221, "again_rate": 0, "ahead_ticks": 0 }
+HASH 194 98b5521798c77a14
+PASS host
+
+MODE 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 54, "verified_tick": 127, "predicted_tick": 132, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 2205, "received_bytes": 6710, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 4, "sent_rate": 3650, "received_rate": 13554, "again_rate": 0, "ahead_ticks": 5 }
+EARLY (2.064362, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 69, "verified_tick": 245, "predicted_tick": 251, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7498, "received_bytes": 22581, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 26, "sent_rate": 2569, "received_rate": 8330, "again_rate": 0, "ahead_ticks": 6 }
+HASH 208 73cc1382f5c50424
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 123, "predicted_tick": 123, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6218, "received_bytes": 1777, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 17367, "received_rate": 4563, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 211, "predicted_tick": 211, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 17977, "received_bytes": 5595, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 8011, "received_rate": 2636, "again_rate": 0, "ahead_ticks": 0 }
+HASH 208 73cc1382f5c50424
+PASS host
+
+MODE 4
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 14, "verified_tick": 138, "predicted_tick": 141, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 1929, "received_bytes": 3563, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 1, "sent_rate": 1889, "received_rate": 4012, "again_rate": 0, "ahead_ticks": 3 }
+EARLY (2.091923, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.75, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 14, "verified_tick": 254, "predicted_tick": 260, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6431, "received_bytes": 14284, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 130, "sent_rate": 2209, "received_rate": 5128, "again_rate": 0, "ahead_ticks": 6 }
+HASH 217 807a26ecb4b4d56f
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 140, "predicted_tick": 140, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 3670, "received_bytes": 1816, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 9207, "received_rate": 4206, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.75, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 220, "predicted_tick": 220, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 11166, "received_bytes": 4875, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 6890, "received_rate": 1544, "again_rate": 0, "ahead_ticks": 0 }
+HASH 217 807a26ecb4b4d56f
+PASS host
+
+SUITE PASS
