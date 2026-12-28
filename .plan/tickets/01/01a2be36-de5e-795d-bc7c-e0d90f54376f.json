@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be36-de5e-795d-bc7c-e0d90f54376f",
+  "number": 17,
+  "title": "Build versioned game release artifacts in CI",
+  "kind": "task",
+  "description": "Determine pinned Godot and Cheetah compiler/export templates, verify license and compatibility, run native regression tests on clean CI, and produce checksummed per-target artifacts with commit/build metadata. Keep draft until tests pass.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2be36-de07-728c-b446-5fb733f28669",
+  "why": "Reproducible releases independent of future server.",
+  "acceptance": [
+    {
+      "text": "Pinned verified toolchain",
+      "met": false
+    },
+    {
+      "text": "CI native test gate before publishing",
+      "met": false
+    },
+    {
+      "text": "Artifact manifest includes SHA, target and checksums",
+      "met": false
+    },
+    {
+      "text": "No tokens embedded",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:53:16.638Z",
+  "updatedAt": "2026-12-28T19:53:16.638Z"
+}

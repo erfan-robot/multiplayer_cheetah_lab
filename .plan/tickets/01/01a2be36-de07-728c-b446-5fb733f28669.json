@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be36-de07-728c-b446-5fb733f28669",
+  "number": 16,
+  "title": "Reusable game release pipeline pilot (Cheetah Lab)",
+  "kind": "feature",
+  "description": "Build reproducible Cheetah/Godot game releases, verify artifacts, then optionally deploy a tested version to an owner-provided staging VM. No purchase, credentials, public game or external service setup assumed.",
+  "status": "in_planning",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Let the owner quickly test the current deployed game and reuse a minimal release workflow for other games.",
+  "acceptance": [
+    {
+      "text": "Pinned build and automated tests",
+      "met": false
+    },
+    {
+      "text": "Versioned downloadable artifacts and commit identity",
+      "met": false
+    },
+    {
+      "text": "Deployment only to authorized target with rollback and health verification",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:53:16.551Z",
+  "updatedAt": "2026-12-28T19:53:16.551Z"
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be36-df1b-7a40-af72-c7cae54e8bc3",
+  "number": 19,
+  "title": "Prepare versioned staging VM deployment and rollback",
+  "kind": "task",
+  "description": "Design deployment for owner-provided VM; use scoped deploy identity, TLS, firewall and least privilege; keep previous healthy revision; test local dry run before touching server. Await owner authorization and VM details for actual setup.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2be36-de07-728c-b446-5fb733f28669",
+  "why": "Deploy reliably without turning primary CI into a privileged runtime.",
+  "acceptance": [
+    {
+      "text": "Document VM and DNS prerequisites",
+      "met": false
+    },
+    {
+      "text": "Automated health/smoke check",
+      "met": false
+    },
+    {
+      "text": "Atomic promotion and rollback",
+      "met": false
+    },
+    {
+      "text": "Only owner-authorized deployment",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:53:16.827Z",
+  "updatedAt": "2026-12-28T19:53:16.827Z"
+}

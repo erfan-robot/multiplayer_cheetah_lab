@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be36-dec0-71b9-b345-15b62c70a8f0",
+  "number": 18,
+  "title": "Verify Web export and server transport before hosted release",
+  "kind": "task",
+  "description": "Validate actual Cheetah web and native client transport behavior, supported server build and required browser headers; exercise two clients and reconnect in isolated environment.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2be36-de07-728c-b446-5fb733f28669",
+  "why": "Web export and multiplayer hosting are distinct, compatibility needs evidence.",
+  "acceptance": [
+    {
+      "text": "Verified Web export or documented incompatibility",
+      "met": false
+    },
+    {
+      "text": "Validated compatible host/server path",
+      "met": false
+    },
+    {
+      "text": "No public exposure or relay usage without approval",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:53:16.736Z",
+  "updatedAt": "2026-12-28T19:53:16.736Z"
+}
