@@ -24,6 +24,17 @@ func _connected() -> void:
 func _disconnected(reason: Session.Reason, message: String) -> void:
 	notice.emit("Getrennt %d %s" % [reason, message])
 
+## Start a local solo match without exposing Cheetah Session to the menu.
+func start_solo() -> void:
+	Session.start()
+
+## Read-only presentation values. The simulation owns the actual state.
+func room_name() -> String:
+	return Session.room
+
+func match_tick() -> int:
+	return Match.tick
+
 ## Open a loopback host or a managed room.
 func host(relay: bool) -> void:
 	routed = false

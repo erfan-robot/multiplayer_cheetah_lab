@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdc2-1604-7456-8de1-8463d8d58210",
+  "ticketId": "01a2bdbe-dff2-724f-9bea-983623de95c5",
+  "body": "Read-only sanitized Plantool Pages export deployed automatically from main. Artifact only index.html/.nojekyll, 10 ticket titles/statuses/relations, no raw plan data, source, commands or logs.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:45:43.172Z"
+}

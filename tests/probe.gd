@@ -20,7 +20,7 @@ func _run() -> void:
 	root.add_child(_net)
 	_box = current_scene.get_node("Switch") as LabSwitch
 	if _role == "solo":
-		Session.start()
+		_net.start_solo()
 	elif _role == "host":
 		_net.host(false)
 	else:
@@ -96,6 +96,9 @@ func _run() -> void:
 	quit()
 
 func _report() -> void:
+	if _net.room_name() != Session.room or _net.match_tick() != Match.tick:
+		_fail("adapter status boundary")
+		return
 	var seats: Array[String] = []
 	for p: LabPawn in Simulated.find_all(LabPawn):
 		seats.append("%d %s %.3f %s" % [p.seat,p.position,p.vertical,p.direction])

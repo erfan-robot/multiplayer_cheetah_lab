@@ -5,7 +5,7 @@
   "title": "Encapsulate remaining menu session calls",
   "kind": "task",
   "description": "Add explicit local solo-start method and read-only room/tick access in LabSession using actual Session API; main.gd uses the adapter instead of Session.start and Session.room. Preserve all menu actions and existing snapshot Dictionary for probes. Do not invent Session.adapter or modify gameplay/transport.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,22 +14,29 @@
   "acceptance": [
     {
       "text": "No direct Session.start or Session.room in menu",
-      "met": false
+      "met": true
     },
     {
       "text": "All existing host/join/leave/rejoin actions retained and local status reads identical",
-      "met": false
+      "met": true
     },
     {
       "text": "Full local baseline passes",
-      "met": false
+      "met": true
     }
   ],
   "files": [
     "scripts/networking/session_adapter.gd",
-    "scripts/app/main.gd"
+    "scripts/app/main.gd",
+    "tests/probe.gd"
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:42:12.457Z",
-  "updatedAt": "2026-12-28T17:42:12.457Z"
+  "updatedAt": "2026-12-28T17:45:43.010Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "LabSession now owns start_solo, room_name and match_tick. UI no longer calls Session.start/room or Match.tick directly; existing menu actions and snapshot Dictionary compatibility preserved. Probe uses adapter and verifies status against actual Session/Match. Full suite passed Solo and 5 pairs in 45.421s, all confirmed hashes equal.",
+    "verifiedBy": "tests/evidence/cht8-session-boundary-2026-12-28.json; real Godot 4.7.2/purr 0.56.0 local baseline, no gameplay/transport changes."
+  },
+  "completedAt": "2026-12-28T17:45:43.010Z"
 }

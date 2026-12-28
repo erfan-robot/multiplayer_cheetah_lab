@@ -5,7 +5,7 @@
   "title": "Publish read-only Plantool roadmap through GitHub Pages",
   "kind": "task",
   "description": "Host only sanitized generated roadmap via pinned Plantool export and GitHub Actions on main push; no Godot game build, raw plan data, private logs, source artifacts or secrets in Pages output. Include current version and deployment time if the exporter supports it.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -22,15 +22,16 @@
     },
     {
       "text": "Published URL verified",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:42:12.722Z",
-  "updatedAt": "2026-12-28T17:42:54.185Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T17:42:34.941Z",
-    "expiresAt": "2026-12-28T18:42:34.941Z"
-  }
+  "updatedAt": "2026-12-28T17:45:43.164Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Read-only sanitized Plantool Pages export deployed automatically from main. Artifact only index.html/.nojekyll, 10 ticket titles/statuses/relations, no raw plan data, source, commands or logs.",
+    "verifiedBy": "GitHub Actions 52350308139 success at 4f08f823; live https://erfan-robot.github.io/multiplayer_cheetah_lab/ HTTP 200, CHT-1 and CHT-10 present and Git revision correct."
+  },
+  "completedAt": "2026-12-28T17:45:43.164Z"
 }

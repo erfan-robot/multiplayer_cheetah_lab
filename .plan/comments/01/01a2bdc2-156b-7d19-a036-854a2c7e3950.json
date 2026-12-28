@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdc2-156b-7d19-a036-854a2c7e3950",
+  "ticketId": "01a2bdbe-dee9-7e9e-bbbd-07d724cbb87b",
+  "body": "LabSession now owns start_solo, room_name and match_tick. UI no longer calls Session.start/room or Match.tick directly; existing menu actions and snapshot Dictionary compatibility preserved. Probe uses adapter and verifies status against actual Session/Match. Full suite passed Solo and 5 pairs in 45.421s, all confirmed hashes equal.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:45:43.019Z"
+}

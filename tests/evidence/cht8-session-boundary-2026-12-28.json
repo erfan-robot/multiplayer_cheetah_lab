@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-8",
+  "base": "4f08f823c21b2f802151c00f6f4ec9065897b512",
+  "method": "actual Plantool next batch selection; corrected local-model plan, direct authored code and full regression",
+  "sourceFiles": [
+    "scripts/networking/session_adapter.gd",
+    "scripts/app/main.gd",
+    "tests/probe.gd"
+  ],
+  "startEditCommandUtc": "2026-12-28T17:44:17Z",
+  "testStartUtc": "2026-12-28T17:44:27Z",
+  "editHandoffWallSeconds": 10.0,
+  "fullTestWallSeconds": 45.421,
+  "soloPassed": true,
+  "pairs": [
+    {
+      "mode": 0,
+      "verifiedTick": 191,
+      "hash": "016b95619e2f400e",
+      "equal": true
+    },
+    {
+      "mode": 1,
+      "verifiedTick": 224,
+      "hash": "6e810e7787822887",
+      "equal": true
+    },
+    {
+      "mode": 2,
+      "verifiedTick": 205,
+      "hash": "ab52c86b918532be",
+      "equal": true
+    },
+    {
+      "mode": 3,
+      "verifiedTick": 207,
+      "hash": "1de019bf87b93319",
+      "equal": true
+    },
+    {
+      "mode": 4,
+      "verifiedTick": 221,
+      "hash": "6fd57198fe7d712d",
+      "equal": true
+    }
+  ],
+  "fullSuite": "PASS",
+  "limits": "The edit/handoff phase starts after detailed planning and source inspection; excludes prior reasoning, model planning, independent baseline setup, review and transfer. Not total active agent labor or a matched comparison. Existing local runner preserved; probe includes extra independent adapter status assertions. No Relay/Web/visual claim."
+}
