@@ -5,7 +5,7 @@ var _cyan: Color = Color("38e7e2")
 var _orange: Color = Color("ff8357")
 var _switch: MeshInstance3D
 var _marker: MeshInstance3D
-var _avatars: Dictionary[int, Node3D] = {}
+var _avatars: Dictionary[int, LabAvatarView] = {}
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("0a1324"))
@@ -52,18 +52,27 @@ func draw_state(box: LabSwitch, beacon: LabBeacon) -> String:
 	_marker.position = beacon.position
 	(_switch.material_override as StandardMaterial3D).albedo_color = Color("a9ff70") if box.changes % 2 else Color("ffc44f")
 	var report: String = "Box ×%d   ID %d   Sperre %d" % [box.changes,box.actor,box.remaining]
-	for avatar: Node3D in _avatars.values():
+	for avatar: LabAvatarView in _avatars.values():
 		avatar.visible = false
 	for pawn: LabPawn in Simulated.find_all(LabPawn):
 		var slot: int = pawn.seat
 		if not _avatars.has(slot):
-			var avatar: Node3D = Node3D.new()
+			var avatar: LabAvatarView = LabAvatarView.new()
 			add_child(avatar)
 			_avatars[slot] = avatar
 			var width: float = (preload("res://resources/player_config.tres") as PlayerConfig).radius * 2
 			_block(avatar, Vector3(0,0.7,0), Vector3(width,1.4,width), _cyan if slot == 1 else _orange)
 			_block(avatar, Vector3(0,1.1,width/2), Vector3(width*0.8,0.23,0.08), Color("102038"))
 		_avatars[slot].visible = true
-		_avatars[slot].position = pawn.position
+		_avatars[slot].project_pose(pawn.position, pawn.vertical, pawn.direction)
 		report += "\nP%d  #%d   %s   Input %s  Space %s  E %s" % [slot,pawn.owner_id,pawn.position,pawn.direction,pawn.jumping,pawn.using_box]
 	return report
+
+
+## Detached local display values for verification; never returns a source node.
+func projected_avatars() -> Dictionary:
+	var result: Dictionary = {}
+	for slot: int in _avatars:
+		var avatar: LabAvatarView = _avatars[slot]
+		result[slot] = {"position": avatar.position, "visible": avatar.visible, "motion": avatar.motion_state}
+	return result

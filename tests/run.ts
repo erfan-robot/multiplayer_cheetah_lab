@@ -164,6 +164,12 @@ async function runBaseline(): Promise<void> {
       undefined,
       "PASS status",
     );
+    await finish(
+      start("--script", "tests/visual_projection_probe.gd"),
+      45000,
+      undefined,
+      "PASS visual_projection",
+    );
     await finish(probe("solo", 0), 45000, "solo");
     for (let mode = 0; mode < 5; mode++) {
       console.log("MODE", mode);

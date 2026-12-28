@@ -5,7 +5,7 @@
   "title": "Prove visual player boundary and one replay-safe action",
   "kind": "task",
   "description": "Keep host-owned pose projection and prevent independent Godot movement writes. Use the supplied player for a first small adapter; use actual Mimico avatar only when supplied. Add one replay-safe FSM/action witness and regression tests.",
-  "status": "todo",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -14,18 +14,32 @@
   "acceptance": [
     {
       "text": "Host input and visual ownership remain isolated",
-      "met": false
+      "met": true
     },
     {
       "text": "No duplicate side effects on replay",
-      "met": false
+      "met": true
     },
     {
       "text": "Existing movement and interaction checks pass",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:40.065Z",
-  "updatedAt": "2026-12-28T17:20:40.065Z"
+  "updatedAt": "2026-12-28T17:59:05.029Z",
+  "assignee": null,
+  "files": [
+    "scripts/presentation/world.gd",
+    "scripts/presentation/avatar_view.gd",
+    "tests/probe.gd",
+    "tests/visual_projection_probe.gd",
+    "tests/run.ts",
+    "tests/run.py"
+  ],
+  "outcome": {
+    "summary": "Local avatar projection is separated from authoritative state, with deterministic motion-state and repeated projection checks. Existing one-switch-change and rollback/rejoin witnesses preserved.",
+    "verifiedBy": "deno task test PASS in 53.944s; 3 runner tests, status/visual/solo and five equal host-client hashes. Linux only; no claim of Windows or final visual quality."
+  },
+  "completedAt": "2026-12-28T17:59:05.029Z"
 }

@@ -41,6 +41,8 @@ func _run() -> void:
 		if pawn.position.y < 0.1:
 			_fail("jump")
 			return
+		if not _visual_witness():
+			return
 		while _box.changes == 0:
 			await process_frame
 		await _ticks(34)
@@ -59,6 +61,8 @@ func _run() -> void:
 		print("EARLY ", pawn.position)
 		if absf(pawn.position.x) >= 2.49:
 			_fail("local response")
+			return
+		if not _visual_witness():
 			return
 		await _ticks(20)
 		_key(key,false)
@@ -96,6 +100,8 @@ func _run() -> void:
 	quit()
 
 func _report() -> void:
+	if not _visual_witness():
+		return
 	if _net.room_name() != Session.room or _net.match_tick() != Match.tick:
 		_fail("adapter status boundary")
 		return
@@ -157,3 +163,48 @@ func _hash() -> void:
 		return
 	print("HASH ",agreed," ",Session.travel().hash)
 	Session.resume()
+
+
+## A render/re-render may update only local copies. No awaits in this witness,
+## so the simulation cannot tick between the snapshots.
+func _visual_witness() -> bool:
+	var view: LabView = null
+	for child: Node in current_scene.get_children():
+		if child is LabView:
+			view = child as LabView
+	var beacon: LabBeacon = current_scene.get_node("Beacon") as LabBeacon
+	if view == null or beacon == null:
+		_fail("missing local visual view")
+		return false
+	var before: Dictionary = _visual_source_state(beacon)
+	for i: int in range(3):
+		view.draw_state(_box, beacon)
+	if _visual_source_state(beacon) != before:
+		_fail("visual projection mutated authoritative source")
+		return false
+	var projected: Dictionary = view.projected_avatars()
+	var count: int = 0
+	for value: Dictionary in projected.values():
+		if bool(value.get("visible", false)):
+			count += 1
+	var pawns: Array = Simulated.find_all(LabPawn)
+	if count != pawns.size():
+		_fail("visual avatar seat count")
+		return false
+	for pawn: LabPawn in pawns:
+		var state: Dictionary = projected.get(pawn.seat, {})
+		var expected: int = LabAvatarView.MotionState.IDLE
+		if not is_zero_approx(pawn.vertical):
+			expected = LabAvatarView.MotionState.AIRBORNE
+		elif not pawn.direction.is_zero_approx():
+			expected = LabAvatarView.MotionState.MOVE
+		if not bool(state.get("visible", false)) or state.get("position") != pawn.position or int(state.get("motion", -1)) != expected:
+			_fail("visual avatar state mismatch")
+			return false
+	return true
+
+func _visual_source_state(beacon: LabBeacon) -> Dictionary:
+	var pawns: Dictionary = {}
+	for pawn: LabPawn in Simulated.find_all(LabPawn):
+		pawns[pawn.seat] = [pawn.owner_id,pawn.position,pawn.vertical,pawn.direction,pawn.jumping,pawn.using_box]
+	return {"pawns": pawns, "switch": [_box.changes,_box.actor,_box.remaining], "beacon": [beacon.phase,beacon.position]}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-5",
+  "base": "17ade239b3d9728b05a0f0b9ff735508d4529923",
+  "method": "Direct implementation with Plantool ticket context; no model candidate",
+  "startedAt": "2026-12-28T17:55:21Z",
+  "testStartedAt": "2026-12-28T17:55:31Z",
+  "fullTaskWallSeconds": 53.944,
+  "failedAttempts": [],
+  "runnerTestsPassed": 3,
+  "statusProbe": "PASS",
+  "visualProjectionProbe": "PASS",
+  "solo": "PASS",
+  "pairs": [
+    {
+      "mode": 0,
+      "verifiedTick": 227,
+      "hash": "5e25a35fbdb146ea",
+      "equal": true
+    },
+    {
+      "mode": 1,
+      "verifiedTick": 250,
+      "hash": "d98d46d4395de760",
+      "equal": true
+    },
+    {
+      "mode": 2,
+      "verifiedTick": 218,
+      "hash": "a2bbc144a70dee84",
+      "equal": true
+    },
+    {
+      "mode": 3,
+      "verifiedTick": 238,
+      "hash": "b79251dce1e88bed",
+      "equal": true
+    },
+    {
+      "mode": 4,
+      "verifiedTick": 234,
+      "hash": "afb67fe44e78ce25",
+      "equal": true
+    }
+  ],
+  "fullSuite": "PASS",
+  "limits": "Linux x86_64 Godot 4.7.2 / pinned Purr 0.56.0. Headless checks of local presentation independence, motion-state transitions and existing switch/rejoin invariants; no actual imported Mimico visual avatar, manual rendering or Windows/macOS result. Timestamp interval is not a measurement of active agent labor."
+}

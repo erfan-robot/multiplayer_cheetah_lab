@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdce-524e-7c33-9da0-0661af6a1c9e",
+  "ticketId": "01a2bdab-2681-760f-8881-ad6a87216387",
+  "body": "Local avatar projection is separated from authoritative state, with deterministic motion-state and repeated projection checks. Existing one-switch-change and rollback/rejoin witnesses preserved.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:59:05.038Z"
+}
