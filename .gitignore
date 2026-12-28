@@ -11,3 +11,5 @@ dist/
 /addons/purr/bin/~purr_godot.windows.x86_64.pdb
 
 /.architecture-tool/
+
+/.release/

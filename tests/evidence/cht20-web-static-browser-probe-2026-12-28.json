@@ -1,0 +1,192 @@
+{
+  "ticket": "CHT-20",
+  "sourceRevision": "ef5e3d3d945e87b25555aa33ad3446961617a781",
+  "sourceTree": "d1209ebce9559c4bc1b3fa046e93c87055083465",
+  "method": "Committed runtime-scope snapshot, manually applied local Player Hosted profile, official verified Web no-threads template and pinned Purr compiler. Self-contained files served by a static HTTP server on loopback under /play/ with no COOP/COEP, Chromium 151.0.7922.34 headless, routes restricted to local origin. No VM, no linked project, no public deploy. Stock HTML rendered, Solo clicked and HUD showed a local grounded owned pawn and confirmed tick 101. Second run injected only the explicit --release-smoke startup argument into the local HTML response, not the generated assets; PASS exported_solo.",
+  "exportWarnings": [
+    "WARNING: GDExtension: No \"wasm32\" library found for GDExtension: \"res://addons/purr/purr.gdextension\". Possible feature flags for your platform: web, s3tc, bptc, nothreads, web_noextensions, wasm32, template, release, template_release, single, local_ci",
+    "WARNING: Project export for preset \"Web local test\" completed with warnings."
+  ],
+  "files": [
+    {
+      "path": "index.apple-touch-icon.png",
+      "bytes": 11944,
+      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5"
+    },
+    {
+      "path": "index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "path": "index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 5491,
+      "sha256": "f0e3e882d4636866304dab2b250eff0ebe6ff1dbad36ccb7b7923615e58d4359"
+    },
+    {
+      "path": "index.icon.png",
+      "bytes": 5700,
+      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5"
+    },
+    {
+      "path": "index.js",
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    {
+      "path": "index.pck",
+      "bytes": 1339452,
+      "sha256": "0391e0bedfaf91d9e37b616ffc012851e4353a362c6a530287844eed363641e4"
+    },
+    {
+      "path": "index.png",
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    {
+      "path": "index.wasm",
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    {
+      "path": "purr-game.js",
+      "bytes": 16307342,
+      "sha256": "579b923760f3b066d4ae1e8d171fa11680a8ca56882e55feca0b97ef1ece59d1"
+    }
+  ],
+  "browser": {
+    "staticPath": "/play/",
+    "chromium": "151.0.7922.34",
+    "state": {
+      "isolated": false,
+      "secure": true,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 1000,
+        "height": 700,
+        "top": 0,
+        "right": 1000,
+        "bottom": 700,
+        "left": 0
+      }
+    },
+    "unmodifiedPageErrors": [],
+    "blockedExternalRequests": [],
+    "responses": [
+      {
+        "url": "/play/",
+        "status": 200
+      },
+      {
+        "url": "/play/index.png",
+        "status": 200
+      },
+      {
+        "url": "/play/index.js",
+        "status": 200
+      },
+      {
+        "url": "/play/purr-game.js",
+        "status": 200
+      },
+      {
+        "url": "/play/index.wasm",
+        "status": 200
+      },
+      {
+        "url": "/play/index.pck",
+        "status": 200
+      }
+    ],
+    "unmodifiedLog": [
+      {
+        "type": "error",
+        "text": "ERROR: No GDExtension library found for current OS and architecture (web.wasm32) in configuration file: res://addons/purr/purr.gdextension"
+      },
+      {
+        "type": "error",
+        "text": "   at: parse_gdextension_file (core/extension/gdextension_library_loader.cpp:369)"
+      },
+      {
+        "type": "error",
+        "text": "ERROR: GDExtension dynamic library not found: 'res://addons/purr/purr.gdextension'."
+      },
+      {
+        "type": "error",
+        "text": "   at: open_library (core/extension/gdextension.cpp:810)"
+      },
+      {
+        "type": "error",
+        "text": "ERROR: Error loading extension: 'res://addons/purr/purr.gdextension'."
+      },
+      {
+        "type": "error",
+        "text": "   at: load_extensions (core/extension/gdextension_manager.cpp:333)"
+      },
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+      }
+    ],
+    "smokePassed": true,
+    "smokeLogs": [
+      {
+        "type": "error",
+        "text": "ERROR: No GDExtension library found for current OS and architecture (web.wasm32) in configuration file: res://addons/purr/purr.gdextension"
+      },
+      {
+        "type": "error",
+        "text": "   at: parse_gdextension_file (core/extension/gdextension_library_loader.cpp:369)"
+      },
+      {
+        "type": "error",
+        "text": "ERROR: GDExtension dynamic library not found: 'res://addons/purr/purr.gdextension'."
+      },
+      {
+        "type": "error",
+        "text": "   at: open_library (core/extension/gdextension.cpp:810)"
+      },
+      {
+        "type": "error",
+        "text": "ERROR: Error loading extension: 'res://addons/purr/purr.gdextension'."
+      },
+      {
+        "type": "error",
+        "text": "   at: load_extensions (core/extension/gdextension_manager.cpp:333)"
+      },
+      {
+        "type": "log",
+        "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+      },
+      {
+        "type": "log",
+        "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+      },
+      {
+        "type": "log",
+        "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+      },
+      {
+        "type": "log",
+        "text": "PASS exported_solo"
+      }
+    ],
+    "smokeErrors": [],
+    "notes": "Local HTTP loopback without COOP/COEP. Stock HTML loaded/rendered and Solo clicked, then test-only Godot startup argument injected to assert same exported runtime. No files published."
+  },
+  "limitations": "Expected Purr native WASM GDExtension export warning reproduced; browser emitted three related Godot engine errors before using the injected purr-game.js Web runtime. Solo success is not a clean error-free production build or multiplayer verification. Browser smoke used a local ephemeral Playwright/Chrome installation; no added project runtime dependency. Follow-up to remove or narrowly document exact diagnostic and automate Web release."
+}

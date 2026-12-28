@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be4a-859d-7235-be22-51fa5978c7b1",
+  "ticketId": "01a2be36-de5e-795d-bc7c-e0d90f54376f",
+  "body": "Full local release success (87.571 s); verified real exported game, 37 payload files, 38879449-byte tar.gz, checksum and executable mode. GitHub CI independent artifact run pending. CHT-20 will test static Web solo separately from managed multiplayer/backend.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:14:44.638Z"
+}

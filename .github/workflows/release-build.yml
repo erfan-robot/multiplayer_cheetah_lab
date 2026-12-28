@@ -1,0 +1,55 @@
+name: Verified Linux game artifact
+on:
+  pull_request:
+    paths:
+      - 'addons/**'
+      - 'lab/**'
+      - 'modules/**'
+      - 'tests/**'
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - 'release/**'
+      - 'tools/release.ts'
+      - 'deno.json'
+      - '.github/workflows/release-build.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'addons/**'
+      - 'lab/**'
+      - 'modules/**'
+      - 'tests/**'
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - 'release/**'
+      - 'tools/release.ts'
+      - 'deno.json'
+      - '.github/workflows/release-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.10
+      - run: deno task release:check
+      - run: deno task release:setup
+      - run: deno task release:build
+      - name: Upload only verified packaged test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheetah-linux-x86_64-${{ github.sha }}
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 7

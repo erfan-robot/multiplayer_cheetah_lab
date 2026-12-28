@@ -4,7 +4,7 @@
   "number": 18,
   "title": "Verify Web export and server transport before hosted release",
   "kind": "task",
-  "description": "Validate actual Cheetah web and native client transport behavior, supported server build and required browser headers; exercise two clients and reconnect in isolated environment.",
+  "description": "After verified static Web solo build, verify supported multiplayer transport/linked project or documented dedicated server, two clients, rejoin and browser transport separately; no server or publication without owner authorization.",
   "status": "todo",
   "priority": "normal",
   "labels": [],
@@ -27,5 +27,5 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:53:16.736Z",
-  "updatedAt": "2026-12-28T19:53:16.736Z"
+  "updatedAt": "2026-12-28T20:13:08.178Z"
 }

@@ -4,7 +4,7 @@
   "number": 19,
   "title": "Prepare versioned staging VM deployment and rollback",
   "kind": "task",
-  "description": "Design deployment for owner-provided VM; use scoped deploy identity, TLS, firewall and least privilege; keep previous healthy revision; test local dry run before touching server. Await owner authorization and VM details for actual setup.",
+  "description": "Deployment design lives in an independent owner-provided infrastructure repository (potential per-game container), never backend code in the game repository. Per-game backend implementations may each have their own repository. Distinguish managed Consensus from documented dedicated server support. Use scoped identity, TLS, firewall and least privilege; keep previous healthy revision; test local dry run before touching server. Await VM details and owner approval; no actual VM provisioning or public release.",
   "status": "todo",
   "priority": "normal",
   "labels": [],
@@ -31,5 +31,5 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:53:16.827Z",
-  "updatedAt": "2026-12-28T19:53:16.827Z"
+  "updatedAt": "2026-12-28T20:06:24.362Z"
 }
