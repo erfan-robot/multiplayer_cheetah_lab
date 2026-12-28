@@ -5,7 +5,7 @@
   "title": "Reusable game release pipeline pilot (Cheetah Lab)",
   "kind": "feature",
   "description": "Build reproducible Cheetah/Godot game releases, verify artifacts, then optionally deploy a tested version to an owner-provided staging VM. No purchase, credentials, public game or external service setup assumed.",
-  "status": "in_planning",
+  "status": "todo",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -27,5 +27,5 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:53:16.551Z",
-  "updatedAt": "2026-12-28T19:53:16.551Z"
+  "updatedAt": "2026-12-28T20:03:34.392Z"
 }

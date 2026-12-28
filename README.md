@@ -108,3 +108,20 @@ Godot analyzer uses the feature layout and explicit boundary policy. The
 existing diagram and checks remain available during review; both analyze
 committed source. This branch is stacked on the feature-first layout draft,
 not the physics draft or main. It does not change game code.
+
+## Release-Testbuild (Linux x86_64)
+
+Der erste CI-Pilot baut eine gezielt lokale Version des Spiels. Er verwendet
+exakt gepinnte Godot- und Cheetah-Archive, testet einen isolierten Git-Snapshot,
+exportiert und startet den tatsächlichen Release-Build im Headless-Smoke-Test.
+Ein erfolgreiches [CI-Artefakt](https://github.com/erfan-robot/multiplayer_cheetah_lab/actions/workflows/release-build.yml)
+enthält ein tar.gz, eine Prüfsumme, ein versionsbezogenes Manifest und
+Lizenzhinweise. Keine automatische GitHub-Release-, Pages-Spiel- oder
+VM-Veröffentlichung.
+
+```sh
+deno task release:setup
+deno task release:build
+```
+
+[Release-Pipeline und Grenzen](docs/RELEASE-PIPELINE.md).

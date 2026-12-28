@@ -1,0 +1,32 @@
+{
+  "ticket": "CHT-17",
+  "sourceRevision": "97998e3753b2964681535c883c682fd42c747ea3",
+  "method": "Official SHA256-verified editor, native compiler, templates and notices; two fresh Git archives; local-profile native test suite; copied four exact baked inputs; headless release export and bounded exported solo test; re-extracted the archive and compared every member hash and executable mode.",
+  "result": "PASS",
+  "exitCode": 0,
+  "wallSeconds": 87.571,
+  "nativeTestSeconds": 62.2,
+  "archive": {
+    "name": "cheetah-linux-x86_64-97998e3753b2.tar.gz",
+    "bytes": 38879449,
+    "sha256": "6b2679c28378683ce879c3b400fd17497e1048f215d89687490c4707a1bbe0b8",
+    "manifest": "cht17-linux-release-manifest-local-2026-12-28.json",
+    "verifiedFiles": 37,
+    "executableMode": "0755"
+  },
+  "earlierAttempts": [
+    {
+      "result": "FAIL",
+      "reason": "Game export and solo smoke passed, but cleanup hit scoped recursive-delete permission; no accepted release build."
+    },
+    {
+      "result": "FAIL",
+      "reason": "Game export, smoke and archive member verification passed, but scoped cleanup still blocked."
+    },
+    {
+      "result": "FAIL",
+      "reason": "Nonrecursive cleanup isolated issue to write protection for allow-run executable. Fixed by bounded timeout subprocess."
+    }
+  ],
+  "limits": "Only Linux x86_64 local test artifact verified. Browser, native non-Linux targets, external relay, hosted deployment and general benchmark productivity not verified. CI independent runner pending."
+}
