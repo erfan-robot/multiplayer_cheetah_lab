@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "Cheetah Lab feature layout",
+  "roots": [
+    { "path": "lab", "mode": "module", "module": "lab" },
+    { "path": "modules", "mode": "children" }
+  ],
+  "descriptions": {
+    "lab": "Composition and local presentation",
+    "networking": "Network adapter and configuration",
+    "interaction": "Simulated switch",
+    "player": "Simulated pawn and read-only local view",
+    "simulation": "Arena, spawn and match objects"
+  },
+  "policy": {
+    "interaction": [],
+    "networking": [],
+    "player": ["interaction"],
+    "simulation": ["player"],
+    "lab": ["interaction", "networking", "player", "simulation"]
+  },
+  "requireAcyclic": true,
+  "repositoryUrl": "https://github.com/erfan-robot/multiplayer_cheetah_lab"
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2a-2127-742b-a19a-a70ca7b66051",
+  "number": 15,
+  "title": "Verify pinned standalone architecture generator",
+  "kind": "task",
+  "description": "Optional external generator on feature-first branch, preserve existing diagram and physics drafts.",
+  "status": "done",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Reuse the shared Godot adapter.",
+  "acceptance": [
+    {
+      "text": "Pin a verified revision",
+      "met": true
+    },
+    {
+      "text": "Match approved feature layout graph",
+      "met": true
+    },
+    {
+      "text": "No game or existing branch changes",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T19:39:21.767Z",
+  "updatedAt": "2026-12-28T19:39:35.123Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Pinned generator returns exact 19 files, 31 refs, 5 modules, 6 module directions, zero cycles/violations; Pages replacement staged on separate branch.",
+    "verifiedBy": "deno task architecture:setup --cached-only; generate; external-check; architecture:pages"
+  },
+  "completedAt": "2026-12-28T19:39:35.123Z"
+}
