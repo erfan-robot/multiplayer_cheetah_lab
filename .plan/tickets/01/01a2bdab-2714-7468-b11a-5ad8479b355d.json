@@ -14,7 +14,7 @@
   "acceptance": [
     {
       "text": "Document platform and transport prerequisites",
-      "met": false
+      "met": true
     },
     {
       "text": "Separate local, relay and browser evidence",
@@ -22,10 +22,10 @@
     },
     {
       "text": "No secrets or unrequested publication",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:40.212Z",
-  "updatedAt": "2026-12-28T17:20:40.212Z"
+  "updatedAt": "2026-12-28T18:28:16.603Z"
 }

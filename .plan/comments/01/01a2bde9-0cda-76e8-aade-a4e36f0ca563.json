@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bde9-0cda-76e8-aade-a4e36f0ca563",
+  "ticketId": "01a2bdab-2714-7468-b11a-5ad8479b355d",
+  "body": "Platform matrix and exact prerequisites documented in docs/PLATFORM-ACCEPTANCE.md. Linux native passed; separate CHT6 draft passed. Windows Smart App Control blocked. Apple Silicon, external Relay and Web not run. Await owner/device decision for actual checks; do not mark as successful on documentation alone.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T18:28:16.730Z"
+}

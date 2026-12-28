@@ -1,5 +1,7 @@
 # Architektur und Integrationsentscheidung
 
+[Automatisch erzeugte Architekturübersicht mit aktuellen Quellreferenzen](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Dieses Dokument beschreibt Main; der native Cheetah-3D-Kollisionsversuch liegt separat als Draft-PR vor.
+
 ## Datenfluss
 
 Die Hauptszene besitzt Arena, Schalter und den violetten Würfel. LabArena erzeugt bei player_joined einen LabPawn, wählt den freien Platz und übergibt Ownership. Beim Austritt entfernt sich der Pawn im simulierten Ereignis. Eine Spieler-ID gilt für eine Sitzung. Die Farbe bezeichnet den Platz. Eine erneute Anmeldung stellt kein Profil wieder her.
@@ -22,7 +24,7 @@ LabView liest pro Frame die sichtbaren Zustände und hält ein Mesh pro Sitzplat
 | PlayerBlackboard | seat, direction, vertical, jumping, using_box, owner_id | Gameplay-Felder als Match-Zustand, lokales Blackboard als lesende Projektion |
 | Resources | tests/build.gd, resources/*.tres | Balance im Inspector, skalare Werte vor dem Build übertragen, identische Builds verteilen |
 
-Dies sind Integrationsstellen, keine vollständigen Implementierungen der vorhandenen Core-Systeme. Das Menü kennt noch Session.start und Session.room direkt. Vor Auslagerung auch diese zwei Aufrufe hinter den Adapter ziehen und das Status-Dictionary auf ein eigenes DTO abbilden.
+Dies sind Integrationsstellen, keine vollständigen Implementierungen der vorhandenen Core-Systeme. Session.start und der Raumzugriff sind inzwischen hinter LabSession gekapselt (CHT-8). LabSessionStatus ist das typisierte lokale Status-DTO (CHT-9); das rohe Snapshot-Dictionary bleibt kompatibel. LabAvatarView hält ausschließlich die lesende lokale Avatarprojektion (CHT-5).
 
 ## Empfehlung
 
@@ -34,3 +36,5 @@ Eigene Aufgaben bleiben Spielregeln, Ressourcen-Pipeline, Avatar und Animation, 
 2. Eine Aktion und einen FSM-Wechsel pro Schritt übertragen. Nur typisierte, rückspielbare Werte übernehmen. Nach jedem Schritt tests/run.py ausführen.
 3. Einen kleinen echten Levelabschnitt mit Treppe, Hang und schmaler Tür auswählen. Die analytischen Grenzen in einem separaten Zweig durch Cheetahs dokumentierte 3D-Körper aus addons/purr/docs/physics.md ersetzen. Keine parallele Auflösung durch Godot. Spawn, Randkontakt, Landung und E im gleichen Tick testen.
 4. Auf Apple Silicon und einem zweiten Gerät denselben Build, Rejoin, Relay und Web prüfen. Kosten pro Tick, CPU-Spitzen bei Replays, Bandbreite und sichtbare Korrekturen mit dem realen Spieler messen. Vor einer Migration des Core Frameworks Zielwerte festlegen und einen längeren Test mit wechselnden Netzbedingungen durchführen.
+
+[Plattform- und Transportabnahme](docs/PLATFORM-ACCEPTANCE.md) trennt lokale, externe und Browser-Nachweise.
