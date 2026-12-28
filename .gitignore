@@ -1,0 +1,4 @@
+.godot/
+builds/
+.purrnet-web-game-*.json
+__pycache__/

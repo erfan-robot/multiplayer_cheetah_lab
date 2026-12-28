@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-26ce-7903-bc85-702a8fcb863b",
+  "number": 6,
+  "title": "Evaluate small real-level collision and network robustness",
+  "kind": "task",
+  "description": "Separate branch for documented Cheetah 3D bodies, step/door/slope geometry; verify spawn, land, boundary and same-tick interaction under latency; record tick cost and bandwidth. No speculative custom network stack or parallel physics.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Assess suitability with a realistic but bounded scenario before deployment.",
+  "acceptance": [
+    {
+      "text": "Chosen collision API verified against pinned docs",
+      "met": false
+    },
+    {
+      "text": "Bounded repeatable test outcomes observed",
+      "met": false
+    },
+    {
+      "text": "Performance and failure limits documented",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:40.142Z",
+  "updatedAt": "2026-12-28T17:20:40.142Z"
+}

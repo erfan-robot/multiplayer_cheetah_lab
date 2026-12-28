@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-2681-760f-8881-ad6a87216387",
+  "number": 5,
+  "title": "Prove visual player boundary and one replay-safe action",
+  "kind": "task",
+  "description": "Keep host-owned pose projection and prevent independent Godot movement writes. Use the supplied player for a first small adapter; use actual Mimico avatar only when supplied. Add one replay-safe FSM/action witness and regression tests.",
+  "status": "todo",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Authoritative simulation stays separate from visual character and local effects.",
+  "acceptance": [
+    {
+      "text": "Host input and visual ownership remain isolated",
+      "met": false
+    },
+    {
+      "text": "No duplicate side effects on replay",
+      "met": false
+    },
+    {
+      "text": "Existing movement and interaction checks pass",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:40.065Z",
+  "updatedAt": "2026-12-28T17:20:40.065Z"
+}

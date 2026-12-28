@@ -1,0 +1,33 @@
+# Abnahmeprotokoll
+
+Im Projektordner mit Python 3.10+ und installiertem passendem purr nach dem ersten Editor-Build ausführen. Editor vorher schließen.
+
+```sh
+GODOT=/Applications/Godot.app/Contents/MacOS/Godot python3 tests/run.py
+# Linux mit godot im PATH
+python3 tests/run.py
+```
+
+Der Runner importiert, übernimmt die Resource-Werte, baut das Match, startet Solo und anschließend je ein frisches Host-/Client-Paar. Er erwartet die ausgelieferten Standardwerte, freie UDP-Ports 7777 und 7778 sowie eine freie lokale Loopback-Verbindung. Timeout, Diagnosen, fehlendes PASS und ungleiche Snapshots brechen den Lauf ab. Bei gestörtem Systemstart kann eine Wiederholung nach dem ersten Import erforderlich sein. Der Test verändert die eingetragenen Werte in den Szenen und project.godot entsprechend den Resources.
+
+## Ausgeführt unter Linux x86_64 mit Godot 4.7.2
+
+| Pfad | RTT beim Ablesen | erneut simulierte Client-Ticks | bestätigter Tick | Welthash beider Prozesse |
+|---|---:|---:|---:|---|
+| direkt, danach Leave/Rejoin | 7 ms | 6 | 224 | 75b750b313470dcb |
+| 90 ms zusätzlich je Richtung | 200 ms | 132 | 276 | fd63de9934be4d6b |
+| 5 % Verlustwahrscheinlichkeit | 14 ms | 11 | 206 | a7108e1aa1a602cf |
+| Jitter 0–50 ms | 76 ms | 30 | 223 | a8be320407fd9cf3 |
+| verspätete Client-Pakete | 14 ms | 143 | 236 | dea504e550496b2c |
+
+Solo bestand Bewegung, E und die rechte Wand bei x=7,6. Im Paar springt der Host, der Gast bewegt sich zur Box und aktiviert sie. Die lokale Positionsänderung wird nach sechs Ticks geprüft. Beim Latenzlauf müssen erneut simulierte Ticks auftreten. Beide Seiten vergleichen zusätzlich zum sichtbaren Ruhezustand die nichtleeren Hashes über Session.pause, show_tick und travel. Nur die Ticknummer wird über eine temporäre Datei ausgetauscht. Im Direktlauf prüft der Host den Wechsel von zwei Spielern auf einen und zurück. Der Gast prüft Pawn und erhaltene Box nach dem Rejoin.
+
+Messwerte sind Stichproben, keine garantierten Grenzwerte. Zufall, Scheduling und Eingabedauer ändern sich pro Lauf. Je Paar wird ein gemeinsamer Tick nach der Interaktion geprüft. Es gibt keinen Beweis für identische Zustände zu allen Zeiten. Der Modus Late input hält in jedem Block von 60 Client-Datagrammen ungefähr 15 für 220 ms zurück. Redundante Eingaben können früher eintreffen. Der Proxy manipuliert keine Nutzlast. Das vollständige Konsolenprotokoll liegt in results.log.
+
+## Manuell noch prüfen
+
+1. Zwei sichtbare Fenster wie im README starten. P1 und P2 jeweils in alle vier Außenwände laufen lassen. Diagonal weitertasten, dann loslassen. Erwartet werden gleiche Endpositionen und kein Durchtritt. Am Podest frontal laufen, springen und landen. Fußhöhe 0,65 auf dem Deck, sonst 0. Den violetten Würfel auf beiden Seiten beobachten.
+2. Mit beiden Figuren zur Mitte gehen. E gleichzeitig drücken und gedrückt halten. Ein Farbwechsel, gleiche letzte ID und nach 24 Ticks keine weitere Änderung ohne erneuten Druck. Danach mit der anderen Figur umschalten.
+3. B per Join Lab verbinden, Latency wählen, mehrmals Richtung wechseln. Die lokale Figur reagiert vor Ablauf der RTT. A zwischendurch springen lassen. Bei B Replay-Ticks und danach den Stillstand vergleichen. Loss, Jitter und Late input einzeln prüfen. Das Farbfeedback darf nach Korrektur nicht mehrfach als dauerhafte Aktivierung zählen.
+4. B auf Blackout setzen, bis der Host den Spieler entfernt. Auf Clean zurückstellen, eventuell Leave und dann Rejoin. Erwartet werden zwei Figuren, kein verwaister Avatar und der alte Boxzähler. Bei regulärem Leave wird eine neue Solositzung erzeugt.
+5. Online und Web nach README separat testen. Die lokale Testreihe deckt weder die visuelle Qualität noch die Erreichbarkeit externer Dienste ab.

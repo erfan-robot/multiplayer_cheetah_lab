@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-25b1-74f1-a2de-c8341495c785",
+  "number": 3,
+  "title": "Port baseline runner to dependency-light Deno TypeScript",
+  "kind": "task",
+  "description": "Preserve process isolation, timeouts, three role assertions and five transport profiles; keep original runner as reference until equivalent results.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Use a familiar Deno command without changing test semantics or Godot runtime.",
+  "acceptance": [
+    {
+      "text": "Same tests and failure detection",
+      "met": false
+    },
+    {
+      "text": "Deno task available",
+      "met": false
+    },
+    {
+      "text": "Independent full baseline passes",
+      "met": false
+    }
+  ],
+  "files": [
+    "tests/run.py",
+    "deno.json"
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:39.856Z",
+  "updatedAt": "2026-12-28T17:20:39.856Z"
+}

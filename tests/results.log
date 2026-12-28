@@ -1,0 +1,119 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 26, "predicted_tick": 26, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 0, "received_bytes": 0, "server": true, "open": false, "consensus": 0, "room": "", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 0, "received_rate": 0, "again_rate": 0, "ahead_ticks": 0 }
+EARLY (-2.052204, 0.0, 0.0)
+STATE ["1 (-0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 1 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 145, "predicted_tick": 145, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 0, "received_bytes": 0, "server": true, "open": false, "consensus": 0, "room": "", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 0, "received_rate": 0, "again_rate": 0, "ahead_ticks": 0 }
+PASS solo
+
+MODE 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 7, "verified_tick": 146, "predicted_tick": 148, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 1359, "received_bytes": 2517, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 2648, "received_rate": 3457, "again_rate": 0, "ahead_ticks": 2 }
+EARLY (2.061149, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 7, "verified_tick": 265, "predicted_tick": 267, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6544, "received_bytes": 9348, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 6, "sent_rate": 2639, "received_rate": 3414, "again_rate": 0, "ahead_ticks": 2 }
+HASH 224 75b750b313470dcb
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 147, "predicted_tick": 147, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 2566, "received_bytes": 1283, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 3473, "received_rate": 2651, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 227, "predicted_tick": 227, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7153, "received_bytes": 4736, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 3343, "received_rate": 2575, "again_rate": 0, "ahead_ticks": 0 }
+HASH 224 75b750b313470dcb
+PASS host
+
+MODE 1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 200, "verified_tick": 186, "predicted_tick": 200, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 3489, "received_bytes": 6398, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 7998, "received_rate": 12950, "again_rate": 0, "ahead_ticks": 14 }
+EARLY (2.048369, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 200, "verified_tick": 306, "predicted_tick": 319, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 8990, "received_bytes": 23158, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 132, "sent_rate": 2117, "received_rate": 8155, "again_rate": 0, "ahead_ticks": 13 }
+HASH 276 fd63de9934be4d6b
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 193, "predicted_tick": 193, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7319, "received_bytes": 3105, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 13517, "received_rate": 7310, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 279, "predicted_tick": 279, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 19436, "received_bytes": 7297, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 8472, "received_rate": 2969, "again_rate": 0, "ahead_ticks": 0 }
+HASH 276 fd63de9934be4d6b
+PASS host
+
+MODE 2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 7, "verified_tick": 127, "predicted_tick": 129, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 1266, "received_bytes": 3008, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 1, "sent_rate": 2147, "received_rate": 4133, "again_rate": 0, "ahead_ticks": 2 }
+EARLY (2.082609, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 14, "verified_tick": 245, "predicted_tick": 248, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6337, "received_bytes": 11149, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 11, "sent_rate": 2293, "received_rate": 4375, "again_rate": 0, "ahead_ticks": 3 }
+HASH 206 a7108e1aa1a602cf
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 126, "predicted_tick": 126, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 3034, "received_bytes": 1093, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 8063, "received_rate": 2303, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.25, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 209, "predicted_tick": 209, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 8887, "received_bytes": 4526, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 4328, "received_rate": 2321, "again_rate": 0, "ahead_ticks": 0 }
+HASH 206 a7108e1aa1a602cf
+PASS host
+
+MODE 3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 76, "verified_tick": 141, "predicted_tick": 147, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 2185, "received_bytes": 6978, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 5, "sent_rate": 2720, "received_rate": 8457, "again_rate": 19, "ahead_ticks": 6 }
+EARLY (2.15941, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.333333, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 76, "verified_tick": 260, "predicted_tick": 266, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 7372, "received_bytes": 22937, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 30, "sent_rate": 2464, "received_rate": 7809, "again_rate": 0, "ahead_ticks": 6 }
+HASH 223 a8be320407fd9cf3
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 138, "predicted_tick": 138, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6501, "received_bytes": 1727, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 18017, "received_rate": 4454, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.333333, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 226, "predicted_tick": 226, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 18444, "received_bytes": 5569, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 8048, "received_rate": 2717, "again_rate": 0, "ahead_ticks": 0 }
+HASH 223 a8be320407fd9cf3
+PASS host
+
+MODE 4
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 2, "ping_ms": 13, "verified_tick": 157, "predicted_tick": 160, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 2010, "received_bytes": 3614, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 1, "sent_rate": 2130, "received_rate": 4206, "again_rate": 0, "ahead_ticks": 3 }
+EARLY (2.14572, 0.0, 0.0)
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.666667, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 2, "ping_ms": 14, "verified_tick": 272, "predicted_tick": 279, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 6497, "received_bytes": 14140, "server": false, "open": false, "consensus": 0, "room": "127.0.0.1:7778", "message": "", "quit": false, "disconnects": 0, "again_ticks": 143, "sent_rate": 2268, "received_rate": 6263, "again_rate": 141, "ahead_ticks": 7 }
+HASH 236 dea504e550496b2c
+PASS client
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START (-2.5, 0.0, 0.0) { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 159, "predicted_tick": 159, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 3756, "received_bytes": 1855, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 4248, "received_rate": 4600, "again_rate": 0, "ahead_ticks": 0 }
+STATE ["1 (-2.5, 0.0, 0.0) 0.000 (0.0, 0.0)", "2 (0.666667, 0.0, 0.0) 0.000 (0.0, 0.0)"] 1 2 0
+NET { "state": 2, "reason": 0, "player": 1, "ping_ms": 0, "verified_tick": 239, "predicted_tick": 239, "delay_ticks": 0, "resyncs": 0, "world_resends": 0, "repairs": 0, "sent_bytes": 11256, "received_bytes": 5214, "server": true, "open": true, "consensus": 0, "room": "127.0.0.1:7777", "message": "", "quit": false, "disconnects": 0, "again_ticks": 0, "sent_rate": 6485, "received_rate": 1693, "again_rate": 0, "ahead_ticks": 0 }
+HASH 236 dea504e550496b2c
+PASS host
+
+SUITE PASS

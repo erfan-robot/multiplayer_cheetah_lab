@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/pawn.gd" id="1"]
+
+[node name="Pawn" type="Node3D"]
+script = ExtResource("1")
+speed = 5.0
+gravity = 20.0
+jump_speed = 7.5
+radius = 0.4
+half_width = 8.0
+half_depth = 5.0
+reach = 2.0
+step_height = 0.65

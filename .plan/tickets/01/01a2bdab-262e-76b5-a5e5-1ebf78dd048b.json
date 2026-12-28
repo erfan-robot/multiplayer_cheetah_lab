@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-262e-76b5-a5e5-1ebf78dd048b",
+  "number": 4,
+  "title": "Complete LabSession adapter and typed status contract",
+  "kind": "task",
+  "description": "Encapsulate remaining Session.start and Session.room accesses from scripts/app/main.gd behind LabSession adapter; define explicit status DTO fields preserving HUD and connection behavior. Use existing simulated state only; no extra gameplay.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Keep game UI/presentation independent from session implementation.",
+  "acceptance": [
+    {
+      "text": "No direct Session access in menu code",
+      "met": false
+    },
+    {
+      "text": "Status DTO preserves existing HUD data",
+      "met": false
+    },
+    {
+      "text": "Solo and two-player regression suite passes",
+      "met": false
+    }
+  ],
+  "files": [
+    "scripts/app/main.gd",
+    "scripts/networking/session_adapter.gd",
+    "scripts/presentation/world.gd"
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:39.982Z",
+  "updatedAt": "2026-12-28T17:20:39.982Z"
+}

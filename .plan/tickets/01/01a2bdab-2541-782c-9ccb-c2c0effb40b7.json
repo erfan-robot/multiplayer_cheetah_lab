@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-2541-782c-9ccb-c2c0effb40b7",
+  "number": 2,
+  "title": "Reproduce the supplied two-player headless baseline",
+  "kind": "task",
+  "description": "Verify official Cheetah vendor pin and compiler checksum, Godot 4.7.2 Standard or explicitly record version difference. Run Solo, local UDP host/client, leave/rejoin and all five disturbance modes; compare confirmed world hashes. Do not claim online or Web validation.",
+  "status": "todo",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Make the known checks reproducible before modifying architecture.",
+  "acceptance": [
+    {
+      "text": "Verify exact toolchain provenance",
+      "met": false
+    },
+    {
+      "text": "Local test suite has independent reproducible results or a specific blocker",
+      "met": false
+    },
+    {
+      "text": "No external relay or account credentials used",
+      "met": false
+    }
+  ],
+  "files": [
+    "tests/run.py",
+    "tests/probe.gd",
+    "tests/build.gd",
+    "tests/TESTS.md"
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:39.745Z",
+  "updatedAt": "2026-12-28T17:20:39.745Z"
+}

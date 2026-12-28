@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-2714-7468-b11a-5ad8479b355d",
+  "number": 7,
+  "title": "Verify Apple Silicon, Relay and Web separately",
+  "kind": "task",
+  "description": "Prepare explicit requirements for Apple Silicon second device, rejoin and browser; only use test relay/network account if owner authorizes. Record compatibility and limits, no actual public deployment without approval.",
+  "status": "todo",
+  "priority": "low",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Keep unverified external/visual deployment separate from local evidence.",
+  "acceptance": [
+    {
+      "text": "Document platform and transport prerequisites",
+      "met": false
+    },
+    {
+      "text": "Separate local, relay and browser evidence",
+      "met": false
+    },
+    {
+      "text": "No secrets or unrequested publication",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:40.212Z",
+  "updatedAt": "2026-12-28T17:20:40.212Z"
+}

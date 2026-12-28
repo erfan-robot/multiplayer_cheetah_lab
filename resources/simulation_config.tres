@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SimulationConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/app/simulation_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tick_rate = 60
+half_width = 8.0
+half_depth = 5.0
+reach = 2.0
+cooldown = 24
+period = 180
+amplitude = 3.0
+spawn_x = 2.5
+step_height = 0.65

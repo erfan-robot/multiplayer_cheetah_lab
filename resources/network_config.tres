@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NetworkConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/app/network_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_players = 2
+port = 7777
+proxy_port = 7778
+latency_ms = 90
+jitter_ms = 25
+loss_percent = 5
+late_ms = 220

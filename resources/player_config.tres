@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlayerConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/app/player_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 5.0
+jump_speed = 7.5
+gravity = 20.0
+radius = 0.4

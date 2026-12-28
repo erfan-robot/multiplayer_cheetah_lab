@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/simulation/arena.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interaction_box.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/simulation/beacon.gd" id="4"]
+
+[ext_resource type="Script" path="res://scripts/app/main.gd" id="5"]
+
+[node name="Lab" type="Node3D"]
+script = ExtResource("5")
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("1")
+pawn = ExtResource("2")
+spawn_x = 2.5
+
+[node name="Switch" parent="." instance=ExtResource("3")]
+
+[node name="Beacon" type="Node3D" parent="."]
+script = ExtResource("4")
+period = 180
+amplitude = 3.0

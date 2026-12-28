@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdab-24d8-7b9a-8344-b69abdb91ec7",
+  "number": 1,
+  "title": "Import supplied Cheetah Lab 0.1 snapshot and pin Plantool batch workflow",
+  "kind": "task",
+  "description": "Preserve the provided Godot project and MIT-licensed pinned Cheetah vendor sources and binaries, exclude local caches and credentials. Use the exact reviewed Plantool next-batch draft pin for the experiment, no production migration.",
+  "status": "in_progress",
+  "priority": "urgent",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Create the exact measured baseline before changing simulation or networking.",
+  "acceptance": [
+    {
+      "text": "Original project source and assets preserved in private repository",
+      "met": false
+    },
+    {
+      "text": "Pinned Deno Plantool and roadmap initialized",
+      "met": true
+    },
+    {
+      "text": "Evidence distinguishes imported prior test logs from independently executed verification",
+      "met": true
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:20:39.640Z",
+  "updatedAt": "2026-12-28T17:21:06.841Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T17:21:06.642Z",
+    "expiresAt": "2026-12-28T18:21:06.642Z"
+  }
+}

@@ -39,3 +39,22 @@ Das HUD zeigt Rolle, lokale ID, Raum, Match-Tick, bestätigten Tick, Hz, RTT, Re
 [PurrNet/Cheetah-Godot v0.56.0](https://github.com/PurrNet/Cheetah-Godot/tree/91376faa0c2df786d8020eccca7c919d9f7c644c), Commit 91376faa0c2df786d8020eccca7c919d9f7c644c. Beide Add-on-Ordner sind enthalten. Siehe addons/purr/LICENSE, plugin.cfg und purr.json für Version und Compiler-Prüfsummen. Kein automatischer Wechsel auf main. Die offizielle [GDScript-Dokumentation](https://purrnet.dev/docs/cheetah/godot) und die zum Commit gehörenden [Anleitungen](addons/purr/docs/index.md) sind die API-Grundlage. Einstieg über getting-started.md, network.md, spawning.md, input.md, settings.md, testing.md und share-link.md im selben Ordner.
 
 Die Simulation liegt in scripts/player, scripts/interaction und scripts/simulation. scripts/networking kapselt Sitzungen und Störungen, scripts/presentation baut die Welt, scripts/app verbindet UI und Resources. Szenen liegen in scenes, Prüfungen in tests.
+
+## Plantool (Entwicklung und Messung)
+
+Das Projekt pinnt Plantool als Git-Submodule auf den CI-geprüften
+experimentellen Next-Batch-Stand (PR 82), nicht auf bewegliches main.
+
+```sh
+deno task plan:setup
+deno task plan next batch --limit 10 --budget 24000 --format json
+deno task plan context CHT-2
+deno task plan validate
+deno task test:baseline
+```
+
+Der letzte Befehl startet den bereits gelieferten Python-/Godot-Runner;
+die Umstellung des Runners auf Deno ist als CHT-3 geplant. `plan validate`
+prüft nur Planung, nicht den Godot-Build. Keine Veröffentlichung oder
+externen Relay-Tests im automatischen Baseline-Lauf. Siehe
+[Messprotokoll](docs/MEASUREMENT.md).
