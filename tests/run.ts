@@ -103,6 +103,32 @@ export function requirePairAgreement(host: string, client: string): void {
     throw new Error("Different settled states or missing second player");
   }
 }
+export function sameTickWitness(
+  result: ProcessResult,
+  role: "host" | "client",
+): string {
+  validateResult(result, undefined, "PASS same_tick " + role);
+  const lines = processLog(result).split(/\r?\n/);
+  const attempts = lines.filter((line) => /^ATTEMPTS /.test(line));
+  const evidence = attempts.length === 1
+    ? /^ATTEMPTS \[(\d+), (\d+)\] target=(\d+) changes=1 actor=[1-9]\d*$/.exec(
+      attempts[0],
+    )
+    : null;
+  const hashes = lines.filter((line) => /^SAME_TICK_HASH /.test(line));
+  if (
+    !evidence || evidence[1] !== evidence[2] ||
+    Number(evidence[1]) < Number(evidence[3]) ||
+    hashes.length !== 1 ||
+    !/^SAME_TICK_HASH \d+ [a-fA-F0-9]{16}$/.test(hashes[0]) ||
+    hashes[0].endsWith("0000000000000000")
+  ) {
+    throw new Error(
+      "Missing or invalid same-tick action/confirmed hash witness: " + role,
+    );
+  }
+  return attempts[0] + hashes[0];
+}
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 async function runBaseline(): Promise<void> {
@@ -170,6 +196,12 @@ async function runBaseline(): Promise<void> {
       undefined,
       "PASS visual_projection",
     );
+    await finish(
+      start("--fixed-fps", "120", "--script", "tests/native_geometry_probe.gd"),
+      45000,
+      undefined,
+      "PASS native_geometry",
+    );
     await finish(probe("solo", 0), 45000, "solo");
     for (let mode = 0; mode < 5; mode++) {
       console.log("MODE", mode);
@@ -186,6 +218,31 @@ async function runBaseline(): Promise<void> {
       } finally {
         await cleanupProcess(host);
       }
+    }
+    console.log("SAME_TICK LATENCY");
+    const competing = (role: "host" | "client") =>
+      start(
+        "--script",
+        "tests/same_tick_probe.gd",
+        "--",
+        role,
+        temp + "/same-tick",
+      );
+    const simultaneousHost = competing("host");
+    try {
+      await sleep(1300);
+      const clientResult = await finishProcess(competing("client"), 45000);
+      console.log(processLog(clientResult));
+      const hostResult = await finishProcess(simultaneousHost, 45000);
+      console.log(processLog(hostResult));
+      if (
+        sameTickWitness(clientResult, "client") !==
+          sameTickWitness(hostResult, "host")
+      ) {
+        throw new Error("Competing-action witnesses differ across peers");
+      }
+    } finally {
+      await cleanupProcess(simultaneousHost);
     }
     console.log("SUITE PASS");
   } finally {

@@ -1,30 +1,27 @@
 class_name LabPawn
-extends SimulatedIdentity
+extends SimulatedCharacterBody3D
 
 ## Assigned seat, independent of reconnect ID.
 var seat: int = 0
 ## Vertical speed in metres per second.
 var vertical: float = 0.0
+## Captured in simulated tick; never query Godot contacts from presentation.
+var grounded: bool = false
+var wall_contact: bool = false
 ## Last simulated direction, including prediction.
 var direction: Vector2 = Vector2.ZERO
 ## Jump edge memory.
 var jumping: bool = false
 ## Use edge memory.
 var using_box: bool = false
+## Tick of a valid in-range attempt, even if the cooldown rejects it.
+var attempt_tick: int = -1
 ## Horizontal speed in metres per second.
 @export var speed: float = 5.0
 ## Upward impulse in metres per second.
 @export var jump_speed: float = 7.5
 ## Downward acceleration.
 @export var gravity: float = 20.0
-## Horizontal half extent.
-@export var radius: float = 0.4
-## Inside edge of east wall.
-@export var half_width: float = 8.0
-## Inside edge of south wall.
-@export var half_depth: float = 5.0
-## Raised deck height.
-@export var step_height: float = 0.65
 ## Interaction distance from origin.
 @export var reach: float = 2.0
 
@@ -40,32 +37,23 @@ func _advance(delta: float) -> void:
 	direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	var jump: bool = Input.is_key_pressed(KEY_SPACE)
 	var use: bool = Input.is_key_pressed(KEY_E)
-	var p: Vector3 = position
-	var deck: float = 0.0
-	if absf(p.x) < 2.0 + radius and p.z < -2.0 + radius:
-		deck = step_height
-	if jump and not jumping and p.y <= deck and vertical <= 0.0:
-		vertical = jump_speed
+	velocity.x = direction.x * speed
+	velocity.z = direction.y * speed
+	if jump and not jumping and is_on_floor():
+		velocity.y = jump_speed
 	jumping = jump
-	vertical -= gravity * delta
-	p.y += vertical * delta
-	var x: float = clampf(p.x + direction.x * speed * delta, radius - half_width, half_width - radius)
-	var z: float = clampf(p.z + direction.y * speed * delta, radius - half_depth, half_depth - radius)
-	if p.y < step_height and position.y < step_height:
-		if absf(x) < 2.0 + radius and p.z < -2.0 + radius:
-			x = p.x
-		if absf(x) < 2.0 + radius and z < -2.0 + radius:
-			z = p.z
-	p.x = x
-	p.z = z
-	deck = 0.0
-	if absf(x) < 2.0 + radius and z < -2.0 + radius:
-		deck = step_height
-	if p.y <= deck:
-		p.y = deck
-		vertical = 0.0
-	position = p
-	if use and not using_box and p.length_squared() <= reach * reach:
+	velocity.y -= gravity * delta
+	move_and_slide()
+	grounded = is_on_floor()
+	# Once grounded, downward velocity is no longer an airborne state.
+	if grounded and velocity.y < 0.0:
+		velocity.y = 0.0
+	wall_contact = is_on_wall()
+	vertical = velocity.y
+	# Physics applies displacement after the tick callback. Use the
+	# authoritative start-of-tick position for the interaction range.
+	if use and not using_box and position.length_squared() <= reach * reach:
+		attempt_tick = Match.tick
 		for box: LabSwitch in Simulated.find_all(LabSwitch):
 			box.activate(owner_id)
 	using_box = use

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-6",
+  "experimentalBase": "66b3cb490091a8aa467a2570336cfdecd959bc98",
+  "method": "Direct implementation using Plantool next batch and context. Native Cheetah character body and authored physics fixture; no model candidate.",
+  "contextStart": "2026-12-28T18:12:55Z",
+  "contextEnd": "2026-12-28T18:12:56Z",
+  "firstEditCommand": "2026-12-28T18:13:15Z",
+  "firstTestCommand": "2026-12-28T18:13:15Z",
+  "failedAttempts": [
+    {
+      "phase": "first full native candidate",
+      "wallSeconds": 26.35,
+      "reason": "Solo passed. Direct mode confirmed hash matched but precise settled vertical velocity differed. Fixed grounded velocity reset; existing gate unchanged."
+    },
+    {
+      "phase": "first same-tick probe",
+      "reason": "Both peers observed attempts [-1, 263] and one accepted change. Driver had not actually moved client into range. No success claim."
+    },
+    {
+      "phase": "second same-tick probe with debug",
+      "reason": "Client settled at x=2.08333 outside reach; attempts [-1,246]. Add measured position precondition and initial join catch-up."
+    }
+  ],
+  "intermediateChecks": [
+    {
+      "phase": "native baseline after contacts fix",
+      "wallSeconds": 49.515,
+      "fullSuite": "PASS",
+      "scope": "Original five network pairs; before added geometry and competing test."
+    },
+    {
+      "phase": "solo geometry before doorpost-block check",
+      "result": "PASS",
+      "profile": {
+        "ticks": 210,
+        "tick_ms": 0.0761909095238096
+      }
+    },
+    {
+      "phase": "competing latency probe after driver fix",
+      "result": "PASS",
+      "attemptTick": 284,
+      "confirmedTick": 375,
+      "hash": "1ae829d8f0479dbd",
+      "replayedClientTicks": 255
+    }
+  ],
+  "denoRunnerTestsPassed": 4,
+  "deno": {
+    "fullSuite": "PASS",
+    "wallSeconds": 59.26,
+    "geometry": [
+      "step (-2.5, 0.203, 2.231833) grounded=true",
+      "doorway (0.881268, 0.003, 2.298657) grounded=true",
+      "slope (2.641266, 0.567961, 2.298657) grounded=true",
+      "blocked doorpost (0.523, 0.003, 1.38199) wall=true"
+    ],
+    "nativeProfile": {
+      "systems_ms": 0.0520918466666667,
+      "tick_ms": 0.0527608566666667,
+      "ticks": 300
+    },
+    "pairs": [
+      {
+        "mode": 0,
+        "verifiedTick": 223,
+        "hash": "3506d5682d56344d",
+        "equal": true
+      },
+      {
+        "mode": 1,
+        "verifiedTick": 244,
+        "hash": "33d35d3c9cc0c8ae",
+        "equal": true
+      },
+      {
+        "mode": 2,
+        "verifiedTick": 237,
+        "hash": "250b9059f0ac9daf",
+        "equal": true
+      },
+      {
+        "mode": 3,
+        "verifiedTick": 231,
+        "hash": "7eaf79d2bee0ce0c",
+        "equal": true
+      },
+      {
+        "mode": 4,
+        "verifiedTick": 233,
+        "hash": "0a70bcb6338c2a22",
+        "equal": true
+      }
+    ],
+    "sameTick": {
+      "attemptTick": 295,
+      "target": 295,
+      "acceptedChanges": 1,
+      "actor": 1,
+      "confirmedTick": 386,
+      "hash": "f56e89d1b522f7df",
+      "profiles": [
+        {
+          "received_bytes": 56356,
+          "received_rate": 5757,
+          "replayed_ticks": 229,
+          "role": "client",
+          "sent_bytes": 14535,
+          "sent_rate": 2580,
+          "tick_ms": 0.0836838641975309,
+          "ticks": 486
+        },
+        {
+          "received_bytes": 14468,
+          "received_rate": 2453,
+          "replayed_ticks": 0,
+          "role": "host",
+          "sent_bytes": 57218,
+          "sent_rate": 4041,
+          "tick_ms": 0.154505965384615,
+          "ticks": 260
+        }
+      ]
+    }
+  },
+  "reference": {
+    "fullSuite": "PASS",
+    "wallSeconds": 60.113,
+    "geometry": [
+      "step (-2.5, 0.203, 2.231833) grounded=true",
+      "doorway (0.881268, 0.003, 2.298657) grounded=true",
+      "slope (2.641266, 0.567961, 2.298657) grounded=true",
+      "blocked doorpost (0.523, 0.003, 1.38199) wall=true"
+    ],
+    "nativeProfile": {
+      "systems_ms": 0.0679660033333333,
+      "tick_ms": 0.0688615233333333,
+      "ticks": 300
+    },
+    "pairs": [
+      {
+        "mode": 0,
+        "verifiedTick": 209,
+        "hash": "e01e866da857f049",
+        "equal": true
+      },
+      {
+        "mode": 1,
+        "verifiedTick": 248,
+        "hash": "9bcf987107dc4210",
+        "equal": true
+      },
+      {
+        "mode": 2,
+        "verifiedTick": 208,
+        "hash": "b422bc714c79c195",
+        "equal": true
+      },
+      {
+        "mode": 3,
+        "verifiedTick": 232,
+        "hash": "5df6ed671ade0eab",
+        "equal": true
+      },
+      {
+        "mode": 4,
+        "verifiedTick": 231,
+        "hash": "637534758030527c",
+        "equal": true
+      }
+    ],
+    "sameTick": {
+      "attemptTick": 317,
+      "target": 317,
+      "acceptedChanges": 1,
+      "actor": 1,
+      "confirmedTick": 408,
+      "hash": "1c269ec23cf7066f",
+      "profiles": [
+        {
+          "received_bytes": 56451,
+          "received_rate": 6675,
+          "replayed_ticks": 262,
+          "role": "client",
+          "sent_bytes": 15129,
+          "sent_rate": 2663,
+          "tick_ms": 0.114401845679012,
+          "ticks": 486
+        },
+        {
+          "received_bytes": 15092,
+          "received_rate": 2746,
+          "replayed_ticks": 0,
+          "role": "host",
+          "sent_bytes": 57338,
+          "sent_rate": 3862,
+          "tick_ms": 0.2515755,
+          "ticks": 260
+        }
+      ]
+    }
+  },
+  "limits": "Linux x86_64 Godot 4.7.2 / Purr 0.56.0; loopback synthetic geometry, 2 players. Fixed fps geometry is headless only; actual PurrProfile sums systems_ms and after_ms over recorded ticks. Network rates at snapshot and cumulative counters, not wire exhaustion test. No production or cross-platform inference; no verified independent active-agent time; overlapping architecture work and cloud reinstallation make wall-clock end-to-end comparisons invalid."
+}

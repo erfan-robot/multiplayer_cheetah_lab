@@ -9,8 +9,13 @@ func _initialize() -> void:
 		printerr("Invalid dimensions, timing, seat count or ports")
 		quit(1)
 		return
-	_update("scenes/player.tscn","Pawn",player,["speed","gravity","jump_speed","radius"])
-	_update("scenes/player.tscn","Pawn",sim,["half_width","half_depth","reach","step_height"])
+	# Authored native collision geometry is fixed for this bounded experiment.
+	if not is_equal_approx(sim.half_width,8.0) or not is_equal_approx(sim.half_depth,5.0) or not is_equal_approx(sim.step_height,0.65) or not is_equal_approx(player.radius,0.4):
+		printerr("Native fixture geometry uses fixed arena size, step height and capsule radius")
+		quit(1)
+		return
+	_update("scenes/player.tscn","Pawn",player,["speed","gravity","jump_speed"])
+	_update("scenes/player.tscn","Pawn",sim,["reach"])
 	_update("scenes/interaction_box.tscn","Switch",sim,["cooldown"])
 	_update("scenes/main.tscn","Arena",sim,["spawn_x"])
 	_update("scenes/main.tscn","Beacon",sim,["period","amplitude"])
