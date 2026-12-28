@@ -5,7 +5,7 @@
   "title": "Generate dependency diagrams and PlantUML from source graph",
   "kind": "feature",
   "description": "Generate a responsive SVG module DAG, clickable module nodes and two downloadable PlantUML source views (module and file/class references) from the existing static graph. No remote rendering, Java or browser dependency for SVG. Extend strict public output allowlist and tests. No speculative sequence diagrams or full class call graph.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -26,7 +26,7 @@
     },
     {
       "text": "PR CI succeeds, no separate deployment from experiment branch",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -39,10 +39,11 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T18:53:41.705Z",
-  "updatedAt": "2026-12-28T18:56:37.640Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T18:53:41.925Z",
-    "expiresAt": "2026-12-28T20:23:41.925Z"
-  }
+  "updatedAt": "2026-12-28T18:58:34.106Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Responsive SVG module graph and two downloadable PlantUML text projections generated from same validated graph. Repeated outputs identical, both PlantUML variants locally sandbox-rendered and SVG visually inspected. PR build verified; no deployment from draft.",
+    "verifiedBy": "4 architecture tests, exact six-file artifact, 5 module nodes/6 directed edges, 19 file nodes/31 typed references; PR CI runs 52363350224 and 52363350213 successful."
+  },
+  "completedAt": "2026-12-28T18:58:34.106Z"
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be04-c806-7eb3-a9a4-13a80e8318dd",
+  "ticketId": "01a2be00-51c9-7da2-a348-707ea1f375c7",
+  "body": "Responsive SVG module graph and two downloadable PlantUML text projections generated from same validated graph. Repeated outputs identical, both PlantUML variants locally sandbox-rendered and SVG visually inspected. PR build verified; no deployment from draft.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T18:58:34.118Z"
+}
