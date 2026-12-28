@@ -1,0 +1,41 @@
+# Mimico · Cheetah Lab 0.1
+
+Isoliertes Zwei-Spieler-Projekt. Zum Test bitte einen eigenen Ordner verwenden. Kein Hauptprojekt und keine Kontodaten nötig.
+
+## Start
+
+1. ZIP entpacken und in **Godot 4.7.2 Standard** die Datei project.godot importieren. Getestet unter Linux x86_64. Die offizielle Anleitung nennt 4.4+, aber der Import dieses Pins scheiterte hier mit 4.4.1. Auf dem Mac ist das Toolchain-Paket für Apple Silicon im Manifest aufgeführt. macOS wurde hier nicht ausgeführt.
+2. Cheetah ist unter Projekt → Projekteinstellungen → Plugins aktiviert. Den ersten Download des passenden nativen Compilers im Cheetah-Panel abwarten. Internet und Schreibzugriff auf den lokalen Cache werden dafür benötigt. Bei vorhandenem Compiler kann PURR auf dessen ausführbare Datei zeigen.
+3. F5 oder scenes/main.tscn öffnen und F6. Bei Bedarf Project → Tools → Cheetah → Build. **Solo** startet einen eigenen Test. Die einzelnen Objekt-Szenen benötigen die Hauptszene.
+4. Über das Debug-Menü zwei Instanzen starten oder im Projektverzeichnis nach dem ersten Build in zwei Terminals jeweils `godot --path .` ausführen. macOS mit Standardinstallation verwendet z. B. `/Applications/Godot.app/Contents/MacOS/Godot --path .`. Fenster nebeneinander anordnen.
+5. A klickt **Host lokal**, B lässt das Codefeld leer und klickt **Join**. Die feste lokale Raumadresse ist 127.0.0.1:7777. Nur ein Host pro Port. **Join Lab** führt B stattdessen über den Störpfad. Die Auswahl rechts daneben gilt nur für diesen Pfad.
+6. Im fokussierten Fenster mit Pfeilen gehen, mit Leertaste springen. Von der Startposition zwei Meter zur Mitte gehen, E einmal drücken. Die Box wechselt zwischen Gelb und Grün. Erneut drücken nach 24 Ticks. B verlässt mit **Leave**, wartet auf Solo und klickt **Rejoin**. Der Spieler spawnt neu. Der Boxzustand bleibt beim Host.
+
+## Online und Browser
+
+**Relay host** verwendet die Standard-Räume von Cheetah. Den angezeigten Code auf B eintragen und **Join** wählen. Zum Kopieren den Code aus dem HUD ablesen. Ohne Verknüpfung gilt der geteilte Testdienst, für Produktion ein Projekt im Cheetah-Panel verknüpfen. Kein Schlüssel im Archiv. Dieser Pfad wurde nicht live getestet.
+
+Für einen **lokalen PurrRelay-Server** konnte ich im gepinnten Godot-Paket keine dokumentierte Start- und Endpoint-Konfiguration verifizieren. Deshalb gibt es keinen spekulativen Serverbefehl. Host lokal ist direkter Godot-UDP-Transport von Cheetah. Auch der Lab-Proxy ist kein PurrRelay. Eine eigene Serverinstanz und Relay sind getrennte Entscheidungen.
+
+Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) mit Web-Exportvorlagen derselben Godot-Version. Web-Preset hinzufügen, in einen separaten Ordner als index.html exportieren und per lokalem Webserver ausliefern, z. B. im Ausgabeordner `python3 -m http.server 8080 --bind 127.0.0.1`. Zwei sichtbare Fenster auf http://127.0.0.1:8080 öffnen. Relay host und Code-Join testen, Box betätigen, Rejoin prüfen. Der Web-Runner nennt WebRTC/PurrLay. Keine lokalen UDP-Buttons im Browser verwenden. Ein separater WebSocket-Transport wurde nicht verifiziert. Kein Web-Build veröffentlicht oder getestet.
+
+## Konfiguration und Debug
+
+Die drei .tres in resources/ direkt im Inspector bearbeiten und speichern. Für geänderte Simulationswerte Editor schließen und aus dem Projektordner ausführen
+
+```sh
+godot --headless --import
+godot --headless --script tests/build.gd
+```
+
+Danach Projekt neu öffnen. Beide Seiten müssen denselben Build haben. Der Build überträgt skalare Werte in die vorhandenen Szenen und Projekteinstellungen. Keine Resource wird ersetzt. Das Skript erwartet die mitgelieferten Szenen- und Knotennamen. Standardwerte für die automatischen Tests beibehalten.
+
+Das HUD zeigt Rolle, lokale ID, Raum, Match-Tick, bestätigten Tick, Hz, RTT, Resyncs, Positionen, letzten simulierten Input und Boxstatus. Remote-Input kann vorhergesagt sein. Der Rohinhalt des letzten Pakets ist nicht verfügbar. Replay-Ticks sind der kumulative Wert again_ticks. Rollbacks ≥ zählt Frames mit Zuwachs, mehrere Korrekturen pro Frame sind möglich. Für Detailmessungen den Cheetah-Profiler im Debugger aufnehmen. Bei fehlendem Spawn Verbindungsstatus, Ports und Build-Diagnosen prüfen.
+
+[Tests und Grenzen](tests/TESTS.md) · [Architektur und Entscheidung](ARCHITECTURE.md) · [Änderungen](CHANGELOG.md)
+
+## Herkunft
+
+[PurrNet/Cheetah-Godot v0.56.0](https://github.com/PurrNet/Cheetah-Godot/tree/91376faa0c2df786d8020eccca7c919d9f7c644c), Commit 91376faa0c2df786d8020eccca7c919d9f7c644c. Beide Add-on-Ordner sind enthalten. Siehe addons/purr/LICENSE, plugin.cfg und purr.json für Version und Compiler-Prüfsummen. Kein automatischer Wechsel auf main. Die offizielle [GDScript-Dokumentation](https://purrnet.dev/docs/cheetah/godot) und die zum Commit gehörenden [Anleitungen](addons/purr/docs/index.md) sind die API-Grundlage. Einstieg über getting-started.md, network.md, spawning.md, input.md, settings.md, testing.md und share-link.md im selben Ordner.
+
+Die Simulation liegt in scripts/player, scripts/interaction und scripts/simulation. scripts/networking kapselt Sitzungen und Störungen, scripts/presentation baut die Welt, scripts/app verbindet UI und Resources. Szenen liegen in scenes, Prüfungen in tests.
