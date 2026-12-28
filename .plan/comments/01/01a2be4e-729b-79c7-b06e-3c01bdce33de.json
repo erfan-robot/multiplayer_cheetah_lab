@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be4e-729b-79c7-b06e-3c01bdce33de",
+  "ticketId": "01a2be49-0c41-783e-af42-d4784a9e3866",
+  "body": "Static no-thread browser probe worked on /play/ without COOP/COEP, local Solo at tick 101 and explicit PASS exported_solo; zero external requests. Known native WASM GDExtension warning and matching browser error messages remain, documented as non-clean release. No public deploy.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:19:01.915Z"
+}

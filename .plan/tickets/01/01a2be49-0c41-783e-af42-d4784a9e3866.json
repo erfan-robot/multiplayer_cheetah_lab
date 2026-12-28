@@ -5,7 +5,7 @@
   "title": "Verify static Web solo artifact independent of backend",
   "kind": "task",
   "description": "Build a single-thread Godot Web/Cheetah local test artifact, serve via local static HTTP and verify actual browser rendering, local solo and no external network. Prepare an optional /play/ GitHub Pages layout but do not publish without approval. External multiplayer remains CHT-18.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,18 +14,24 @@
   "acceptance": [
     {
       "text": "Pinned Web template and self-contained HTML/JS/WASM/PCK verified",
-      "met": false
+      "met": true
     },
     {
       "text": "Browser solo smoke passes or precise compatibility blocker documented",
-      "met": false
+      "met": true
     },
     {
       "text": "No hosted multiplayer or public publication without authorization",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T20:13:08.033Z",
-  "updatedAt": "2026-12-28T20:13:08.033Z"
+  "updatedAt": "2026-12-28T20:19:01.903Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Static no-thread browser probe worked on /play/ without COOP/COEP, local Solo at tick 101 and explicit PASS exported_solo; zero external requests. Known native WASM GDExtension warning and matching browser error messages remain, documented as non-clean release. No public deploy.",
+    "verifiedBy": "Verified generated HTML, JS, WASM, PCK and purr-game.js with file hashes; Chromium 151 headless smoke"
+  },
+  "completedAt": "2026-12-28T20:19:01.903Z"
 }
