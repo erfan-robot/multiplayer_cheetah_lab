@@ -117,3 +117,28 @@ Testbelege bleiben unverändert.
 | `scripts/simulation/beacon.gd` | `modules/simulation/beacon.gd` |
 
 Der unabhängige Physik-Draft referenziert teilweise alte Pfade; beim späteren Zusammenführen müssen dessen Änderungen bewusst auf die neuen Pfade übertragen und erneut getestet werden. Keine automatische Übernahme von CHT-6.
+
+## Darstellungsvarianten (CHT-14)
+
+Alle Ansichten werden aus dem gleichen, bei jedem Build neu erzeugten
+statischen Graphen abgeleitet:
+
+- **SVG-Moduldiagramm** mit gerichteten Referenzen und anklickbaren
+  Modulknoten. Türkis sind die statischen Leaves. Als SVG herunterladbar.
+- **Modulkarten und Datei-/Klassenliste** mit direkten und transitiven
+  Projektabhängigkeiten und Git-Links.
+- **PlantUML-Komponentendiagramm** (`modules.puml`) und
+  **PlantUML-Datei-/Klassenansicht** (`files.puml`): Textdateien zum
+  optionalen lokalen Rendern, nach der offiziellen
+  [Komponenten-Syntax](https://plantuml.com/component-diagram) bzw.
+  [Klassendiagramm-Syntax](https://plantuml.com/class-diagram).
+
+Deno erzeugt die Diagramme deterministisch ohne weitere Laufzeitabhängigkeit
+oder Remote-Dienst. Der PlantUML-Export wurde zusätzlich mit dem offiziellen
+lokalen PlantUML 1.2026.10 in Sandbox-Konfiguration erfolgreich zu SVG
+gerendert (keine Java-/PlantUML-Installation als Projektvoraussetzung).
+Für dieselbe Revision waren alle vier Architektur-Artefakte bei zwei
+Builds bytegenau identisch. GitHub Pages veröffentlicht nur die sechs
+explizit erlaubten Ausgabedateien, keine Rohdaten oder privaten Logs.
+Keine automatische Erzeugung von Sequenzdiagrammen oder Behauptung
+verifizierter Runtime-Datenflüsse.

@@ -1,3 +1,8 @@
+import {
+  renderFilePuml,
+  renderModulePuml,
+  renderModuleSvg,
+} from "./architecture_diagrams.ts";
 // Source-first, deterministic, read-only view of the public lab. No raw source,
 // planning documents, environment variables (other than SHA), or vendor contents
 // are included in the exported HTML.
@@ -281,7 +286,7 @@ export function render(graph: Graph, revision: string): string {
     const nodes = graph.files.filter((f) => f.module === m);
     const out = topology.direct[m];
     const closure = topology.closure[m];
-    return `<section class="card"><h3>${
+    return `<section class="card" id="module-${esc(m)}"><h3>${
       esc(label(m))
     } <small>${nodes.length} Dateien</small></h3><p>${
       esc(responsibilities[m] ?? "Weitere Projektdateien")
@@ -300,11 +305,14 @@ export function render(graph: Graph, revision: string): string {
   }).join("");
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cheetah Lab · Architektur</title><style>
 :root{color-scheme:dark;--bg:#0e1726;--panel:#172439;--line:#354762;--text:#e5edf8;--muted:#a9bad0;--accent:#50d9cf}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 20px 56px}a{color:var(--accent);overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:14px}h1{font-size:clamp(2rem,4vw,3rem);margin:.6em 0 .2em}h2{margin-top:1.6em}h3{margin:0}.muted,small{color:var(--muted)}.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.metric{flex:1 1 125px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric strong{display:block;font-size:1.7rem;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.card,.edge{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.card p{margin:.5em 0}.edge{margin:8px 0}summary{cursor:pointer;color:var(--text)}summary:hover{color:var(--accent)}.edge summary{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.edge summary b{color:var(--accent)}.edge summary small{margin-left:auto}li{margin:6px 0;overflow-wrap:anywhere}footer{margin-top:30px;font-size:.9rem;color:var(--muted)}@media(max-width:500px){main{padding:18px 14px}.edge summary small{margin-left:0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 20px 56px}a{color:var(--accent);overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:14px}h1{font-size:clamp(2rem,4vw,3rem);margin:.6em 0 .2em}h2{margin-top:1.6em}h3{margin:0}.muted,small{color:var(--muted)}.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.metric{flex:1 1 125px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.metric strong{display:block;font-size:1.7rem;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.card,.edge{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.card p{margin:.5em 0}.card:target{outline:2px solid var(--accent);scroll-margin-top:12px}.diagram{max-width:760px;overflow-x:auto;border-radius:14px}.diagram svg{width:100%;height:auto;min-width:500px;display:block}.diagram svg a:hover rect{stroke:#fff;stroke-width:3}.edge{margin:8px 0}summary{cursor:pointer;color:var(--text)}summary:hover{color:var(--accent)}.edge summary{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.edge summary b{color:var(--accent)}.edge summary small{margin-left:auto}li{margin:6px 0;overflow-wrap:anywhere}footer{margin-top:30px;font-size:.9rem;color:var(--muted)}@media(max-width:500px){main{padding:18px 14px}.edge summary small{margin-left:0}}
 </style></head><body><main><nav><a href="./">← Roadmap</a><a href="${repo}/tree/${revision}">Git-Stand öffnen ↗</a></nav><h1>Architektur · Cheetah Lab</h1><p class="muted">Stand <code>${
     revision.slice(0, 7)
   }</code> · automatisch aus den Projektdateien dieses Commits erzeugt.</p>
 <div class="metrics"><div class="metric"><strong>${groups.length}</strong>Module</div><div class="metric"><strong>${graph.files.length}</strong>Projektdateien</div><div class="metric"><strong>${graph.edges.length}</strong>statische Referenzen</div><div class="metric"><strong>${topology.cycles.length}</strong>Module in Zyklen</div></div>
+<h2>Moduldiagramm</h2><p>Die Pfeile zeigen die statischen Referenzen von abhängigen zu benötigten Modulen. Türkise Knoten sind Leaves. Tippe auf einen Knoten, um zu den Dateien zu springen.</p><div class="diagram">${
+    renderModuleSvg(graph, topology)
+  }</div><p><a href="./architecture.svg" download>SVG herunterladen</a> · <a href="./modules.puml" download>PlantUML Module</a> · <a href="./files.puml" download>PlantUML Dateien/Klassen</a></p>
 <h2>Module und Zuständigkeiten</h2><p>Die Kacheln entsprechen den fachlichen Ordnern. Mitkopieren zeigt die transitive Abhängigkeitsmenge innerhalb dieses Projekts. Godot, Purr und weitere Laufzeitvoraussetzungen bleiben zusätzlich nötig.</p><div class="grid">${cards}</div>
 <h2>Abhängigkeiten zwischen Modulen</h2><p>Ein Pfeil A → B bedeutet: Dateien in A verweisen statisch auf Dateien in B. Jeder Eintrag enthält die beobachteten Quell- und Zieldateien.</p>${
     networkRows || "<p>Keine auflösbaren modulübergreifenden Referenzen.</p>"
@@ -365,7 +373,14 @@ if (import.meta.main) {
   for await (const entry of Deno.readDir(dir)) {
     if (
       !entry.isFile || entry.isSymlink ||
-      !["index.html", "architecture.html", ".nojekyll"].includes(entry.name)
+      ![
+        "index.html",
+        "architecture.html",
+        "architecture.svg",
+        "modules.puml",
+        "files.puml",
+        ".nojekyll",
+      ].includes(entry.name)
     ) {
       throw new Error("Unexpected public output file: " + entry.name);
     }
@@ -384,6 +399,19 @@ if (import.meta.main) {
   await Deno.writeTextFile(
     dir + "/architecture.html",
     render(graph, revision),
+  );
+  const topology = moduleTopology(graph);
+  await Deno.writeTextFile(
+    dir + "/architecture.svg",
+    renderModuleSvg(graph, topology, false),
+  );
+  await Deno.writeTextFile(
+    dir + "/modules.puml",
+    renderModulePuml(graph, topology, revision),
+  );
+  await Deno.writeTextFile(
+    dir + "/files.puml",
+    renderFilePuml(graph, revision),
   );
   await Deno.writeTextFile(dir + "/.nojekyll", "");
 }
