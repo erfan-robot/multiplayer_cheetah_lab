@@ -1,0 +1,62 @@
+import { buildGraph, render } from "./architecture.ts";
+function equal(a: unknown, b: unknown) {
+  if (JSON.stringify(a) !== JSON.stringify(b)) {
+    throw new Error(JSON.stringify({ actual: a, expected: b }));
+  }
+}
+Deno.test("code references, literal scene dependencies and stable ordering, no comments or quoted class mentions", () => {
+  const files = [
+    {
+      path: "scripts/app/view.gd",
+      text:
+        'class_name View\nextends Body\n# Ignored\nvar text = "Ignored"\nvar other: Other\nvar scene = preload("res://scenes/main.tscn")',
+    },
+    { path: "scripts/player/body.gd", text: "class_name Body\nextends Node3D" },
+    { path: "scripts/player/other.gd", text: "class_name Other\nextends Node" },
+    {
+      path: "scripts/player/ignored.gd",
+      text: "class_name Ignored\nextends Node",
+    },
+    {
+      path: "scenes/main.tscn",
+      text:
+        '[ext_resource type="Script" path="res://scripts/app/view.gd" id="1"]',
+    },
+    { path: ".plan/config.json", text: "private-secret" },
+    { path: "addons/vendored.gd", text: "class_name Unknown" },
+  ];
+  const g = buildGraph(files);
+  equal(g, buildGraph([...files].reverse()));
+  equal(g.files.length, 5);
+  equal(g.edges.map((e) => [e.from, e.to, e.kind]), [
+    ["scenes/main.tscn", "scripts/app/view.gd", "resource"],
+    ["scripts/app/view.gd", "scenes/main.tscn", "resource"],
+    ["scripts/app/view.gd", "scripts/player/body.gd", "extends"],
+    ["scripts/app/view.gd", "scripts/player/other.gd", "symbol"],
+  ]);
+  const html = render(g, "a".repeat(40));
+  equal(html.includes("private-secret"), false);
+  equal(html.includes('href="./"'), true);
+  equal(html.includes("a".repeat(40) + "/scripts/player/body.gd"), true);
+});
+Deno.test("HTML escapes metadata; rejects non-SHA revisions", () => {
+  const graph = {
+    files: [{
+      path: "scripts/app/view.gd",
+      module: "app",
+      className: "<script>alert(1)</script>",
+      base: "<unsafe>",
+    }],
+    edges: [],
+  };
+  const html = render(graph, "b".repeat(40));
+  equal(html.includes("<script>alert"), false);
+  equal(html.includes("&lt;script&gt;"), true);
+  let threw = false;
+  try {
+    render(graph, '"><script>');
+  } catch {
+    threw = true;
+  }
+  equal(threw, true);
+});

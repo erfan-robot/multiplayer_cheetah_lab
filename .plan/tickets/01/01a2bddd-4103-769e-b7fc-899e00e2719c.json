@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bddd-4103-769e-b7fc-899e00e2719c",
+  "number": 12,
+  "title": "Publish generated Cheetah architecture overview beside roadmap",
+  "kind": "feature",
+  "description": "Derive a read-only architecture map from tracked GDScript classes, extends and literal project resource references, scene/resource links. Show module responsibilities, files, cross-module dependencies and exact source revision. Do not claim runtime call graph or publish raw private planning/config/log data. Generate automatically with existing public GitHub Pages pipeline.",
+  "status": "in_progress",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Deterministic file/module links from actual project sources with documented limits",
+      "met": true
+    },
+    {
+      "text": "Source revision and links visible, usable on phone and desktop",
+      "met": false
+    },
+    {
+      "text": "Only allowlisted source metadata exported, tests cover escaped HTML, false positives and stable order",
+      "met": true
+    },
+    {
+      "text": "Existing public roadmap links to generated architecture page on each main deployment",
+      "met": false
+    }
+  ],
+  "files": [
+    "tools/architecture.ts",
+    "tools/architecture.test.ts",
+    "deno.json",
+    "README.md",
+    ".github/workflows/pages.yml"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T18:15:23.651Z",
+  "updatedAt": "2026-12-28T18:17:30.398Z",
+  "why": "Erfan wants to follow the actual architecture while implementation proceeds without reading every source file.",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T18:15:34.991Z",
+    "expiresAt": "2026-12-28T19:45:34.991Z"
+  }
+}

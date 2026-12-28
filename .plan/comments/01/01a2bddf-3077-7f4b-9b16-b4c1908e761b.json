@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bddf-3077-7f4b-9b16-b4c1908e761b",
+  "ticketId": "01a2bddd-4103-769e-b7fc-899e00e2719c",
+  "body": "Locally generated connected overview: 8 modules, 19 tracked source/resource files and 31 static references; two deterministic unit tests and repeated export passed. Only index.html, architecture.html and .nojekyll produced in separate exact-allowlist artifact. First TS inference issue and original exporter strict output allowlist resolved without changing Plantool. Await exact deployed page and display smoke check.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T18:17:30.487Z"
+}

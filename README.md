@@ -60,6 +60,8 @@ Die Simulation liegt in scripts/player, scripts/interaction und scripts/simulati
 
 ## Plantool (Entwicklung und Messung)
 
+[Roadmap und Architekturansicht](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Architektur direkt](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Die Architekturansicht wird deterministisch aus getrackten GDScript-, Szenen- und Resource-Dateien erzeugt. Sie zeigt statische Referenzen und Modulgrenzen, keinen vollständigen Laufzeit-Callgraph.
+
 Das Projekt pinnt Plantool als Git-Submodule auf den CI-geprüften
 experimentellen Next-Batch-Stand (PR 82), nicht auf bewegliches main.
 

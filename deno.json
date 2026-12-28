@@ -4,9 +4,11 @@
     "plan:setup": "git submodule update --init -- tools/plantool",
     "plan": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1,localhost tools/plantool/bin/plantool.ts",
     "test:baseline": "deno run --no-lock --no-npm --no-remote --allow-read=.godot --allow-write=.godot --allow-env=GODOT --allow-run=godot,Godot,Godot_v4.7.2-stable_linux.x86_64,godot.exe,Godot.exe,Godot_v4.7.2-stable_win64.exe tests/run.ts",
-    "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts",
+    "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts && deno task plan:architecture",
     "test:reference": "python3 tests/run.py",
     "test:runner": "deno check --no-lock --no-npm --no-remote tests/run.ts tests/runner.test.ts && deno test --no-lock --no-npm --no-remote --allow-run=deno tests/runner.test.ts",
-    "test": "deno task test:runner && deno task test:baseline"
+    "test": "deno task test:runner && deno task test:baseline",
+    "test:architecture": "deno check --no-lock --no-npm --no-remote tools/architecture.ts tools/architecture.test.ts && deno test --no-lock --no-npm --no-remote tools/architecture.test.ts",
+    "plan:architecture": "deno run --no-lock --no-npm --no-remote --allow-read=scripts,scenes,resources,dist/plantool-pages,dist/cheetah-pages --allow-write=dist/cheetah-pages --allow-env=GITHUB_SHA --allow-run=git tools/architecture.ts"
   }
 }

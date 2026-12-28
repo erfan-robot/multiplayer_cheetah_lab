@@ -21,15 +21,16 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.9.10
+      - run: deno task test:architecture
       - run: deno task plan:roadmap
       - name: Configure enabled Pages source
         if: github.repository == 'erfan-robot/multiplayer_cheetah_lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
-      - name: Upload public roadmap only
+      - name: Upload public roadmap and architecture only
         if: github.repository == 'erfan-robot/multiplayer_cheetah_lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/plantool-pages
+          path: dist/cheetah-pages
   deploy:
     needs: build
     if: github.repository == 'erfan-robot/multiplayer_cheetah_lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
