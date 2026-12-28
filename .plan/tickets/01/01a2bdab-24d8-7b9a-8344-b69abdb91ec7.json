@@ -5,7 +5,7 @@
   "title": "Import supplied Cheetah Lab 0.1 snapshot and pin Plantool batch workflow",
   "kind": "task",
   "description": "Preserve the provided Godot project and MIT-licensed pinned Cheetah vendor sources and binaries, exclude local caches and credentials. Use the exact reviewed Plantool next-batch draft pin for the experiment, no production migration.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "urgent",
   "labels": [],
   "properties": {},
@@ -14,7 +14,7 @@
   "acceptance": [
     {
       "text": "Original project source and assets preserved in private repository",
-      "met": false
+      "met": true
     },
     {
       "text": "Pinned Deno Plantool and roadmap initialized",
@@ -27,10 +27,11 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:39.640Z",
-  "updatedAt": "2026-12-28T17:21:06.841Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T17:21:06.642Z",
-    "expiresAt": "2026-12-28T18:21:06.642Z"
-  }
+  "updatedAt": "2026-12-28T17:24:32.043Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Imported all 357 files from provided archive, retained exact vendor binaries and license, added pinned Plantool 4ac2ea8 and seven dependent tickets; private repository main import 80cbf2a59d28d2ec3b051143b93af1563b021fde, exact imported tree 772e5757c5361c25e67a1de63649826c7718956c. Original README extended only with setup instructions; previous Linux results retained as historical, not rerun.",
+    "verifiedBy": "All binary and large text blobs exact SHA, complete remote tree identical to local with 375 records; remote main README and .plan/config exact; Deno Plantool validate/check passed. Only the existing Godot --version was queried; no project/native add-on or external service executed. CHT-2 will reproduce baseline."
+  },
+  "completedAt": "2026-12-28T17:24:32.043Z"
 }
