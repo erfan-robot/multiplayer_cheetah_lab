@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdbe-df54-7c49-8dc6-3fa2ed79e14c",
+  "number": 9,
+  "title": "Add typed HUD status projection and deterministic defaults",
+  "kind": "task",
+  "description": "Use a small typed read-only status DTO with current state, server/open role, player, room, tick, confirmed tick, RTT, cumulative replay and resync values. Retain LabSession.snapshot() dictionary for compatibility or explicitly migrate every caller. Use actual adapter API, preserve HUD labels/defaults, test deterministic provided states and run full baseline.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bdab-262e-76b5-a5e5-1ebf78dd048b",
+  "why": "Allow local presentation to read an explicit, testable status contract without breaking existing probe callers.",
+  "acceptance": [
+    {
+      "text": "Typed status fields preserve existing defaults and room/tick",
+      "met": false
+    },
+    {
+      "text": "Existing probe Dictionary callers remain valid",
+      "met": false
+    },
+    {
+      "text": "Deterministic status mapping test and full local baseline pass",
+      "met": false
+    }
+  ],
+  "files": [
+    "scripts/networking/session_adapter.gd",
+    "scripts/app/main.gd",
+    "tests/probe.gd"
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:42:12.564Z",
+  "updatedAt": "2026-12-28T17:42:12.564Z"
+}

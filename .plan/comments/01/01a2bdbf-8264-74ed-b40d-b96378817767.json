@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdbf-8264-74ed-b40d-b96378817767",
+  "ticketId": "01a2bdbe-dff2-724f-9bea-983623de95c5",
+  "body": "Local export validated: only index.html and .nojekyll, 10 tickets, no raw command strings/logs/source. Main-only artifact and deploy permissions scoped. Waiting for verified GitHub deployment URL.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:42:54.309Z"
+}

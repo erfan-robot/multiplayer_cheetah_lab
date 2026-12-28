@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdbe-dff2-724f-9bea-983623de95c5",
+  "number": 10,
+  "title": "Publish read-only Plantool roadmap through GitHub Pages",
+  "kind": "task",
+  "description": "Host only sanitized generated roadmap via pinned Plantool export and GitHub Actions on main push; no Godot game build, raw plan data, private logs, source artifacts or secrets in Pages output. Include current version and deployment time if the exporter supports it.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner enabled Pages on the now public repository to follow progress.",
+  "acceptance": [
+    {
+      "text": "Static roadmap build valid with existing Plantool pin",
+      "met": true
+    },
+    {
+      "text": "GitHub Actions deploy only Pages export on main and no game assets",
+      "met": true
+    },
+    {
+      "text": "Published URL verified",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:42:12.722Z",
+  "updatedAt": "2026-12-28T17:42:54.185Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-28T17:42:34.941Z",
+    "expiresAt": "2026-12-28T18:42:34.941Z"
+  }
+}

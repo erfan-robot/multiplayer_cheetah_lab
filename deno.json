@@ -3,6 +3,7 @@
   "tasks": {
     "plan:setup": "git submodule update --init -- tools/plantool",
     "plan": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write --allow-env --allow-sys --allow-run=git --allow-net=127.0.0.1,localhost tools/plantool/bin/plantool.ts",
-    "test:baseline": "python3 tests/run.py"
+    "test:baseline": "python3 tests/run.py",
+    "plan:roadmap": "deno run --no-config --no-lock --no-npm --no-remote --allow-read --allow-write=dist --allow-env=GITHUB_SHA --allow-sys tools/plantool/tools/export-pages.ts"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdbe-dee9-7e9e-bbbd-07d724cbb87b",
+  "number": 8,
+  "title": "Encapsulate remaining menu session calls",
+  "kind": "task",
+  "description": "Add explicit local solo-start method and read-only room/tick access in LabSession using actual Session API; main.gd uses the adapter instead of Session.start and Session.room. Preserve all menu actions and existing snapshot Dictionary for probes. Do not invent Session.adapter or modify gameplay/transport.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2bdab-262e-76b5-a5e5-1ebf78dd048b",
+  "why": "Minimal safe adapter boundary before changing the status representation.",
+  "acceptance": [
+    {
+      "text": "No direct Session.start or Session.room in menu",
+      "met": false
+    },
+    {
+      "text": "All existing host/join/leave/rejoin actions retained and local status reads identical",
+      "met": false
+    },
+    {
+      "text": "Full local baseline passes",
+      "met": false
+    }
+  ],
+  "files": [
+    "scripts/networking/session_adapter.gd",
+    "scripts/app/main.gd"
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-28T17:42:12.457Z",
+  "updatedAt": "2026-12-28T17:42:12.457Z"
+}
