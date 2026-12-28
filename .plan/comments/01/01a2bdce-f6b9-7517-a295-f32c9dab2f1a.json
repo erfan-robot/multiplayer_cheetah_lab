@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdce-f6b9-7517-a295-f32c9dab2f1a",
+  "ticketId": "01a2bdce-f563-77dd-8dee-e27b8894e129",
+  "body": "Original Windows DLL is PE32+ x86-64, verified byte-identical to pinned upstream release. Editor-mode generation of ~ file confirmed from Godot source. Documentation and narrowly scoped Git ignore installed. Actual CodeIntegrity event and Windows launch not yet verified; leave ticket open.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:59:47.129Z"
+}

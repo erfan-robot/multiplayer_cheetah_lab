@@ -4,3 +4,8 @@ builds/
 __pycache__/
 
 dist/
+
+# Godot editor creates a hidden temporary copy of the native Windows extension.
+# Keep the original vendor DLL tracked.
+/addons/purr/bin/~purr_godot.windows.x86_64.dll
+/addons/purr/bin/~purr_godot.windows.x86_64.pdb

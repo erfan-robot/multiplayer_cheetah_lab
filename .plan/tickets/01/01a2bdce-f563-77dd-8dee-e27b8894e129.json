@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdce-f563-77dd-8dee-e27b8894e129",
+  "number": 11,
+  "title": "Diagnose Windows GDExtension temporary DLL load failure",
+  "kind": "bug",
+  "description": "Godot 4.8 Windows editor reports Bad Image 0xC0E90002 when loading temporary ~purr_godot.windows.x86_64.dll. Godot deliberately copies GDExtension DLLs in editor mode. Distinguish an enforced Code Integrity policy from stale/mismatched bytes or a Windows loader dependency issue. Original vendor DLL matches pinned upstream; do not disable Windows security or modify vendor binary.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "acceptance": [
+    {
+      "text": "Temporary editor artifacts excluded from Git without hiding original DLL",
+      "met": true
+    },
+    {
+      "text": "Document verified upstream DLL identity and safe diagnostic procedure",
+      "met": true
+    },
+    {
+      "text": "Confirm Windows editor/runtime opens with existing security policy or identify documented unresolved blocker",
+      "met": false
+    }
+  ],
+  "files": [
+    ".gitignore",
+    "README.md"
+  ],
+  "size": "s",
+  "createdBy": "Dot",
+  "refs": [
+    "https://github.com/godotengine/godot/blob/4.8-stable/platform/windows/os_windows.cpp",
+    "https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/operations/appcontrol-debugging-and-troubleshooting"
+  ],
+  "repro": {
+    "steps": [
+      "Close editor and remove only stale temporary DLL if present",
+      "Compare original and temporary SHA-256 if available",
+      "Inspect CodeIntegrity Operational event 3077 and correlated signing details",
+      "Verify pinned Godot 4.7.2 editor and runtime on Windows with protection intact"
+    ],
+    "expected": "Pinned native extension loads normally on Windows or exact policy/dependency blocker is documented.",
+    "actual": "Godot 4.8 editor reports Bad Image with 0xC0E90002.",
+    "environment": "Windows x86_64; Godot 4.8 Standard; Purr 0.56.0."
+  },
+  "createdAt": "2026-12-28T17:59:46.787Z",
+  "updatedAt": "2026-12-28T17:59:46.989Z"
+}

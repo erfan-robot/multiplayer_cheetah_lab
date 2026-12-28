@@ -11,6 +11,24 @@ Isoliertes Zwei-Spieler-Projekt. Zum Test bitte einen eigenen Ordner verwenden. 
 5. A klickt **Host lokal**, B lässt das Codefeld leer und klickt **Join**. Die feste lokale Raumadresse ist 127.0.0.1:7777. Nur ein Host pro Port. **Join Lab** führt B stattdessen über den Störpfad. Die Auswahl rechts daneben gilt nur für diesen Pfad.
 6. Im fokussierten Fenster mit Pfeilen gehen, mit Leertaste springen. Von der Startposition zwei Meter zur Mitte gehen, E einmal drücken. Die Box wechselt zwischen Gelb und Grün. Erneut drücken nach 24 Ticks. B verlässt mit **Leave**, wartet auf Solo und klickt **Rejoin**. Der Spieler spawnt neu. Der Boxzustand bleibt beim Host.
 
+## Windows: Bad Image / DLL mit `~` (CHT-11)
+
+Der [Godot-4.8-Windows-Loader](https://github.com/godotengine/godot/blob/4.8-stable/platform/windows/os_windows.cpp#L475-L525) erzeugt im Editor eine temporäre DLL-Kopie mit Präfix `~`, damit die Originaldatei nicht durch den Editor gesperrt bleibt. Das ist normal. Ein Fehler `0xC0E90002` deutet auf eine mögliche Windows-Code-Integrity-Richtlinie hin; er beweist keinen Schreibrechtefehler.
+
+1. Alle Godot-Instanzen schließen. Falls vorhanden, nur die temporäre Datei `addons/purr/bin/~purr_godot.windows.x86_64.dll` entfernen, niemals das Original. Anschließend den festgelegten Godot-4.7.2-Standard-Editor versuchen.
+2. Im Projektordner die Originaldatei mit dem folgenden PowerShell-Befehl prüfen:
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\addons\purr\bin\purr_godot.windows.x86_64.dll
+   ```
+
+   Erwarteter SHA-256 des mitgelieferten, bytegenau mit Purr 0.56.0 abgeglichenen Originals:
+   `b3c97c1a0cb85dfeb228d26a757bc5e39e8004ad6c609e372e891f0195b239b3`.
+   Wenn die temporäre Datei noch existiert, ihren Hash ebenfalls vergleichen. Bei einem abweichenden Original-Hash die Datei aus dem unveränderten Projekt wiederherstellen; bei abweichender temporärer Kopie den Editor schließen und nur die Kopie neu erzeugen lassen.
+3. Bei erneuter Meldung in der Windows-Ereignisanzeige unter **Anwendungs- und Dienstprotokolle → Microsoft → Windows → CodeIntegrity → Operational** die zeitlich passenden Ereignisse 3077 (Blockierung) und 3089 (Signaturinformationen) prüfen. Siehe [Microsoft-Diagnoseanleitung](https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/operations/appcontrol-debugging-and-troubleshooting).
+
+Keine Sicherheitsrichtlinie deaktivieren oder DLL aus unbekannter Quelle installieren. Ein bestätigter Windows-Start steht noch aus.
+
 ## Online und Browser
 
 **Relay host** verwendet die Standard-Räume von Cheetah. Den angezeigten Code auf B eintragen und **Join** wählen. Zum Kopieren den Code aus dem HUD ablesen. Ohne Verknüpfung gilt der geteilte Testdienst, für Produktion ein Projekt im Cheetah-Panel verknüpfen. Kein Schlüssel im Archiv. Dieser Pfad wurde nicht live getestet.
