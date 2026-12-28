@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-13",
+  "base": "d65b8c52eea99b50aa65a6a4c52bfc4d898504a0",
+  "method": "Direct feature-first layout, frozen complete mapping. Plantool next batch and context. Not proposed by local model.",
+  "contextStartedAt": "2026-12-28T18:47:42Z",
+  "contextFinishedAt": "2026-12-28T18:47:43Z",
+  "editCommandStartedAt": "2026-12-28T18:48:22Z",
+  "testCommandStartedAt": "2026-12-28T18:48:30Z",
+  "mappedArtifacts": 19,
+  "unchangedUIDs": 13,
+  "bytesEquivalentExceptDeclaredPathSubstitution": true,
+  "unchangedVendorAndPinnedPlantool": true,
+  "mapping": {
+    "resources/network_config.tres": "modules/networking/network_config.tres",
+    "resources/player_config.tres": "modules/player/player_config.tres",
+    "resources/simulation_config.tres": "modules/simulation/simulation_config.tres",
+    "scenes/interaction_box.tscn": "modules/interaction/interaction_box.tscn",
+    "scenes/main.tscn": "lab/main.tscn",
+    "scenes/player.tscn": "modules/player/player.tscn",
+    "scripts/app/main.gd": "lab/main.gd",
+    "scripts/app/network_config.gd": "modules/networking/network_config.gd",
+    "scripts/app/player_config.gd": "modules/player/player_config.gd",
+    "scripts/app/simulation_config.gd": "modules/simulation/simulation_config.gd",
+    "scripts/interaction/switch.gd": "modules/interaction/switch.gd",
+    "scripts/networking/link_lab.gd": "modules/networking/link_lab.gd",
+    "scripts/networking/session_adapter.gd": "modules/networking/session_adapter.gd",
+    "scripts/networking/session_status.gd": "modules/networking/session_status.gd",
+    "scripts/player/pawn.gd": "modules/player/pawn.gd",
+    "scripts/presentation/avatar_view.gd": "modules/player/avatar_view.gd",
+    "scripts/presentation/world.gd": "lab/world.gd",
+    "scripts/simulation/arena.gd": "modules/simulation/arena.gd",
+    "scripts/simulation/beacon.gd": "modules/simulation/beacon.gd"
+  },
+  "graph": {
+    "exactEdgeIdentity": true,
+    "before": {
+      "files": 19,
+      "staticReferences": 31,
+      "groups": [
+        "app",
+        "interaction",
+        "networking",
+        "player",
+        "presentation",
+        "resources",
+        "scenes",
+        "simulation"
+      ],
+      "direct": {
+        "app": [
+          "interaction",
+          "networking",
+          "presentation",
+          "simulation"
+        ],
+        "interaction": [],
+        "networking": [
+          "app",
+          "resources"
+        ],
+        "player": [
+          "interaction"
+        ],
+        "presentation": [
+          "app",
+          "interaction",
+          "player",
+          "resources",
+          "simulation"
+        ],
+        "resources": [
+          "app"
+        ],
+        "scenes": [
+          "app",
+          "interaction",
+          "player",
+          "simulation"
+        ],
+        "simulation": [
+          "player"
+        ]
+      },
+      "closure": {
+        "app": [
+          "interaction",
+          "networking",
+          "player",
+          "presentation",
+          "resources",
+          "simulation"
+        ],
+        "interaction": [],
+        "networking": [
+          "app",
+          "interaction",
+          "player",
+          "presentation",
+          "resources",
+          "simulation"
+        ],
+        "player": [
+          "interaction"
+        ],
+        "presentation": [
+          "app",
+          "interaction",
+          "networking",
+          "player",
+          "resources",
+          "simulation"
+        ],
+        "resources": [
+          "app",
+          "interaction",
+          "networking",
+          "player",
+          "presentation",
+          "simulation"
+        ],
+        "scenes": [
+          "app",
+          "interaction",
+          "networking",
+          "player",
+          "presentation",
+          "resources",
+          "simulation"
+        ],
+        "simulation": [
+          "interaction",
+          "player"
+        ]
+      },
+      "cycles": [
+        "app",
+        "networking",
+        "presentation",
+        "resources"
+      ],
+      "crossFileEdges": 26,
+      "uniqueModuleEdges": 18
+    },
+    "after": {
+      "files": 19,
+      "staticReferences": 31,
+      "groups": [
+        "interaction",
+        "lab",
+        "networking",
+        "player",
+        "simulation"
+      ],
+      "direct": {
+        "interaction": [],
+        "lab": [
+          "interaction",
+          "networking",
+          "player",
+          "simulation"
+        ],
+        "networking": [],
+        "player": [
+          "interaction"
+        ],
+        "simulation": [
+          "player"
+        ]
+      },
+      "closure": {
+        "interaction": [],
+        "lab": [
+          "interaction",
+          "networking",
+          "player",
+          "simulation"
+        ],
+        "networking": [],
+        "player": [
+          "interaction"
+        ],
+        "simulation": [
+          "interaction",
+          "player"
+        ]
+      },
+      "cycles": [],
+      "crossFileEdges": 19,
+      "uniqueModuleEdges": 6
+    }
+  },
+  "runnerUnitTestsPassed": 3,
+  "architectureUnitTestsPassed": 3,
+  "fullNativeTaskWallSeconds": 50.049,
+  "statusProbe": "PASS",
+  "visualProjection": "PASS",
+  "solo": "PASS",
+  "pairs": [
+    {
+      "mode": 0,
+      "verifiedTick": 191,
+      "hash": "4ed464da4a03d63a",
+      "equal": true
+    },
+    {
+      "mode": 1,
+      "verifiedTick": 211,
+      "hash": "3d8625f85eec0a8c",
+      "equal": true
+    },
+    {
+      "mode": 2,
+      "verifiedTick": 179,
+      "hash": "3e2571511570b060",
+      "equal": true
+    },
+    {
+      "mode": 3,
+      "verifiedTick": 193,
+      "hash": "27cba41f251af544",
+      "equal": true
+    },
+    {
+      "mode": 4,
+      "verifiedTick": 199,
+      "hash": "9aecff406c9dd83d",
+      "equal": true
+    }
+  ],
+  "fullNativeSuite": "PASS",
+  "limits": "Linux x86_64 Godot 4.7.2 Standard / Purr 0.56.0; static reference topology only, not a full callgraph or standalone package proof. No native physics draft adoption. No actual Mac/Windows or relay/Web verification. Time boundaries include agent planning and tool work; no matched full productivity comparison, no active labor estimate."
+}

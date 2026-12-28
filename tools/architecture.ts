@@ -13,16 +13,23 @@ export type Edge = {
   to: string;
   kind: "extends" | "symbol" | "resource";
 };
-export type Graph = { files: FileNode[]; edges: Edge[] };
+export type Graph = {
+  files: FileNode[];
+  edges: Edge[];
+  missingScopedReferences?: { from: string; to: string }[];
+};
 const order = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const allowed =
-  /^(?:scripts\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.gd|(?:scenes|resources)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:tscn|tres))$/;
+  /^(?:(?:scripts|modules)\/(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.(?:gd|tscn|tres)|(?:lab|scenes|resources)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:gd|tscn|tres))$/;
 const scope = (p: string) =>
-  p.startsWith("scripts/") ? p.split("/")[1] : p.split("/")[0];
+  p.startsWith("scripts/") || p.startsWith("modules/")
+    ? p.split("/")[1]
+    : p.split("/")[0];
 const responsibilities: Record<string, string> = {
+  lab: "Komposition, Hauptszene, lokale UI und Weltansicht",
   app: "Einstieg, lokale UI und Konfiguration",
-  networking: "Session-Adapter, Status und simulierte Netzwerkstörungen",
-  player: "Autoritative, wiederholbare Spielerlogik",
+  networking: "Session-Adapter, Status, Netzwerk-Konfiguration und Störpfad",
+  player: "Pawn und Konfiguration; separat lesende lokale Avatarprojektion",
   interaction: "Interaktionen und Cooldowns im Match",
   simulation: "Spawn, Ownership und Match-Objekte",
   presentation: "Lokale Darstellung; Projektion des Match-Zustands",
@@ -30,6 +37,7 @@ const responsibilities: Record<string, string> = {
   resources: "Bearbeitbare Projekt- und Balancing-Werte",
 };
 const groupName: Record<string, string> = {
+  lab: "Lab-Komposition",
   app: "App",
   networking: "Netzwerk",
   player: "Player",
@@ -89,6 +97,13 @@ export function buildGraph(inputs: Source[]): Graph {
     }
   }
   const edges = new Map<string, Edge>();
+  const missing = new Map<string, { from: string; to: string }>();
+  const resource = (from: string, to: string) => {
+    if (allowed.test(to) && !byPath.has(to)) {
+      missing.set(from + "\0" + to, { from, to });
+    }
+    add(from, to, "resource");
+  };
   const add = (from: string, to: string | undefined, kind: Edge["kind"]) => {
     if (!to || from === to || !byPath.has(to)) return;
     edges.set([from, to, kind].join("\0"), { from, to, kind });
@@ -101,7 +116,7 @@ export function buildGraph(inputs: Source[]): Graph {
       for (const t of ts) {
         if (t.string) {
           if (t.value.startsWith("res://")) {
-            add(path, t.value.slice(6), "resource");
+            resource(path, t.value.slice(6));
           }
         } else if (t.value !== file.base) {
           add(path, byClass.get(t.value), "symbol");
@@ -113,17 +128,102 @@ export function buildGraph(inputs: Source[]): Graph {
           /^\[ext_resource[^\n]*\bpath="res:\/\/([^"]+)"[^\n]*\]$/gm,
         )
       ) {
-        add(path, m[1], "resource");
+        resource(path, m[1]);
       }
     }
   }
   return {
     files: [...byPath.values()],
+    missingScopedReferences: [...missing.values()].sort((a, b) =>
+      order(a.from, b.from) || order(a.to, b.to)
+    ),
     edges: [...edges.values()].sort((a, b) =>
       order(a.from, b.from) || order(a.to, b.to) || order(a.kind, b.kind)
     ),
   };
 }
+// Directed links mean a feature references another feature, not the reverse.
+// Update this explicit policy when a legitimate new module is introduced.
+export const featurePolicy: Readonly<Record<string, readonly string[]>> = {
+  interaction: [],
+  networking: [],
+  player: ["interaction"],
+  simulation: ["player"],
+  lab: ["interaction", "networking", "player", "simulation"],
+};
+
+export function moduleTopology(graph: Graph) {
+  const groups = [...new Set(graph.files.map((f) => f.module))].sort(order);
+  const owner = new Map(graph.files.map((f) => [f.path, f.module]));
+  const direct: Record<string, string[]> = Object.fromEntries(
+    groups.map((g) => [g, []]),
+  );
+  let crossFileEdges = 0;
+  for (const e of graph.edges) {
+    const from = owner.get(e.from), to = owner.get(e.to);
+    if (!from || !to || from === to) continue;
+    crossFileEdges++;
+    if (!direct[from].includes(to)) direct[from].push(to);
+  }
+  for (const g of groups) direct[g].sort(order);
+  const closure: Record<string, string[]> = {};
+  const cycles: string[] = [];
+  for (const g of groups) {
+    const found = new Set<string>();
+    const pending = [...direct[g]];
+    while (pending.length) {
+      const n = pending.pop()!;
+      if (found.has(n)) continue;
+      found.add(n);
+      pending.push(...direct[n]);
+    }
+    if (found.has(g)) cycles.push(g);
+    found.delete(g);
+    closure[g] = [...found].sort(order);
+  }
+  return {
+    groups,
+    direct,
+    closure,
+    cycles,
+    crossFileEdges,
+    uniqueModuleEdges: groups.reduce((sum, g) => sum + direct[g].length, 0),
+  };
+}
+
+export function validateFeatureLayout(graph: Graph): string[] {
+  const topology = moduleTopology(graph);
+  const expected = Object.keys(featurePolicy).sort(order);
+  const errors: string[] = [];
+  if (JSON.stringify(topology.groups) !== JSON.stringify(expected)) {
+    errors.push(
+      "Unexpected module set (review featurePolicy before introducing a new module)",
+    );
+  }
+  for (const file of graph.files) {
+    if (!(file.path.startsWith("lab/") || file.path.startsWith("modules/"))) {
+      errors.push("Legacy source location: " + file.path);
+    }
+    if (file.path.startsWith("modules/") && !(file.module in featurePolicy)) {
+      errors.push("Undeclared feature: " + file.path);
+    }
+  }
+  for (const ref of graph.missingScopedReferences ?? []) {
+    errors.push("Unresolved project resource: " + ref.from + " -> " + ref.to);
+  }
+  for (const [from, targets] of Object.entries(topology.direct)) {
+    for (const to of targets) {
+      if (!featurePolicy[from]?.includes(to)) {
+        errors.push("Prohibited module dependency: " + from + " -> " + to);
+      }
+    }
+  }
+  if (topology.cycles.length) {
+    errors.push("Cyclic feature groups: " + topology.cycles.join(", "));
+  }
+  return errors;
+}
+
 const esc = (s: string | number) =>
   String(s).replace(
     /[&<>"']/g,
@@ -147,7 +247,8 @@ export function render(graph: Graph, revision: string): string {
   if (!/^[a-f0-9]{40}$/.test(revision)) {
     throw new Error("Expected full Git commit SHA");
   }
-  const groups = [...new Set(graph.files.map((f) => f.module))].sort(order);
+  const topology = moduleTopology(graph);
+  const groups = topology.groups;
   const moduleFor = new Map(graph.files.map((f) => [f.path, f.module]));
   const cross = new Map<string, Edge[]>();
   for (const e of graph.edges) {
@@ -178,13 +279,8 @@ export function render(graph: Graph, revision: string): string {
   ).join("");
   const cards = groups.map((m) => {
     const nodes = graph.files.filter((f) => f.module === m);
-    const out = [
-      ...new Set(
-        graph.edges.filter((e) =>
-          moduleFor.get(e.from) === m && moduleFor.get(e.to) !== m
-        ).map((e) => moduleFor.get(e.to)!),
-      ),
-    ].sort(order);
+    const out = topology.direct[m];
+    const closure = topology.closure[m];
     return `<section class="card"><h3>${
       esc(label(m))
     } <small>${nodes.length} Dateien</small></h3><p>${
@@ -192,6 +288,8 @@ export function render(graph: Graph, revision: string): string {
     }</p><p class="muted">Verweist auf: ${
       out.map((x) => esc(label(x))).join(", ") ||
       "keine anderen erfassten Module"
+    }</p><p class="muted"><strong>Mitkopieren (Projektmodule):</strong> ${
+      closure.map((x) => esc(label(x))).join(", ") || "keine weiteren (Leaf)"
     }</p><details><summary>Dateien und Klassen</summary><ul>${
       nodes.map((n) =>
         `<li>${sourceLink(n.path, n.className ?? n.path.split("/").at(-1)!)}${
@@ -206,12 +304,12 @@ export function render(graph: Graph, revision: string): string {
 </style></head><body><main><nav><a href="./">← Roadmap</a><a href="${repo}/tree/${revision}">Git-Stand öffnen ↗</a></nav><h1>Architektur · Cheetah Lab</h1><p class="muted">Stand <code>${
     revision.slice(0, 7)
   }</code> · automatisch aus den Projektdateien dieses Commits erzeugt.</p>
-<div class="metrics"><div class="metric"><strong>${groups.length}</strong>Module</div><div class="metric"><strong>${graph.files.length}</strong>Projektdateien</div><div class="metric"><strong>${graph.edges.length}</strong>statische Referenzen</div></div>
-<h2>Module und Zuständigkeiten</h2><p>Die Kacheln gruppieren Dateien anhand ihrer tatsächlichen Ordner; aufklappen, um die Klassen und verlinkten Dateien zu sehen.</p><div class="grid">${cards}</div>
+<div class="metrics"><div class="metric"><strong>${groups.length}</strong>Module</div><div class="metric"><strong>${graph.files.length}</strong>Projektdateien</div><div class="metric"><strong>${graph.edges.length}</strong>statische Referenzen</div><div class="metric"><strong>${topology.cycles.length}</strong>Module in Zyklen</div></div>
+<h2>Module und Zuständigkeiten</h2><p>Die Kacheln entsprechen den fachlichen Ordnern. Mitkopieren zeigt die transitive Abhängigkeitsmenge innerhalb dieses Projekts. Godot, Purr und weitere Laufzeitvoraussetzungen bleiben zusätzlich nötig.</p><div class="grid">${cards}</div>
 <h2>Abhängigkeiten zwischen Modulen</h2><p>Ein Pfeil A → B bedeutet: Dateien in A verweisen statisch auf Dateien in B. Jeder Eintrag enthält die beobachteten Quell- und Zieldateien.</p>${
     networkRows || "<p>Keine auflösbaren modulübergreifenden Referenzen.</p>"
   }
-<footer>Scope: getrackte GDScript-, Szenen- und Resource-Dateien unter scripts/, scenes/, resources/. Klassennamen werden lexikalisch abgeglichen; Vererbung und literale res://-Verweise werden aufgelöst. Dies ist kein vollständiger Callgraph: dynamische Lookups, Signale, externe Godot/Purr-APIs und Laufzeitpfade fehlen. Keine .plan-Konfiguration, Testlogs, Vendor-Inhalte oder Rohquelltexte werden exportiert. Zuständigkeitsbeschreibungen sind redaktionelle Orientierung.</footer></main></body></html>\n`;
+<footer>Scope: getrackte GDScript-, Szenen- und Resource-Dateien unter modules/ und lab/. Die erlaubten statischen Modulrichtungen sind in featurePolicy definiert. Ein Leaf hat keine erfasste Projektmodul-Abhängigkeit, ist aber keine Garantie für eigenständigen Betrieb. Klassennamen werden lexikalisch abgeglichen; Vererbung und literale res://-Verweise werden aufgelöst. Dies ist kein vollständiger Callgraph: dynamische Lookups, Signale, externe Godot/Purr-APIs und Laufzeitpfade fehlen. Keine .plan-Konfiguration, Testlogs, Vendor-Inhalte oder Rohquelltexte werden exportiert. Zuständigkeitsbeschreibungen sind redaktionelle Orientierung.</footer></main></body></html>\n`;
 }
 
 async function git(args: string[]): Promise<string> {
@@ -224,14 +322,39 @@ async function git(args: string[]): Promise<string> {
   return new TextDecoder().decode(r.stdout);
 }
 if (import.meta.main) {
-  const revision = Deno.env.get("GITHUB_SHA") ??
-    (await git(["rev-parse", "HEAD"])).trim();
-  const paths =
-    (await git(["ls-files", "-z", "--", "scripts", "scenes", "resources"]))
-      .split("\0").filter((p) => allowed.test(p));
+  const paths = (await git([
+    "ls-files",
+    "-z",
+    "--",
+    "modules",
+    "lab",
+    "scripts",
+    "scenes",
+    "resources",
+  ]))
+    .split("\0").filter((p) => allowed.test(p));
   const inputs = await Promise.all(
     paths.map(async (path) => ({ path, text: await Deno.readTextFile(path) })),
   );
+  const graph = buildGraph(inputs);
+  const errors = validateFeatureLayout(graph);
+  if (errors.length) throw new Error(errors.join("\n"));
+  if (Deno.args.includes("--check")) {
+    console.log(
+      JSON.stringify(
+        {
+          files: graph.files.length,
+          staticReferences: graph.edges.length,
+          ...moduleTopology(graph),
+        },
+        null,
+        2,
+      ),
+    );
+    Deno.exit(0);
+  }
+  const revision = Deno.env.get("GITHUB_SHA") ??
+    (await git(["rev-parse", "HEAD"])).trim();
   const sourceDir = "dist/plantool-pages";
   const dir = "dist/cheetah-pages";
   await Deno.mkdir(dir, { recursive: true });
@@ -260,7 +383,7 @@ if (import.meta.main) {
   await Deno.writeTextFile(dir + "/index.html", linked);
   await Deno.writeTextFile(
     dir + "/architecture.html",
-    render(buildGraph(inputs), revision),
+    render(graph, revision),
   );
   await Deno.writeTextFile(dir + "/.nojekyll", "");
 }

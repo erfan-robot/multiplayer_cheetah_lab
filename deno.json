@@ -8,7 +8,8 @@
     "test:reference": "python3 tests/run.py",
     "test:runner": "deno check --no-lock --no-npm --no-remote tests/run.ts tests/runner.test.ts && deno test --no-lock --no-npm --no-remote --allow-run=deno tests/runner.test.ts",
     "test": "deno task test:runner && deno task test:baseline",
-    "test:architecture": "deno check --no-lock --no-npm --no-remote tools/architecture.ts tools/architecture.test.ts && deno test --no-lock --no-npm --no-remote tools/architecture.test.ts",
-    "plan:architecture": "deno run --no-lock --no-npm --no-remote --allow-read=scripts,scenes,resources,dist/plantool-pages,dist/cheetah-pages --allow-write=dist/cheetah-pages --allow-env=GITHUB_SHA --allow-run=git tools/architecture.ts"
+    "test:architecture": "deno check --no-lock --no-npm --no-remote tools/architecture.ts tools/architecture.test.ts && deno test --no-lock --no-npm --no-remote tools/architecture.test.ts && deno task architecture:check",
+    "plan:architecture": "deno run --no-lock --no-npm --no-remote --allow-read=modules,lab,scripts,scenes,resources,dist/plantool-pages,dist/cheetah-pages --allow-write=dist/cheetah-pages --allow-env=GITHUB_SHA --allow-run=git tools/architecture.ts",
+    "architecture:check": "deno run --no-lock --no-npm --no-remote --allow-read=modules,lab,scripts,scenes,resources --allow-run=git tools/architecture.ts --check"
   }
 }

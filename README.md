@@ -6,7 +6,7 @@ Isoliertes Zwei-Spieler-Projekt. Zum Test bitte einen eigenen Ordner verwenden. 
 
 1. ZIP entpacken und in **Godot 4.7.2 Standard** die Datei project.godot importieren. Getestet unter Linux x86_64. Die offizielle Anleitung nennt 4.4+, aber der Import dieses Pins scheiterte hier mit 4.4.1. Auf dem Mac ist das Toolchain-Paket für Apple Silicon im Manifest aufgeführt. macOS wurde hier nicht ausgeführt.
 2. Cheetah ist unter Projekt → Projekteinstellungen → Plugins aktiviert. Den ersten Download des passenden nativen Compilers im Cheetah-Panel abwarten. Internet und Schreibzugriff auf den lokalen Cache werden dafür benötigt. Bei vorhandenem Compiler kann PURR auf dessen ausführbare Datei zeigen.
-3. F5 oder scenes/main.tscn öffnen und F6. Bei Bedarf Project → Tools → Cheetah → Build. **Solo** startet einen eigenen Test. Die einzelnen Objekt-Szenen benötigen die Hauptszene.
+3. F5 oder lab/main.tscn öffnen und F6. Bei Bedarf Project → Tools → Cheetah → Build. **Solo** startet einen eigenen Test. Die einzelnen Objekt-Szenen benötigen die Hauptszene.
 4. Über das Debug-Menü zwei Instanzen starten oder im Projektverzeichnis nach dem ersten Build in zwei Terminals jeweils `godot --path .` ausführen. macOS mit Standardinstallation verwendet z. B. `/Applications/Godot.app/Contents/MacOS/Godot --path .`. Fenster nebeneinander anordnen.
 5. A klickt **Host lokal**, B lässt das Codefeld leer und klickt **Join**. Die feste lokale Raumadresse ist 127.0.0.1:7777. Nur ein Host pro Port. **Join Lab** führt B stattdessen über den Störpfad. Die Auswahl rechts daneben gilt nur für diesen Pfad.
 6. Im fokussierten Fenster mit Pfeilen gehen, mit Leertaste springen. Von der Startposition zwei Meter zur Mitte gehen, E einmal drücken. Die Box wechselt zwischen Gelb und Grün. Erneut drücken nach 24 Ticks. B verlässt mit **Leave**, wartet auf Solo und klickt **Rejoin**. Der Spieler spawnt neu. Der Boxzustand bleibt beim Host.
@@ -39,7 +39,7 @@ Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) 
 
 ## Konfiguration und Debug
 
-Die drei .tres in resources/ direkt im Inspector bearbeiten und speichern. Für geänderte Simulationswerte Editor schließen und aus dem Projektordner ausführen
+Die drei .tres liegen bei ihren fachlichen Modulen: `modules/networking`, `modules/player` und `modules/simulation`. Direkt im Inspector bearbeiten und speichern. Für geänderte Simulationswerte Editor schließen und aus dem Projektordner ausführen
 
 ```sh
 godot --headless --import
@@ -56,7 +56,19 @@ Das HUD zeigt Rolle, lokale ID, Raum, Match-Tick, bestätigten Tick, Hz, RTT, Re
 
 [PurrNet/Cheetah-Godot v0.56.0](https://github.com/PurrNet/Cheetah-Godot/tree/91376faa0c2df786d8020eccca7c919d9f7c644c), Commit 91376faa0c2df786d8020eccca7c919d9f7c644c. Beide Add-on-Ordner sind enthalten. Siehe addons/purr/LICENSE, plugin.cfg und purr.json für Version und Compiler-Prüfsummen. Kein automatischer Wechsel auf main. Die offizielle [GDScript-Dokumentation](https://purrnet.dev/docs/cheetah/godot) und die zum Commit gehörenden [Anleitungen](addons/purr/docs/index.md) sind die API-Grundlage. Einstieg über getting-started.md, network.md, spawning.md, input.md, settings.md, testing.md und share-link.md im selben Ordner.
 
-Die Simulation liegt in scripts/player, scripts/interaction und scripts/simulation. scripts/networking kapselt Sitzungen und Störungen, scripts/presentation baut die Welt, scripts/app verbindet UI und Resources. Szenen liegen in scenes, Prüfungen in tests.
+## Fachliche Modulstruktur
+
+Die Projektdateien sind feature-first gruppiert: vier Module unter `modules/`
+und die Komposition unter `lab/`. Szenen, Skripte und Konfiguration liegen
+beim jeweiligen Feature. [Modulgrenzen, Abhängigkeiten und Migration](docs/MODULE-STRUCTURE.md).
+Die Architektur-Seite zeigt außerdem den transitiven Satz weiterer
+Projektmodule, die zum Kopieren eines Astes nötig sind.
+
+```sh
+deno task test:architecture
+deno task architecture:check
+```
+
 
 ## Plantool (Entwicklung und Messung)
 

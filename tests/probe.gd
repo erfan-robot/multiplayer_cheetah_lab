@@ -6,7 +6,7 @@ var _mode: int
 var _box: LabSwitch
 
 func _initialize() -> void:
-	change_scene_to_file("res://scenes/main.tscn")
+	change_scene_to_file("res://lab/main.tscn")
 	_run.call_deferred()
 
 func _run() -> void:

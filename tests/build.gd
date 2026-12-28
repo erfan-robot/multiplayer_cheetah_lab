@@ -2,18 +2,18 @@ extends SceneTree
 
 # Bake primitive values only. Keeps the authored scene graph and external references intact.
 func _initialize() -> void:
-	var sim: SimulationConfig = load("res://resources/simulation_config.tres") as SimulationConfig
-	var player: PlayerConfig = load("res://resources/player_config.tres") as PlayerConfig
-	var net: NetworkConfig = load("res://resources/network_config.tres") as NetworkConfig
+	var sim: SimulationConfig = load("res://modules/simulation/simulation_config.tres") as SimulationConfig
+	var player: PlayerConfig = load("res://modules/player/player_config.tres") as PlayerConfig
+	var net: NetworkConfig = load("res://modules/networking/network_config.tres") as NetworkConfig
 	if sim.tick_rate < 1 or sim.period < 2 or sim.half_depth <= 2 or sim.half_width < sim.spawn_x + player.radius or net.max_players not in [1,2] or net.port == net.proxy_port:
 		printerr("Invalid dimensions, timing, seat count or ports")
 		quit(1)
 		return
-	_update("scenes/player.tscn","Pawn",player,["speed","gravity","jump_speed","radius"])
-	_update("scenes/player.tscn","Pawn",sim,["half_width","half_depth","reach","step_height"])
-	_update("scenes/interaction_box.tscn","Switch",sim,["cooldown"])
-	_update("scenes/main.tscn","Arena",sim,["spawn_x"])
-	_update("scenes/main.tscn","Beacon",sim,["period","amplitude"])
+	_update("modules/player/player.tscn","Pawn",player,["speed","gravity","jump_speed","radius"])
+	_update("modules/player/player.tscn","Pawn",sim,["half_width","half_depth","reach","step_height"])
+	_update("modules/interaction/interaction_box.tscn","Switch",sim,["cooldown"])
+	_update("lab/main.tscn","Arena",sim,["spawn_x"])
+	_update("lab/main.tscn","Beacon",sim,["period","amplitude"])
 	var settings: ConfigFile = ConfigFile.new()
 	if settings.load("res://project.godot") != OK:
 		quit(1)

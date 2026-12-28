@@ -19,7 +19,7 @@ func _ready() -> void:
 	add_child(sun)
 	sun.rotation_degrees = Vector3(-55, -28, 0)
 	sun.shadow_enabled = true
-	var cfg: SimulationConfig = preload("res://resources/simulation_config.tres")
+	var cfg: SimulationConfig = preload("res://modules/simulation/simulation_config.tres")
 	var w: float = cfg.half_width
 	var d: float = cfg.half_depth
 	var h: float = cfg.step_height
@@ -60,7 +60,7 @@ func draw_state(box: LabSwitch, beacon: LabBeacon) -> String:
 			var avatar: LabAvatarView = LabAvatarView.new()
 			add_child(avatar)
 			_avatars[slot] = avatar
-			var width: float = (preload("res://resources/player_config.tres") as PlayerConfig).radius * 2
+			var width: float = (preload("res://modules/player/player_config.tres") as PlayerConfig).radius * 2
 			_block(avatar, Vector3(0,0.7,0), Vector3(width,1.4,width), _cyan if slot == 1 else _orange)
 			_block(avatar, Vector3(0,1.1,width/2), Vector3(width*0.8,0.23,0.08), Color("102038"))
 		_avatars[slot].visible = true
