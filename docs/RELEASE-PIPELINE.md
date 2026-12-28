@@ -6,8 +6,7 @@ Erster Zielbuild: Linux x86_64, Godot Standard 4.7.2, Purr 0.56.0. Nur lokale
 Solo- und Loopback-Verbindungen. Ein separates Release-Profil setzt vor dem
 Build Player Hosted statt Consensus; die Quellprojektkonfiguration bleibt
 unverändert. Kein Backend-Code, keine Serverzugänge, keine Projekt-Schlüssel und
-keine Veröffentlichung auf Pages. Eine Web-Vorlage ist vorbereitet, wird aber
-erst separat überprüft (CHT-18).
+keine Veröffentlichung auf Pages. Statischer Web-Build und Multiplayer werden getrennt geprüft.
 
 Die offizielle
 [Godot-CLI](https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html)
@@ -53,11 +52,33 @@ byteidentische Compiler-Reproduzierbarkeit. Der Build verweigert ungecommitete
 Zum Wiederholen eine frische Arbeitskopie verwenden oder die bekannte generierte
 Ausgabe explizit entfernen.
 
+## CHT-21: Statisches Web-Artefakt
+
+`deno task release:web` nutzt dieselben verifizierten Eingaben, denselben nativen
+Testgate und dieselben gebackenen Werte wie Linux. Auf einem Linux-Host ist
+`google-chrome` (oder `deno task release:web chrome-headless-shell`) erforderlich.
+Der Deno-Browsercheck verwendet das Chrome DevTools Protocol ohne npm. Der
+Browser erhält eine frische temporäre Profilumgebung im ignorierten `.release`-
+Cache, keine Projekt-/CI-Umgebungsvariablen. Ausgeführt wird nur der geprüfte
+lokale Build auf Loopback ohne externe Requests; der CI-Browser läuft ohne
+Chromium-Prozess-Sandbox, daher ist dieser Check kein Sandbox für fremden Code.
+
+Die native `purr.gdextension` enthält keine Web-Bibliothek. Das Web-Preset
+schließt ausschließlich diese Datei aus, ohne den Vendor-Code oder die native
+Konfiguration anzufassen. Die Purr-Export-Erweiterung erzeugt weiterhin
+`purr-game.js` mit eingebettetem WebAssembly, während `index.wasm` Godot enthält.
+Der Browser lädt den unmodifizierten Export unter `/play/` ohne COOP/COEP, danach
+prüft ein testweise injizierter Startparameter einen laufenden Solo-Match mit
+geerdetem eigenen Pawn. Browserfehler, nicht geladene Haupt-Assets und externe
+Netzwerkanfragen schlagen fehl. Ausgabe ist `dist/web-release/<commit>/play/`
+plus geprüftes Archiv, Manifest und SHA256SUMS. **Keine Pages-Veröffentlichung**;
+CI speichert nur ein zeitlich begrenztes Actions-Artefakt. Browser-Version wird
+im Manifest aufgezeichnet; damit wird kein bitidentischer Browser-Build behauptet.
+
 ## Spätere Schritte
 
-- CHT-20: Webexport ohne Threads für statische HTTPS-Seite (z. B. GitHub Pages
-  `/play/`) testen. Erst nach tatsächlichem Browser-Smoke-Test und Freigabe
-  veröffentlichen. CHT-18: Multiplayer/Relay oder Dedicated-Server getrennt
+- CHT-20/21: Webexport geprüft und statischer Build vorbereitet. Öffentliche
+  Veröffentlichung unter `/play/` nur nach separater Freigabe. CHT-18: Multiplayer/Relay oder Dedicated-Server getrennt
   prüfen. Offizielle Referenzen:
   [Godot Web](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_web.html),
   [Cheetah Consensus](https://purrnet.dev/docs/cheetah/multiplayer/consensus).

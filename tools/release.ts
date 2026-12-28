@@ -1,4 +1,4 @@
-// Linux x86_64 local test artifact only. No deployment, no registration and no cloud credentials.
+// Linux x86_64 and static Web local test artifacts only. No deployment, no registration and no cloud credentials.
 // Trusted, pinned archives are verified before any extraction.
 type Asset = { name: string; url: string; bytes: number; sha256: string };
 type Lock = {
@@ -338,7 +338,10 @@ async function listFiles(
   }
   return result.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
 }
-async function build() {
+async function build(
+  target: "linux" | "web" = "linux",
+  browser = "google-chrome",
+) {
   verifyLock();
   await verifyInstalled();
   for (const a of lock.downloads.filter((a) => a.name.startsWith("GODOT-"))) {
@@ -355,13 +358,16 @@ async function build() {
       "--untracked-files=normal",
       "--",
       "tools/release.ts",
+      "tools/web-smoke.ts",
       "release/toolchain.lock.json",
       "deno.json",
       ...paths,
       "tests",
     ], { quiet: true })).trim()
   ) throw Error("Commit release source and tooling before building.");
-  const output = root + "/dist/release/" + revision.slice(0, 12);
+  const output = root +
+    (target === "web" ? "/dist/web-release/" : "/dist/release/") +
+    revision.slice(0, 12);
   if (await exists(work) || await exists(output)) {
     throw Error(
       "Existing work/output: inspect and remove explicitly before a repeat build.",
@@ -430,35 +436,85 @@ async function build() {
     });
     const artifact = work + "/payload";
     await directory(artifact);
-    const exe = artifact + "/cheetah_lab.x86_64";
-    await run(editor, [
-      "--headless",
-      "--path",
-      source,
-      "--export-release",
-      "Linux local test",
-      exe,
-    ], { cwd: source, env: exportEnv, timeout: 240000, strict: true });
-    await regular(exe);
-    await regular(artifact + "/cheetah_lab.pck");
-    // Run the exported binary (not the editor/project) from its own directory.
-    const smokeEnv = await environment(artifact, "smoke-home");
-    const smoke = await run("timeout", [
-      "--signal=TERM",
-      "--kill-after=5s",
-      "20s",
-      exe,
-      "--headless",
-      "--",
-      "--release-smoke",
-    ], {
-      cwd: artifact,
-      env: smokeEnv,
-      timeout: 25000,
-      strict: true,
-    });
-    if (!smoke.split(/\r?\n/).includes("PASS exported_solo")) {
-      throw Error("Exported game failed to prove solo startup");
+    let browserReport: unknown = null;
+    if (target === "web") {
+      await run(editor, [
+        "--headless",
+        "--path",
+        source,
+        "--export-release",
+        "Web local test",
+        artifact + "/index.html",
+      ], { cwd: source, env: exportEnv, timeout: 240000, strict: true });
+      for (
+        const file of [
+          "index.html",
+          "index.js",
+          "index.wasm",
+          "index.pck",
+          "purr-game.js",
+        ]
+      ) await regular(artifact + "/" + file);
+      if (
+        !(await Deno.readTextFile(artifact + "/index.html")).includes(
+          '<script src="purr-game.js"></script>',
+        )
+      ) throw Error("Purr Web runtime missing from export");
+      const browserDir = await Deno.makeTempDir({
+        dir: cache,
+        prefix: "web-browser-",
+      });
+      const log = await run("deno", [
+        "run",
+        "--no-lock",
+        "--no-npm",
+        "--no-remote",
+        "--allow-read=" + artifact + "," + cache,
+        "--allow-write=" + cache,
+        "--allow-env=PATH",
+        "--allow-run=" + browser,
+        "--allow-net=127.0.0.1",
+        root + "/tools/web-smoke.ts",
+        artifact,
+        browserDir + "/profile",
+        browser,
+      ], { timeout: 150000, strict: true });
+      const lines = log.trim().split("\n");
+      if (lines.at(-1) !== "PASS web_exported_solo") {
+        throw Error("Web browser check did not pass");
+      }
+      browserReport = JSON.parse(lines.at(-2)!);
+    } else {
+      const exe = artifact + "/cheetah_lab.x86_64";
+      await run(editor, [
+        "--headless",
+        "--path",
+        source,
+        "--export-release",
+        "Linux local test",
+        exe,
+      ], { cwd: source, env: exportEnv, timeout: 240000, strict: true });
+      await regular(exe);
+      await regular(artifact + "/cheetah_lab.pck");
+      // Run the exported binary (not the editor/project) from its own directory.
+      const smokeEnv = await environment(artifact, "smoke-home");
+      const smoke = await run("timeout", [
+        "--signal=TERM",
+        "--kill-after=5s",
+        "20s",
+        exe,
+        "--headless",
+        "--",
+        "--release-smoke",
+      ], {
+        cwd: artifact,
+        env: smokeEnv,
+        timeout: 25000,
+        strict: true,
+      });
+      if (!smoke.split(/\r?\n/).includes("PASS exported_solo")) {
+        throw Error("Exported game failed to prove solo startup");
+      }
     }
     await directory(artifact + "/licenses");
     await treeCopy(
@@ -477,7 +533,9 @@ async function build() {
     }
     await Deno.writeTextFile(
       artifact + "/README.txt",
-      "Cheetah Lab Linux x86_64 local test artifact. Run ./cheetah_lab.x86_64. Loopback and solo only. No relay/VM credentials, no hosted server. Commit: " +
+      (target === "web"
+        ? "Cheetah Lab static Web local test artifact. Serve this directory as /play/ over HTTPS or loopback HTTP; do not open index.html as file://. Solo only. No hosted server. Commit: "
+        : "Cheetah Lab Linux x86_64 local test artifact. Run ./cheetah_lab.x86_64. Loopback and solo only. No relay/VM credentials, no hosted server. Commit: ") +
         revision + "\n",
     );
     const files = await listFiles(artifact);
@@ -486,7 +544,7 @@ async function build() {
       project: "multiplayer_cheetah_lab",
       revision,
       builtAt: new Date().toISOString(),
-      target: "linux-x86_64",
+      target: target === "web" ? "web-wasm32-single-thread" : "linux-x86_64",
       profile: "Player Hosted; local test only",
       godot: lock.godotVersion,
       purr: lock.purrVersion,
@@ -500,6 +558,7 @@ async function build() {
         nativeSuite: "PASS",
         testSeconds: Math.round(testSeconds * 100) / 100,
         exportedSolo: "PASS",
+        ...(target === "web" ? { browser: browserReport } : {}),
       },
       files,
     };
@@ -507,10 +566,13 @@ async function build() {
       artifact + "/manifest.json",
       JSON.stringify(manifest, null, 2) + "\n",
     );
-    await directory(root + "/dist/release");
+    await directory(
+      root + (target === "web" ? "/dist/web-release" : "/dist/release"),
+    );
     const packageDir = work + "/package";
     await directory(packageDir);
-    const name = "cheetah-linux-x86_64-" + revision.slice(0, 12) + ".tar.gz";
+    const name = (target === "web" ? "cheetah-web-" : "cheetah-linux-x86_64-") +
+      revision.slice(0, 12) + ".tar.gz";
     await run("tar", [
       "--sort=name",
       "--mtime=@0",
@@ -557,9 +619,13 @@ async function build() {
     if (JSON.stringify(extracted) !== JSON.stringify(files)) {
       throw Error("Packaged file hashes differ");
     }
-    const executable = await regular(unpacked + "/cheetah_lab.x86_64");
-    if (executable.mode === null || (executable.mode & 0o111) === 0) {
-      throw Error("Archive lost executable mode");
+    if (target === "linux") {
+      const executable = await regular(unpacked + "/cheetah_lab.x86_64");
+      if (executable.mode === null || (executable.mode & 0o111) === 0) {
+        throw Error("Archive lost executable mode");
+      }
+    } else {
+      await Deno.rename(unpacked, packageDir + "/play");
     }
     await Deno.rename(packageDir, output);
   } finally {
@@ -572,7 +638,13 @@ if (import.meta.main) {
     const action = Deno.args[0];
     if (action === "setup") await setup();
     else if (action === "build") await build();
-    else throw Error("Usage: release.ts setup|build");
+    else if (action === "web") {
+      const browser = Deno.args[1] ?? "google-chrome";
+      if (!["google-chrome", "chrome-headless-shell"].includes(browser)) {
+        throw Error("Unsupported browser executable");
+      }
+      await build("web", browser);
+    } else throw Error("Usage: release.ts setup|build|web [browser]");
   } catch (e) {
     console.error(e instanceof Error ? e.message : String(e));
     Deno.exit(1);

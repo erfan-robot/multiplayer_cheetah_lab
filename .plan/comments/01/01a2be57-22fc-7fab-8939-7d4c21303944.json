@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be57-22fc-7fab-8939-7d4c21303944",
+  "ticketId": "01a2be4e-72fe-79fb-aa2a-2a936d575ecd",
+  "body": "Local full Web build passed on 033592625bce; native suite 61.78s, actual Chromium solo PASS, no diagnostics/external requests; archive and /play/ verified. Native Purr descriptor excluded only in Web preset; CI pending. Public deployment remains separate and not approved.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T20:28:31.356Z"
+}

@@ -1,0 +1,255 @@
+// A trusted CI-only browser smoke test. No npm dependencies; talk to Chromium CDP.
+// The unmodified export is served under a Pages-style prefix; a second navigation
+// adds only the existing explicit smoke argument to the HTML response.
+const payload = Deno.args[0];
+const profile = Deno.args[1];
+const browser = Deno.args[2] ?? "google-chrome";
+if (
+  !payload || !profile ||
+  !["google-chrome", "chrome-headless-shell"].includes(browser)
+) {
+  throw Error(
+    "Usage: web-smoke.ts PAYLOAD PROFILE [google-chrome|chrome-headless-shell]",
+  );
+}
+const delay = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
+const html = await Deno.readTextFile(payload + "/index.html");
+if (html.split('"args":[]').length !== 2) {
+  throw Error("Unexpected Godot startup config");
+}
+const types: Record<string, string> = {
+  html: "text/html; charset=utf-8",
+  js: "application/javascript",
+  wasm: "application/wasm",
+  pck: "application/octet-stream",
+  png: "image/png",
+};
+const files = new Set<string>();
+for await (const f of Deno.readDir(payload)) {
+  if (f.isFile && !f.isSymlink) files.add(f.name);
+}
+const served = new Set<string>();
+const server = Deno.serve(
+  { hostname: "127.0.0.1", port: 0, onListen() {} },
+  async (request) => {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith("/play/")) {
+      return new Response("Not found", {
+        status: 404,
+      });
+    }
+    const file = url.pathname.slice(6) || "index.html";
+    if (!files.has(file)) return new Response("Not found", { status: 404 });
+    served.add(file);
+    const headers = {
+      "Content-Type": types[file.split(".").at(-1)!] ??
+        "application/octet-stream",
+      "Cache-Control": "no-store",
+    };
+    if (file === "index.html" && url.search === "?smoke=1") {
+      return new Response(
+        html.replace('"args":[]', '"args":["--","--release-smoke"]'),
+        { headers },
+      );
+    }
+    return new Response(await Deno.readFile(payload + "/" + file), { headers });
+  },
+);
+const origin = `http://127.0.0.1:${server.addr.port}`;
+await Deno.mkdir(profile, { recursive: false });
+// Browser process has no CI credentials or project environment. Network requests
+// are also intercepted and checked by CDP, including WebSocket attempts.
+const child = new Deno.Command(browser, {
+  args: [
+    "--headless",
+    "--no-sandbox",
+    "--disable-background-networking",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-component-update",
+    "--disable-sync",
+    "--disable-extensions",
+    "--disable-dev-shm-usage",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
+    "--remote-debugging-address=127.0.0.1",
+    "--remote-debugging-port=0",
+    `--user-data-dir=${profile}`,
+    "about:blank",
+  ],
+  env: {
+    HOME: profile,
+    PATH: Deno.env.get("PATH") ?? "/usr/bin:/bin",
+    LANG: "C.UTF-8",
+  },
+  clearEnv: true,
+  stdout: "null",
+  stderr: "null",
+}).spawn();
+const deadline = Date.now() + 120000;
+async function until<T>(probe: () => Promise<T | undefined>): Promise<T> {
+  while (Date.now() < deadline) {
+    const value = await probe();
+    if (value !== undefined) return value;
+    await delay(100);
+  }
+  throw Error("Browser smoke deadline exceeded");
+}
+let socket: WebSocket | undefined;
+try {
+  const port = await until(async () => {
+    try {
+      return (await Deno.readTextFile(profile + "/DevToolsActivePort")).split(
+        "\n",
+      )[0];
+    } catch (e) {
+      if (e instanceof Deno.errors.NotFound) return undefined;
+      throw e;
+    }
+  });
+  const base = `http://127.0.0.1:${port}`;
+  const targets = await (await fetch(base + "/json/list")).json() as {
+    type: string;
+    webSocketDebuggerUrl: string;
+  }[];
+  const page = targets.find((t) => t.type === "page");
+  if (!page) throw Error("No page target");
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise<void>((resolve, reject) => {
+    socket!.onopen = () => resolve();
+    socket!.onerror = reject;
+  });
+  type Event = {
+    id?: number;
+    method?: string;
+    params?: Record<string, any>;
+    result?: any;
+    error?: unknown;
+  };
+  let id = 0;
+  const pending = new Map<number, (event: Event) => void>();
+  const diagnostics: string[] = [],
+    external: string[] = [],
+    logs: string[] = [];
+  let sawPass = false;
+  const call = (method: string, params = {}): Promise<any> =>
+    new Promise((resolve, reject) => {
+      const key = ++id;
+      const timer = setTimeout(() => {
+        pending.delete(key);
+        reject(Error(`CDP timeout: ${method}`));
+      }, 15000);
+      pending.set(key, (event) => {
+        clearTimeout(timer);
+        pending.delete(key);
+        event.error
+          ? reject(Error(JSON.stringify(event.error)))
+          : resolve(event.result);
+      });
+      socket!.send(JSON.stringify({ id: key, method, params }));
+    });
+  socket.onmessage = ({ data }) => {
+    const event = JSON.parse(String(data)) as Event;
+    if (event.id !== undefined) {
+      pending.get(event.id)?.(event);
+      return;
+    }
+    const p = event.params ?? {};
+    const allowed = (url: string) =>
+      url.startsWith(origin + "/play/") || url.startsWith("data:") ||
+      url.startsWith("blob:" + origin + "/") || url === "about:blank";
+    if (event.method === "Fetch.requestPaused") {
+      const permitted = allowed(p.request.url);
+      if (!permitted) external.push(p.request.url.split("?")[0]);
+      void call(permitted ? "Fetch.continueRequest" : "Fetch.failRequest", {
+        requestId: p.requestId,
+        ...(permitted ? {} : { errorReason: "BlockedByClient" }),
+      }).catch((e) => diagnostics.push(String(e)));
+    } else if (event.method === "Network.webSocketCreated") {
+      external.push(p.url.split("?")[0]);
+    } else if (
+      event.method === "Network.responseReceived" && p.response.status >= 400
+    ) diagnostics.push(`HTTP ${p.response.status}: ${p.response.url}`);
+    else if (event.method === "Runtime.exceptionThrown") {
+      diagnostics.push(p.exceptionDetails.text);
+    } else if (event.method === "Runtime.consoleAPICalled") {
+      const line = p.args.map((x: { value?: unknown; description?: string }) =>
+        String(x.value ?? x.description ?? "")
+      ).join(" ");
+      logs.push(line);
+      if (
+        p.type === "error" ||
+        /^(ERROR:|SCRIPT ERROR:|FAIL |WARNING:)/.test(line)
+      ) diagnostics.push(line);
+      if (line === "PASS exported_solo") sawPass = true;
+    } else if (event.method === "Log.entryAdded" && p.entry.level === "error") {
+      diagnostics.push(p.entry.text);
+    }
+  };
+  await call("Runtime.enable");
+  await call("Log.enable");
+  await call("Page.enable");
+  await call("Network.enable");
+  await call("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
+  await call("Emulation.setDeviceMetricsOverride", {
+    width: 1000,
+    height: 700,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await call("Page.navigate", { url: origin + "/play/" });
+  const state = await until(async () => {
+    const { result } = await call("Runtime.evaluate", {
+      expression:
+        `location.pathname === '/play/' && !document.getElementById('status') && document.querySelector('canvas')?.width > 0 ? ({isolated:crossOriginIsolated,secure:isSecureContext,width:document.querySelector('canvas').width,height:document.querySelector('canvas').height}) : null`,
+      returnByValue: true,
+    });
+    return typeof result?.value === "object" && result.value !== null
+      ? result.value
+      : undefined;
+  });
+  if (state.isolated || !state.secure || !state.width || !state.height) {
+    throw Error("Unexpected browser environment");
+  }
+  await delay(500);
+  // Purr's explicit smoke asserts the owned grounded pawn and running confirmed ticks.
+  await call("Page.navigate", { url: origin + "/play/?smoke=1" });
+  await until(async () => sawPass ? true : undefined);
+  await delay(200);
+  for (
+    const asset of [
+      "index.html",
+      "index.js",
+      "index.pck",
+      "index.wasm",
+      "purr-game.js",
+    ]
+  ) if (!served.has(asset)) throw Error("Asset not loaded: " + asset);
+  if (diagnostics.length || external.length) {
+    throw Error(JSON.stringify({ diagnostics, external }));
+  }
+  const version = await (await fetch(base + "/json/version")).json();
+  console.log(
+    JSON.stringify({
+      staticPath: "/play/",
+      browser: version.Browser,
+      state,
+      served: [...served].sort(),
+      diagnostics,
+      external,
+      smokePassed: sawPass,
+      logs,
+    }),
+  );
+  console.log("PASS web_exported_solo");
+} finally {
+  socket?.close();
+  try {
+    child.kill("SIGTERM");
+  } catch { /* exited */ }
+  await child.status;
+  await server.shutdown();
+}
