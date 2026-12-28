@@ -50,11 +50,13 @@ deno task plan:setup
 deno task plan next batch --limit 10 --budget 24000 --format json
 deno task plan context CHT-2
 deno task plan validate
-deno task test:baseline
+deno task test
 ```
 
-Der letzte Befehl startet den bereits gelieferten Python-/Godot-Runner;
-die Umstellung des Runners auf Deno ist als CHT-3 geplant. `plan validate`
-prüft nur Planung, nicht den Godot-Build. Keine Veröffentlichung oder
-externen Relay-Tests im automatischen Baseline-Lauf. Siehe
-[Messprotokoll](docs/MEASUREMENT.md).
+`deno task test` startet die typisierten Deno-Runner-Tests und die
+unveränderte Godot-Baseline (keine Node- oder Python-Installation nötig).
+Godot 4.7.2 und der passende Cheetah-Compiler bleiben Voraussetzung.
+Der ursprüngliche Python-Runner ist als `deno task test:reference`
+weiter verfügbar. `plan validate` prüft nur Planung, nicht den Godot-Build.
+Keine Veröffentlichung oder externen Relay-Tests im automatischen
+Baseline-Lauf. Siehe [Messprotokoll](docs/MEASUREMENT.md).

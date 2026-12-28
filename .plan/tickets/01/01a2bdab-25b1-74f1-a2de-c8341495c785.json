@@ -5,7 +5,7 @@
   "title": "Port baseline runner to dependency-light Deno TypeScript",
   "kind": "task",
   "description": "Preserve process isolation, timeouts, three role assertions and five transport profiles; keep original runner as reference until equivalent results.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,22 +14,33 @@
   "acceptance": [
     {
       "text": "Same tests and failure detection",
-      "met": false
+      "met": true
     },
     {
       "text": "Deno task available",
-      "met": false
+      "met": true
     },
     {
       "text": "Independent full baseline passes",
-      "met": false
+      "met": true
     }
   ],
   "files": [
     "tests/run.py",
-    "deno.json"
+    "tests/run.ts",
+    "tests/runner.test.ts",
+    "deno.json",
+    ".plan/config.json",
+    "README.md",
+    "tests/TESTS.md"
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T17:20:39.856Z",
-  "updatedAt": "2026-12-28T17:20:39.856Z"
+  "updatedAt": "2026-12-28T17:53:56.077Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Deno TypeScript runner preserves original Python test sequence, strict failures, statuses, confirmed hashes, timeouts/child cleanup and five transport profiles. Kept Python reference. 3 unit tests + strict check + complete Godot native suite passed in 47.238s. Initial typecheck, explicit executable PATH resolution and normalized Godot user-data setup failures retained in evidence; no quality gate weakening. Lightweight Deno CI checks only runner and plan, native suite verified locally.",
+    "verifiedBy": "tests/evidence/cht3-deno-runner-2026-12-28.json, real Godot 4.7.2/purr 0.56.0; exact same confirmed per-pair hashes, separate status test. No cross-platform/Web/Relay claim."
+  },
+  "completedAt": "2026-12-28T17:53:56.077Z"
 }

@@ -1,0 +1,189 @@
+// Deno-first equivalent of the supplied Python headless baseline runner.
+// The native Godot process executes project code; never run untrusted candidates.
+import { fileURLToPath } from "node:url";
+
+export interface ProcessResult {
+  success: boolean;
+  code: number;
+  stdout: string;
+  stderr: string;
+}
+export interface Running {
+  child: Deno.ChildProcess;
+  result: Promise<ProcessResult>;
+}
+export type Role = "solo" | "client" | "host";
+export function startProcess(
+  executable: string,
+  args: string[],
+  cwd?: string,
+): Running {
+  const child = new Deno.Command(executable, {
+    args,
+    cwd,
+    stdout: "piped",
+    stderr: "piped",
+  }).spawn();
+  // Consume both pipes concurrently even when a host is waiting for its client.
+  const result = Promise.all([
+    child.status,
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+  ])
+    .then(([status, stdout, stderr]) => ({
+      success: status.success,
+      code: status.code,
+      stdout,
+      stderr,
+    }));
+  return { child, result };
+}
+export async function cleanupProcess(running: Running): Promise<void> {
+  try {
+    running.child.kill("SIGKILL");
+  } catch { /* child already exited */ }
+  await running.result;
+}
+export async function finishProcess(
+  running: Running,
+  limitMs: number,
+): Promise<ProcessResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      running.result,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("Process timeout after " + limitMs + " ms")),
+          limitMs,
+        );
+      }),
+    ]);
+  } catch (error) {
+    await cleanupProcess(running);
+    throw error;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+export function processLog(result: ProcessResult): string {
+  return result.stdout + (result.stderr ? "\n" + result.stderr : "");
+}
+export function validateResult(
+  result: ProcessResult,
+  role?: Role,
+  requiredMarker?: string,
+): string {
+  const log = processLog(result);
+  if (
+    !result.success || result.code !== 0 || /ERROR:|WARNING:|FAIL /.test(log)
+  ) {
+    throw new Error("Godot failed: " + (role ?? requiredMarker ?? "setup"));
+  }
+  const lines = log.split(/\r?\n/);
+  if (requiredMarker && !lines.includes(requiredMarker)) {
+    throw new Error("Missing " + requiredMarker);
+  }
+  if (!role) return "";
+  if (!lines.includes("PASS " + role)) throw new Error("Missing PASS " + role);
+  const state = lines.find((line) => line.startsWith("STATE "));
+  if (!state) throw new Error("Missing STATE " + role);
+  if (role === "solo") return state;
+  const digest = lines.find((line) => line.startsWith("HASH "));
+  if (
+    !digest || !/^HASH \d+ [a-fA-F0-9]{16}$/.test(digest) ||
+    digest.endsWith("0000000000000000")
+  ) {
+    throw new Error("Missing or invalid confirmed HASH " + role);
+  }
+  return state + digest;
+}
+export function requirePairAgreement(host: string, client: string): void {
+  if (host !== client || !host.includes("2 (")) {
+    throw new Error("Different settled states or missing second player");
+  }
+}
+const sleep = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
+async function runBaseline(): Promise<void> {
+  const root = new URL("../", import.meta.url);
+  // Deno runner stores only transient coordination files in the ignored Godot cache.
+  const cache = new URL(".godot/", root);
+  await Deno.mkdir(cache, { recursive: true });
+  const temp = await Deno.makeTempDir({
+    dir: fileURLToPath(cache),
+    prefix: "lab-test-",
+  });
+  const extensionList = new URL("extension_list.cfg", cache);
+  const ext = "res://addons/purr/purr.gdextension";
+  try {
+    let list = "";
+    try {
+      list = await Deno.readTextFile(extensionList);
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+    if (!list.split(/\r?\n/).includes(ext)) {
+      await Deno.writeTextFile(
+        extensionList,
+        (list && !list.endsWith("\n") ? "\n" : "") + ext + "\n",
+        { append: true },
+      );
+    }
+    const exe = Deno.env.get("GODOT") ?? "godot";
+    const start = (...args: string[]) =>
+      startProcess(
+        exe,
+        ["--headless", ...args],
+        fileURLToPath(root),
+      );
+    const finish = async (
+      proc: Running,
+      limit = 45000,
+      role?: Role,
+      marker?: string,
+    ) => {
+      const result = await finishProcess(proc, limit);
+      console.log(processLog(result));
+      return validateResult(result, role, marker);
+    };
+    const probe = (role: Role, mode: number) =>
+      start(
+        "--script",
+        "tests/probe.gd",
+        "--",
+        role,
+        String(mode),
+        temp + "/" + mode,
+      );
+    await finish(start("--import"), 240000);
+    await finish(start("--script", "tests/build.gd"), 180000);
+    await finish(
+      start("--script", "tests/status_probe.gd"),
+      45000,
+      undefined,
+      "PASS status",
+    );
+    await finish(probe("solo", 0), 45000, "solo");
+    for (let mode = 0; mode < 5; mode++) {
+      console.log("MODE", mode);
+      const host = probe("host", mode);
+      try {
+        await sleep(1300);
+        const clientState = await finish(
+          probe("client", mode),
+          45000,
+          "client",
+        );
+        const hostState = await finish(host, 45000, "host");
+        requirePairAgreement(hostState, clientState);
+      } finally {
+        await cleanupProcess(host);
+      }
+    }
+    console.log("SUITE PASS");
+  } finally {
+    await Deno.remove(temp, { recursive: true });
+  }
+}
+if (import.meta.main) await runBaseline();

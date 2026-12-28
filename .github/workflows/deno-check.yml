@@ -1,0 +1,33 @@
+name: Deno runner checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/**'
+      - 'deno.json'
+      - 'tools/plantool'
+      - '.github/workflows/deno-check.yml'
+  pull_request:
+    paths:
+      - 'tests/**'
+      - 'deno.json'
+      - 'tools/plantool'
+      - '.github/workflows/deno-check.yml'
+permissions:
+  contents: read
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.10
+      - run: deno task test:runner
+      - run: deno task plan validate
+      # The verified native Godot/purr integration suite remains a local gate.
+      # This lightweight job does not download or execute the native toolchain.

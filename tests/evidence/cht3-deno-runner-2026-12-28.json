@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-3",
+  "base": "25fcac575f8a5f6d154b80832b5c85d0155ff76b",
+  "method": "actual Plantool next batch, direct TS runner port preserving Python reference; no model code",
+  "unitTestsPassed": 3,
+  "checks": [
+    "strict typecheck",
+    "warning/error/missing state/hash/marker rejection",
+    "own child timeout and cleanup",
+    "both output pipes consumed"
+  ],
+  "failedAttempts": [
+    {
+      "phase": "typecheck",
+      "error": "timer type was Timeout not number; changed to ReturnType<typeof setTimeout>"
+    },
+    {
+      "phase": "full runner invocation",
+      "reason": "pinned Godot executable not resolved by narrow Deno allow-run when directory absent from PATH; added directory to PATH with existing explicit permissions",
+      "wallSeconds": 1.799
+    },
+    {
+      "phase": "native import environment",
+      "reason": "XDG path contained lexical .. and Godot ObjectDB directory creation failed; used normalized absolute sandbox paths, no code or gate relaxation",
+      "wallSeconds": 5.636
+    }
+  ],
+  "finalFullTaskWallSeconds": 47.238,
+  "statusProbe": "PASS",
+  "solo": "PASS",
+  "pairs": [
+    {
+      "mode": 0,
+      "verifiedTick": 205,
+      "hash": "9a9bd379cf26dfd1",
+      "equal": true
+    },
+    {
+      "mode": 1,
+      "verifiedTick": 236,
+      "hash": "bd93fba7144a5da2",
+      "equal": true
+    },
+    {
+      "mode": 2,
+      "verifiedTick": 209,
+      "hash": "476d9ea59a381b47",
+      "equal": true
+    },
+    {
+      "mode": 3,
+      "verifiedTick": 213,
+      "hash": "25656bfec244587c",
+      "equal": true
+    },
+    {
+      "mode": 4,
+      "verifiedTick": 229,
+      "hash": "20fcd776d6105a1e",
+      "equal": true
+    }
+  ],
+  "fullSuite": "PASS",
+  "limits": "The final total includes TypeScript runner checks, native build and five pairs. Prior Python reference pass CHT-9 49.875s under one observation; no matched timing proof. First failed attempts count; active reasoning not independently measured, only command boundaries. Windows/macOS instructions not independently run. Full native test remains local, CI only deterministic Deno runner unit tests."
+}

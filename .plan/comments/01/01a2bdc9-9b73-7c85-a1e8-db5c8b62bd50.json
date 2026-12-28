@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bdc9-9b73-7c85-a1e8-db5c8b62bd50",
+  "ticketId": "01a2bdab-25b1-74f1-a2de-c8341495c785",
+  "body": "Deno TypeScript runner preserves original Python test sequence, strict failures, statuses, confirmed hashes, timeouts/child cleanup and five transport profiles. Kept Python reference. 3 unit tests + strict check + complete Godot native suite passed in 47.238s. Initial typecheck, explicit executable PATH resolution and normalized Godot user-data setup failures retained in evidence; no quality gate weakening. Lightweight Deno CI checks only runner and plan, native suite verified locally.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T17:53:56.083Z"
+}

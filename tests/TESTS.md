@@ -56,3 +56,36 @@ Ausführliches [Maschinenprotokoll](evidence/baseline-2026-12-28.json)
 und [Konsolenlog](evidence/baseline-2026-12-28.log) inklusive des
 ersten fehlgeschlagenen Imports. Diese Laufzeiten sind technische
 Wartezeit, kein Nachweis eingesparter KI-Arbeitszeit.
+
+## Deno-Test-Runner (CHT-3)
+
+```sh
+deno task test
+```
+
+Das führt zuerst die typisierten Runner-Tests aus, dann exakt die lokale
+Godot-Testfolge einschließlich des Status-Probes. Der alte Python-Runner
+bleibt als `deno task test:reference` zum Vergleich erhalten.
+
+`GODOT` kann auf die vorhandene native Godot-Datei zeigen. Damit die enge
+Deno-Prozessberechtigung auf den korrekten Pfad aufgelöst wird, muss dessen
+Verzeichnis auch in PATH stehen. Beispiel macOS:
+
+```sh
+export PATH="/Applications/Godot.app/Contents/MacOS:$PATH"
+export GODOT="/Applications/Godot.app/Contents/MacOS/Godot"
+deno task test
+```
+
+Bei einer abweichend benannten Installation die konkrete ausführbare Datei
+statt einer pauschalen Prozessfreigabe zulassen:
+
+```sh
+deno run --no-lock --no-npm --no-remote --allow-read=.godot --allow-write=.godot --allow-env=GODOT --allow-run="$GODOT" tests/run.ts
+```
+
+Der Runner selbst schreibt nur in den ignorierten .godot-Ordner. Wie beim
+Python-Runner führen die Godot-Kindprozesse den vorhandenen Projekt-Build
+aus und können die vorhandenen skalaren Resource-Werte in die Szenen
+übertragen. Zum Test deshalb eine isolierte Arbeitskopie nutzen. Kein
+externer Relay-Test oder Accountzugriff.
