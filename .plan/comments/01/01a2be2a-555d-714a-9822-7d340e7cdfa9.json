@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2be2a-555d-714a-9822-7d340e7cdfa9",
+  "ticketId": "01a2be2a-2127-742b-a19a-a70ca7b66051",
+  "body": "Pinned generator returns exact 19 files, 31 refs, 5 modules, 6 module directions, zero cycles/violations; Pages replacement staged on separate branch.",
+  "author": "Dot",
+  "createdAt": "2026-12-28T19:39:35.133Z"
+}

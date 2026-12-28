@@ -92,3 +92,17 @@ Der ursprüngliche Python-Runner ist als `deno task test:reference`
 weiter verfügbar. `plan validate` prüft nur Planung, nicht den Godot-Build.
 Keine Veröffentlichung oder externen Relay-Tests im automatischen
 Baseline-Lauf. Siehe [Messprotokoll](docs/MEASUREMENT.md).
+
+### Optional pinned standalone architecture generator
+
+```sh
+deno task architecture:setup
+deno task architecture:generate
+deno task architecture:external-check
+```
+
+Open `dist/architecture/architecture.html`. This independently pinned
+Godot analyzer uses the feature layout and explicit boundary policy. The
+existing diagram and checks remain available during review; both analyze
+committed source. This branch is stacked on the feature-first layout draft,
+not the physics draft or main. It does not change game code.

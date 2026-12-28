@@ -9,3 +9,5 @@ dist/
 # Keep the original vendor DLL tracked.
 /addons/purr/bin/~purr_godot.windows.x86_64.dll
 /addons/purr/bin/~purr_godot.windows.x86_64.pdb
+
+/.architecture-tool/
