@@ -5,7 +5,7 @@
   "title": "Publish generated Cheetah architecture overview beside roadmap",
   "kind": "feature",
   "description": "Derive a read-only architecture map from tracked GDScript classes, extends and literal project resource references, scene/resource links. Show module responsibilities, files, cross-module dependencies and exact source revision. Do not claim runtime call graph or publish raw private planning/config/log data. Generate automatically with existing public GitHub Pages pipeline.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -17,7 +17,7 @@
     },
     {
       "text": "Source revision and links visible, usable on phone and desktop",
-      "met": false
+      "met": true
     },
     {
       "text": "Only allowlisted source metadata exported, tests cover escaped HTML, false positives and stable order",
@@ -25,7 +25,7 @@
     },
     {
       "text": "Existing public roadmap links to generated architecture page on each main deployment",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -38,11 +38,12 @@
   "size": "s",
   "createdBy": "Dot",
   "createdAt": "2026-12-28T18:15:23.651Z",
-  "updatedAt": "2026-12-28T18:17:30.398Z",
+  "updatedAt": "2026-12-28T18:20:13.902Z",
   "why": "Erfan wants to follow the actual architecture while implementation proceeds without reading every source file.",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-28T18:15:34.991Z",
-    "expiresAt": "2026-12-28T19:45:34.991Z"
-  }
+  "assignee": null,
+  "outcome": {
+    "summary": "Live browser confirms actual Git revision, three metric cards, expandable networking class list and exact source links; responsive CSS and viewport meta supplied. No real mobile device test, independent desktop smoke only.",
+    "verifiedBy": "2 Deno unit tests + strict check; repeated export passes, exact allowlisted 3 output files; CI run 52356372746 and Pages run 52356372843 passed; public architecture and roadmap link verified at aabb6654d24798a63c37ef7ebdbf9d9ef3934a4e."
+  },
+  "completedAt": "2026-12-28T18:20:13.902Z"
 }
