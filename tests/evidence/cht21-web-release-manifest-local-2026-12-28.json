@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "project": "multiplayer_cheetah_lab",
+  "revision": "033592625bce2f440b8397b54767126a8b553841",
+  "builtAt": "2026-12-28T20:28:10.521Z",
+  "target": "web-wasm32-single-thread",
+  "profile": "Player Hosted; local test only",
+  "godot": "4.7.2.stable",
+  "purr": "0.56.0",
+  "toolchain": [
+    {
+      "name": "godot.zip",
+      "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+      "bytes": 77860424
+    },
+    {
+      "name": "purr.zip",
+      "sha256": "c00652abf9c3797ad3c06fb452738a6caab0de39ba4b852fb6307f20daa38413",
+      "bytes": 97936637
+    },
+    {
+      "name": "templates.tpz",
+      "sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+      "bytes": 1281349702
+    },
+    {
+      "name": "GODOT-LICENSE.txt",
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+      "bytes": 1149
+    },
+    {
+      "name": "GODOT-COPYRIGHT.txt",
+      "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+      "bytes": 100108
+    }
+  ],
+  "bakedInputs": [
+    {
+      "path": "lab/main.tscn",
+      "sha256": "1340f9b8bc59ea548a8860ada08b9ade05df08a9a56b4bc681d34d70da1a790f"
+    },
+    {
+      "path": "modules/interaction/interaction_box.tscn",
+      "sha256": "f9a83c5469df58b6bffc098d53e88dccad3d66a32c31f257fa8df66c10ea16d4"
+    },
+    {
+      "path": "modules/player/player.tscn",
+      "sha256": "c55297f535926ef68f7a0cd702233c092a2d77cf480c9247b567cf6b2e221c0f"
+    },
+    {
+      "path": "project.godot",
+      "sha256": "6ec353c7b6479a5a4e3620beccdf4d5f8e72a6061863a093355080a0724e6b6d"
+    }
+  ],
+  "verification": {
+    "nativeSuite": "PASS",
+    "testSeconds": 61.78,
+    "exportedSolo": "PASS",
+    "browser": {
+      "staticPath": "/play/",
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "state": {
+        "isolated": false,
+        "secure": true,
+        "width": 1000,
+        "height": 700
+      },
+      "served": [
+        "index.audio.position.worklet.js",
+        "index.audio.worklet.js",
+        "index.html",
+        "index.js",
+        "index.pck",
+        "index.png",
+        "index.wasm",
+        "purr-game.js"
+      ],
+      "diagnostics": [],
+      "external": [],
+      "smokePassed": true,
+      "logs": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+        "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+        "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+        "PASS exported_solo"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 217,
+      "sha256": "7cd09ed8cdd37fe85a20e52daae20f820e71b0d69aff86ffa331c50438e9850a"
+    },
+    {
+      "path": "index.apple-touch-icon.png",
+      "bytes": 11944,
+      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5"
+    },
+    {
+      "path": "index.audio.position.worklet.js",
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "path": "index.audio.worklet.js",
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "path": "index.html",
+      "bytes": 5491,
+      "sha256": "9df741e4cf49d1fe3e4d37b6510b5a21cb066b947c4c31066c04272609a8ce85"
+    },
+    {
+      "path": "index.icon.png",
+      "bytes": 5700,
+      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5"
+    },
+    {
+      "path": "index.js",
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    {
+      "path": "index.pck",
+      "bytes": 1338740,
+      "sha256": "e30be4ca56e1805d7c1d8c44d0c9658ae296edcb5db65c6a134e8d6a1e5d8ef5"
+    },
+    {
+      "path": "index.png",
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    {
+      "path": "index.wasm",
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    {
+      "path": "licenses/GODOT-COPYRIGHT.txt",
+      "bytes": 100108,
+      "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+    },
+    {
+      "path": "licenses/GODOT-LICENSE.txt",
+      "bytes": 1149,
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+    },
+    {
+      "path": "licenses/PURR-SOURCE-LICENSE.txt",
+      "bytes": 1161,
+      "sha256": "8970eb92ee054a6fb3b3de122895d20e69491c16d81d744386f6785cca48442d"
+    },
+    {
+      "path": "licenses/purr-toolchain/clang/LICENSE.TXT",
+      "bytes": 15140,
+      "sha256": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    {
+      "path": "licenses/purr-toolchain/compiler-rt-linux/copyright",
+      "bytes": 5990,
+      "sha256": "b2ed2fd344e8ddbf2e0c83113bd40fa1853438be61a0ff20af5acd187c07cbf6"
+    },
+    {
+      "path": "licenses/purr-toolchain/fflate/LICENSE",
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    },
+    {
+      "path": "licenses/purr-toolchain/glibc/SOURCE.txt",
+      "bytes": 367,
+      "sha256": "19e5782badf230786af9945185992c46f2cae4811b5959fcb355ff7ed64aed11"
+    },
+    {
+      "path": "licenses/purr-toolchain/glibc/copyright",
+      "bytes": 25467,
+      "sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987"
+    },
+    {
+      "path": "licenses/purr-toolchain/linux-headers/SOURCE.txt",
+      "bytes": 272,
+      "sha256": "3ad06901bfe5693f3e29e7fb05960107efe11dc08d0f822e11f3b2f17c4e03a6"
+    },
+    {
+      "path": "licenses/purr-toolchain/linux-headers/copyright",
+      "bytes": 13518,
+      "sha256": "fef446089d019a7cd9a2716a32bf4c1d914551cc99d5c2368782925255e3f390"
+    },
+    {
+      "path": "licenses/purr-toolchain/lld/LICENSE.TXT",
+      "bytes": 15138,
+      "sha256": "f7891568956e34643eb6a0db1462db30820d40d7266e2a78063f2fe233ece5a0"
+    },
+    {
+      "path": "licenses/purr-toolchain/llvm/BLAKE3/LICENSE",
+      "bytes": 18691,
+      "sha256": "6a94bedb8b707ed97f6e310d0d015ab14e0683ffa0a612b02958581b9cc9fc0e"
+    },
+    {
+      "path": "licenses/purr-toolchain/llvm/COPYRIGHT.regex",
+      "bytes": 2718,
+      "sha256": "0424e57d4303164dc59a8509c20dae0518b853692e5c2b0e98b11816fdbc97c7"
+    },
+    {
+      "path": "licenses/purr-toolchain/llvm/LICENSE.TXT",
+      "bytes": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "path": "licenses/purr-toolchain/musl/COPYRIGHT.h",
+      "bytes": 6393,
+      "sha256": "f107b60d3c163ddb7c3df8523e07be8e47ab3c53b6bf96ed31c494910bf4156b"
+    },
+    {
+      "path": "licenses/purr-toolchain/purr/LICENSE",
+      "bytes": 1161,
+      "sha256": "8970eb92ee054a6fb3b3de122895d20e69491c16d81d744386f6785cca48442d"
+    },
+    {
+      "path": "licenses/purr-toolchain/stb_image/LICENSE",
+      "bytes": 2510,
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    {
+      "path": "licenses/purr-toolchain/ufbx/LICENSE",
+      "bytes": 2631,
+      "sha256": "0dd48ebadf52273c736256325c8f078c03c8bb4facee22a4122de0ad3f615391"
+    },
+    {
+      "path": "licenses/purr-toolchain/ufbx/MATH-LICENSE",
+      "bytes": 372,
+      "sha256": "2b200eebba3a265e676b8aa6442a8de312dfdac897b18ff2f58b5a0d75ac0c98"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-compiler-rt/LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/LICENSE",
+      "bytes": 831,
+      "sha256": "673f577e363e80e0058bd78214683f045d1d0c63930969a87f01a1d87d7cf1d6"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/LICENSE-APACHE",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/LICENSE-APACHE-LLVM",
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/LICENSE-MIT",
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/cloudlibc/LICENSE",
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0"
+    },
+    {
+      "path": "licenses/purr-toolchain/wasi-libc/musl/COPYRIGHT",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "licenses/purr-toolchain/zlib/LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "licenses/purr-toolchain/zstd/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "purr-game.js",
+      "bytes": 16307382,
+      "sha256": "1102a8f6184b9e9d875b59246aa4dae079e3c507e3ec74eb7417f4f02caf4184"
+    }
+  ]
+}

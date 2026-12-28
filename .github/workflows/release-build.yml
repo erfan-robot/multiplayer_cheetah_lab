@@ -10,6 +10,7 @@ on:
       - 'export_presets.cfg'
       - 'release/**'
       - 'tools/release.ts'
+      - 'tools/web-smoke.ts'
       - 'deno.json'
       - '.github/workflows/release-build.yml'
   push:
@@ -23,6 +24,7 @@ on:
       - 'export_presets.cfg'
       - 'release/**'
       - 'tools/release.ts'
+      - 'tools/web-smoke.ts'
       - 'deno.json'
       - '.github/workflows/release-build.yml'
   workflow_dispatch:
@@ -51,5 +53,28 @@ jobs:
         with:
           name: cheetah-linux-x86_64-${{ github.sha }}
           path: dist/release/
+          if-no-files-found: error
+          retention-days: 7
+  web:
+    name: Verified static Web game artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.10
+      - run: google-chrome --version
+      - run: deno task release:check
+      - run: deno task release:setup
+      - run: deno task release:web
+      - name: Upload verified static bundle only (no Pages deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheetah-web-${{ github.sha }}
+          path: dist/web-release/
           if-no-files-found: error
           retention-days: 7

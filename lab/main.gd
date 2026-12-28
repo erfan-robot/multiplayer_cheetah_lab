@@ -90,7 +90,9 @@ func _release_smoke() -> void:
 		for pawn: LabPawn in Simulated.find_all(LabPawn):
 			if pawn.is_owner and pawn.grounded:
 				print("PASS exported_solo")
-				get_tree().quit(0)
+				# Keep Web running until the browser harness closes the page.
+				if not OS.has_feature("web"):
+					get_tree().quit(0)
 				return
 	printerr("FAIL exported_solo: no grounded owned pawn")
 	get_tree().quit(1)

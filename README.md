@@ -125,3 +125,16 @@ deno task release:build
 ```
 
 [Release-Pipeline und Grenzen](docs/RELEASE-PIPELINE.md).
+
+## Release-Testbuild (statisches Web)
+
+```sh
+deno task release:setup
+deno task release:web
+```
+
+Der Web-Build verwendet die gleiche native Testbasis und prüft das tatsächliche
+exportierte Spiel zusätzlich in Chromium. Das geprüfte `/play/`-Verzeichnis,
+Archiv und Manifest werden als temporäres [Actions-Artefakt](https://github.com/erfan-robot/multiplayer_cheetah_lab/actions/workflows/release-build.yml)
+bereitgestellt. Die Web-Version ist zunächst Solo-only; der öffentliche Pages-
+Pfad wird erst nach separater Freigabe veröffentlicht.

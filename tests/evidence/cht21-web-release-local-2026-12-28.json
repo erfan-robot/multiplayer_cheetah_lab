@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "ticket": "CHT-21",
+  "sourceRevision": "033592625bce2f440b8397b54767126a8b553841",
+  "sourceTree": "b23e58d100b87a06b3309dfb5f1dfaefffccb775",
+  "archive": {
+    "bytes": 17456343,
+    "sha256": "6b76ddd5e82e96c0dbc8d1a9fbf74e0fd6ebf577c5b316a883ffe08c1c2cb3ef"
+  },
+  "nativeSuitePassed": true,
+  "exportWarnings": [],
+  "browserErrors": [],
+  "externalRequests": [],
+  "archiveUnpackedHashesVerified": true,
+  "staticPlayDirectoryPrepared": true,
+  "publicDeployment": false,
+  "note": "Initial CDP probe before Web-specific keep-running smoke change hit Godot PagedAllocator shutdown diagnostic. Full clean build after that change passed; browser remains open during explicit self-check until harness closes. No vendor changes; only Web exclude_filter."
+}
