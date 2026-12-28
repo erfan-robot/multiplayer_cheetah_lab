@@ -4,7 +4,7 @@
   "number": 11,
   "title": "Diagnose Windows GDExtension temporary DLL load failure",
   "kind": "bug",
-  "description": "Godot 4.8 Windows editor reports Bad Image 0xC0E90002 when loading temporary ~purr_godot.windows.x86_64.dll. Godot deliberately copies GDExtension DLLs in editor mode. Distinguish an enforced Code Integrity policy from stale/mismatched bytes or a Windows loader dependency issue. Original vendor DLL matches pinned upstream; do not disable Windows security or modify vendor binary.",
+  "description": "Godot 4.8 Windows editor reports Bad Image 0xC0E90002 when loading temporary ~purr_godot.windows.x86_64.dll. Godot deliberately copies GDExtension DLLs in editor mode. Distinguish an enforced Code Integrity policy from stale/mismatched bytes or a Windows loader dependency issue. Original vendor DLL matches pinned upstream; do not disable Windows security or modify vendor binary. Confirmed cause: Smart App Control enforcement, not a file permission error. Await vendor-supported signed release or verified compatible outcome; no change to host security. Windows runtime still not verified.",
   "status": "todo",
   "priority": "high",
   "labels": [],
@@ -32,7 +32,9 @@
   "createdBy": "Dot",
   "refs": [
     "https://github.com/godotengine/godot/blob/4.8-stable/platform/windows/os_windows.cpp",
-    "https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/operations/appcontrol-debugging-and-troubleshooting"
+    "https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/operations/appcontrol-debugging-and-troubleshooting",
+    "https://learn.microsoft.com/de-de/windows/security/application-security/application-control/app-control-for-business/operations/inbox-appcontrol-policies",
+    "https://support.microsoft.com/de-de/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions"
   ],
   "repro": {
     "steps": [
@@ -42,9 +44,9 @@
       "Verify pinned Godot 4.7.2 editor and runtime on Windows with protection intact"
     ],
     "expected": "Pinned native extension loads normally on Windows or exact policy/dependency blocker is documented.",
-    "actual": "Godot 4.8 editor reports Bad Image with 0xC0E90002.",
+    "actual": "Godot 4.8 editor reports Bad Image 0xC0E90002; user confirmed CodeIntegrity event 3077, policy 0283ac0f-fff1-49ae-ada1-8a933130cad6 (VerifiedAndReputableDesktop / Smart App Control). Pinned original DLL has an empty PE certificate table (no embedded Authenticode signature).",
     "environment": "Windows x86_64; Godot 4.8 Standard; Purr 0.56.0."
   },
   "createdAt": "2026-12-28T17:59:46.787Z",
-  "updatedAt": "2026-12-28T17:59:46.989Z"
+  "updatedAt": "2026-12-28T18:09:34.025Z"
 }
