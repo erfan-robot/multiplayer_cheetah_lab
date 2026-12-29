@@ -6,7 +6,7 @@ Erster Zielbuild: Linux x86_64, Godot Standard 4.7.2, Purr 0.56.0. Nur lokale
 Solo- und Loopback-Verbindungen. Ein separates Release-Profil setzt vor dem
 Build Player Hosted statt Consensus; die Quellprojektkonfiguration bleibt
 unverändert. Kein Backend-Code, keine Serverzugänge, keine Projekt-Schlüssel und
-keine Veröffentlichung auf Pages. Statischer Web-Build und Multiplayer werden getrennt geprüft.
+keine Veröffentlichung des Linux-Builds auf Pages. Statischer Web-Build und Multiplayer werden getrennt geprüft.
 
 Die offizielle
 [Godot-CLI](https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html)
@@ -71,14 +71,16 @@ Der Browser lädt den unmodifizierten Export unter `/play/` ohne COOP/COEP, dana
 prüft ein testweise injizierter Startparameter einen laufenden Solo-Match mit
 geerdetem eigenen Pawn. Browserfehler, nicht geladene Haupt-Assets und externe
 Netzwerkanfragen schlagen fehl. Ausgabe ist `dist/web-release/<commit>/play/`
-plus geprüftes Archiv, Manifest und SHA256SUMS. **Keine Pages-Veröffentlichung**;
-CI speichert nur ein zeitlich begrenztes Actions-Artefakt. Browser-Version wird
+plus geprüftes Archiv, Manifest und SHA256SUMS. Die Release-CI speichert ein zeitlich begrenztes Actions-Artefakt.
+Die separate Pages-Pipeline baut und prüft denselben Git-Commit erneut und kopiert nur die fest erlaubten,
+manifestgeprüften Dateien aus `play/` samt Manifest in den Pages-Export.
+Der öffentliche Browser-Build ist Solo-only. Browser-Version wird
 im Manifest aufgezeichnet; damit wird kein bitidentischer Browser-Build behauptet.
 
 ## Spätere Schritte
 
 - CHT-20/21: Webexport geprüft und statischer Build vorbereitet. Öffentliche
-  Veröffentlichung unter `/play/` nur nach separater Freigabe. CHT-18: Multiplayer/Relay oder Dedicated-Server getrennt
+  Solo-Veröffentlichung unter `/play/` in der Pages-Pipeline. CHT-18: Multiplayer/Relay oder Dedicated-Server getrennt
   prüfen. Offizielle Referenzen:
   [Godot Web](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_web.html),
   [Cheetah Consensus](https://purrnet.dev/docs/cheetah/multiplayer/consensus).

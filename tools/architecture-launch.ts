@@ -1,6 +1,6 @@
 // Optional local architecture analysis, independent of the project's runtime.
 // A pinned, nonrecursive checkout avoids a recursive Plantool submodule chain.
-const PIN = "a254c1b9cbd0c9f173306898fb5d1524b11282bd";
+const PIN = "c2f3d2acd130a4a7b414bc1bf42797747aac6d06";
 const URL = "https://github.com/erfan-robot/der_architektur_generator.git";
 const isTypeScript: boolean = false;
 const cache = ".architecture-tool";
@@ -78,8 +78,8 @@ try {
     }
   } else {
     await verify();
-    if (!["generate", "context", "check"].includes(action)) {
-      throw Error("Expected setup, generate, context, or check");
+    if (!["generate", "context", "check", "quality"].includes(action)) {
+      throw Error("Expected setup, generate, context, check, or quality");
     }
     if (isTypeScript) {
       await run("deno", [
@@ -108,8 +108,9 @@ try {
         "--allow-read",
         "--allow-write",
         "--allow-run=git",
-        cache + "/bin/architecture.ts",
-        action,
+        cache +
+        (action === "quality" ? "/bin/quality.ts" : "/bin/architecture.ts"),
+        ...(action === "quality" ? ["--language", "godot"] : [action]),
         "--project",
         ".",
         "--config",
