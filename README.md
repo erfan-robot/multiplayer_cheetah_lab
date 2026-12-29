@@ -1,6 +1,8 @@
 # Mimico · Cheetah Lab 0.1
 
-[Roadmap](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Live architecture](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html)
+**[▶ Im Browser spielen (Solo)](https://erfan-robot.github.io/multiplayer_cheetah_lab/play/)** · [Roadmap](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Architektur](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html) · [Codequalität](https://erfan-robot.github.io/multiplayer_cheetah_lab/quality.html)
+
+Die Browser-Version ist der zuletzt erfolgreich geprüfte Pages-Build aus main. **Solo** auswählen und per Pfeiltasten, Leertaste und E testen. Die genaue Revision und Prüfergebnisse stehen im [Build-Manifest](https://erfan-robot.github.io/multiplayer_cheetah_lab/play/manifest.json). Multiplayer im Browser ist noch nicht freigegeben.
 
 Isoliertes Zwei-Spieler-Projekt. Zum Test bitte einen eigenen Ordner verwenden. Kein Hauptprojekt und keine Kontodaten nötig.
 
@@ -37,7 +39,7 @@ Keine Sicherheitsrichtlinie deaktivieren oder DLL aus unbekannter Quelle install
 
 Für einen **lokalen PurrRelay-Server** konnte ich im gepinnten Godot-Paket keine dokumentierte Start- und Endpoint-Konfiguration verifizieren. Deshalb gibt es keinen spekulativen Serverbefehl. Host lokal ist direkter Godot-UDP-Transport von Cheetah. Auch der Lab-Proxy ist kein PurrRelay. Eine eigene Serverinstanz und Relay sind getrennte Entscheidungen.
 
-Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) mit Web-Exportvorlagen derselben Godot-Version. Web-Preset hinzufügen, in einen separaten Ordner als index.html exportieren und per lokalem Webserver ausliefern, z. B. im Ausgabeordner `python3 -m http.server 8080 --bind 127.0.0.1`. Zwei sichtbare Fenster auf http://127.0.0.1:8080 öffnen. Relay host und Code-Join testen, Box betätigen, Rejoin prüfen. Der Web-Runner nennt WebRTC/PurrLay. Keine lokalen UDP-Buttons im Browser verwenden. Ein separater WebSocket-Transport wurde nicht verifiziert. Kein Web-Build veröffentlicht oder getestet.
+Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) mit Web-Exportvorlagen derselben Godot-Version. Web-Preset hinzufügen, in einen separaten Ordner als index.html exportieren und per lokalem Webserver ausliefern, z. B. im Ausgabeordner `python3 -m http.server 8080 --bind 127.0.0.1`. Zwei sichtbare Fenster auf http://127.0.0.1:8080 öffnen. Relay host und Code-Join testen, Box betätigen, Rejoin prüfen. Der Web-Runner nennt WebRTC/PurrLay. Keine lokalen UDP-Buttons im Browser verwenden. Ein separater WebSocket-Transport wurde nicht verifiziert. Der öffentliche Solo-Build ist separat durch die Web-Pipeline geprüft. Relay/Multiplayer im Browser ist nicht verifiziert.
 
 ## Konfiguration und Debug
 
@@ -74,7 +76,7 @@ deno task architecture:check
 
 ## Plantool (Entwicklung und Messung)
 
-[Roadmap und Architekturansicht](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Architektur direkt](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html). Die Architekturansicht wird deterministisch aus getrackten GDScript-, Szenen- und Resource-Dateien erzeugt. Sie zeigt statische Referenzen und Modulgrenzen, keinen vollständigen Laufzeit-Callgraph.
+[Roadmap und Architekturansicht](https://erfan-robot.github.io/multiplayer_cheetah_lab/) · [Architektur direkt](https://erfan-robot.github.io/multiplayer_cheetah_lab/architecture.html) · [Codequalität](https://erfan-robot.github.io/multiplayer_cheetah_lab/quality.html). Die Architekturansicht wird deterministisch aus getrackten GDScript-, Szenen- und Resource-Dateien erzeugt. Sie zeigt statische Referenzen und Modulgrenzen, keinen vollständigen Laufzeit-Callgraph.
 
 Das Projekt pinnt Plantool als Git-Submodule auf den CI-geprüften
 experimentellen Next-Batch-Stand (PR 82), nicht auf bewegliches main.
@@ -101,13 +103,15 @@ Baseline-Lauf. Siehe [Messprotokoll](docs/MEASUREMENT.md).
 deno task architecture:setup
 deno task architecture:generate
 deno task architecture:external-check
+deno task architecture:quality
 ```
 
 Open `dist/architecture/architecture.html`. This independently pinned
 Godot analyzer uses the feature layout and explicit boundary policy. The
-existing diagram and checks remain available during review; both analyze
-committed source. This branch is stacked on the feature-first layout draft,
-not the physics draft or main. It does not change game code.
+existing diagram and checks remain available; both analyze committed source.
+Open `dist/quality/quality.html` for the advisory report, graph and physical
+GDScript file spans. GDScript lint and function complexity are not supported.
+The findings are not a quality score or PR gate. Neither tool changes game code.
 
 ## Release-Testbuild (Linux x86_64)
 
@@ -116,8 +120,8 @@ exakt gepinnte Godot- und Cheetah-Archive, testet einen isolierten Git-Snapshot,
 exportiert und startet den tatsächlichen Release-Build im Headless-Smoke-Test.
 Ein erfolgreiches [CI-Artefakt](https://github.com/erfan-robot/multiplayer_cheetah_lab/actions/workflows/release-build.yml)
 enthält ein tar.gz, eine Prüfsumme, ein versionsbezogenes Manifest und
-Lizenzhinweise. Keine automatische GitHub-Release-, Pages-Spiel- oder
-VM-Veröffentlichung.
+Lizenzhinweise. Keine automatische GitHub-Release- oder
+VM-Veröffentlichung dieses Linux-Artefakts.
 
 ```sh
 deno task release:setup
@@ -136,5 +140,6 @@ deno task release:web
 Der Web-Build verwendet die gleiche native Testbasis und prüft das tatsächliche
 exportierte Spiel zusätzlich in Chromium. Das geprüfte `/play/`-Verzeichnis,
 Archiv und Manifest werden als temporäres [Actions-Artefakt](https://github.com/erfan-robot/multiplayer_cheetah_lab/actions/workflows/release-build.yml)
-bereitgestellt. Die Web-Version ist zunächst Solo-only; der öffentliche Pages-
-Pfad wird erst nach separater Freigabe veröffentlicht.
+bereitgestellt. Pages baut und prüft unabhängig denselben Commit und veröffentlicht ausschließlich
+das verifizierte Browser-Payload einschließlich Manifest unter [`/play/`](https://erfan-robot.github.io/multiplayer_cheetah_lab/play/).
+Die Web-Version ist Solo-only; kein Server oder Relay wird bereitgestellt.

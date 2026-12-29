@@ -1,4 +1,4 @@
-name: Publish Cheetah Lab roadmap
+name: Publish Cheetah Lab roadmap and verified browser game
 on:
   push:
     branches: [main]
@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -26,11 +26,16 @@ jobs:
       - run: deno task architecture:setup
       - run: deno task architecture:generate
       - run: deno task architecture:external-check
+      - run: deno task architecture:quality
       - run: deno task architecture:pages
+      - run: deno task release:check
+      - run: deno task release:setup
+      - run: deno task release:web
+      - run: deno task release:pages
       - name: Configure enabled Pages source
         if: github.repository == 'erfan-robot/multiplayer_cheetah_lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
-      - name: Upload public roadmap and architecture only
+      - name: Upload public reports and verified static game only
         if: github.repository == 'erfan-robot/multiplayer_cheetah_lab' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:

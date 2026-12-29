@@ -376,6 +376,9 @@ if (import.meta.main) {
       ![
         "index.html",
         "architecture.html",
+        "architecture.json",
+        "quality.html",
+        "quality.json",
         "architecture.svg",
         "modules.puml",
         "files.puml",
@@ -387,7 +390,7 @@ if (import.meta.main) {
   }
   const html = await Deno.readTextFile(sourceDir + "/index.html");
   const link =
-    '<nav aria-label="Projektübersicht" style="position:sticky;top:0;z-index:10;background:#172439;padding:12px 20px"><a style="color:#50d9cf" href="./architecture.html">Architektur ↗</a></nav>';
+    '<nav aria-label="Projektübersicht" style="position:sticky;top:0;z-index:10;background:#172439;padding:12px 20px"><a style="color:#50d9cf" href="./architecture.html">Architektur ↗</a> · <a style="color:#50d9cf" href="./quality.html">Codequalität ↗</a> · <a style="color:#50d9cf" href="./play/">Spielen (Solo) ↗</a></nav>';
   if (!html.includes("</body>") || !html.includes("<body")) {
     throw new Error("Unexpected roadmap markup");
   }
