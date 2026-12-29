@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfb4-8173-785e-94a0-433cefc99c8b",
+  "ticketId": "01a2bdab-2714-7468-b11a-5ad8479b355d",
+  "body": "Current main includes native collision variant and verified Web Solo export. Separate actual local WebRTC proof using two original Cheetah browsers and disposable local signaling is green; Apple Silicon native, cross-device WAN/NAT/managed relay and device-specific acceptance remain unverified. External service not needed for current loopback demo and not authorized. Keep native platform verification separate from browser menu work.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T02:50:07.603Z"
+}

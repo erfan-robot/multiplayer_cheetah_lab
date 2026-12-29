@@ -10,12 +10,13 @@ do not mix the analytical main pawn with the native-physics branch.
 | Environment / transport | Result | Scope |
 |---|---|---|
 | Linux x86_64 native, Solo + two processes on loopback | Tested | Godot 4.7.2 Standard, Purr 0.56.0; see tests/evidence for exact observed commits and confirmed hashes. |
-| Linux native-physics candidate | Tested separately, draft | CHT-6 draft branch; native step, doorway, ramp, one accepted same-tick interaction under latency; not merged into main. |
+| Linux native-physics variant | Tested and adopted | Main includes the reviewed native step, doorway, ramp and same-tick interaction variant; the original draft PR is historical. |
 | Windows x86_64 editor | Blocked | CHT-11 confirmed Smart App Control policy block of the unsigned vendor GDExtension. Do not treat this as a failed physics or network test. |
 | Apple Silicon native | Not tested | Requires an approved second device and the pinned tools. |
 | Direct network between two devices | Not tested | Existing lab deliberately binds to loopback; a separate explicitly configured network mode would be needed. |
 | Managed Relay | Not tested | External service; only with explicit owner authorization. |
-| Browser | Not tested | Export and solo startup first; multiplayer requires a compatible documented transport and separate authorization. |
+| Browser static Solo | Tested and published | Exact Godot export, Chromium smoke and manifest-backed Pages /play/; owner visual playtest remains open. |
+| Browser local WebRTC | Experimental local proof passed | Two original Cheetah browser clients, direct DataChannels, explicit native CLOSED for a third join, continued bidirectional data/ticks after local signaling process stopped. Not the public menu or WAN/NAT/rejoin proof. |
 
 ## Apple Silicon (local)
 
@@ -66,17 +67,22 @@ successful Web build. Serve locally, check startup and solo movement, then
 assess compatible rooms. Browser builds do not use the local Godot UDP
 buttons; the unlinked consensus test rooms are documented for temporary
 Purr-hosted links, and a linked project is required for exported rooms
-outside that path. No external publication, account linkage, or publisher
+outside that path. No external multiplayer publication, account linkage, or publisher
 token without separate authorization.
 
 For any later browser multiplayer test, use two independent browser
 sessions, same build, and the same interaction/rejoin checks. Record
 loaded build revision, errors and actual transport. Keep the public Pages
-deployment limited to the sanitized roadmap and architecture view.
+deployment limited to the approved static Solo artifact and sanitized reports.
+The local signaling proof used an explicit test-only runtime relay override,
+not a documented vendor-supported deployment interface. The next local test
+connects the actual menu, input and rejoin behavior; it does not introduce a
+public signaling server, endpoint or external managed relay.
 
 ## Decision needed
 
-The concrete next verification is local Apple Silicon. Then decide whether
-the native collision experiment is adopted and whether managed Relay or
-browser tests are worth doing. No platform is marked successful before
-actual execution.
+Apple Silicon and a second-device WAN/NAT test remain distinct owner/device
+acceptance work; managed Relay is not authorized or required by the verified
+local path. Prioritize local browser menu integration as CHT-18. Windows
+startup under existing Code Integrity remains an unresolved separate blocker.
+No platform is marked successful before actual execution.

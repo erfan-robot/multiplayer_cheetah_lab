@@ -4,7 +4,7 @@
   "number": 18,
   "title": "Verify Web export and server transport before hosted release",
   "kind": "task",
-  "description": "After verified static Web solo build, verify supported multiplayer transport/linked project or documented dedicated server, two clients, rejoin and browser transport separately; no server or publication without owner authorization.",
+  "description": "User prioritizes client-hosted browser Host/Join by room code and session lock, no dedicated game simulation. The actual original pinned Cheetah Web export has proven local P2P WebRTC, guest signaling disconnect, CLOSED rejection and continued data after complete local server stop. Integrate a bounded, explicitly opted-in local test menu path and verify two real browser clients, active input/state, lock, leave and rejoin separately. Keep public Pages Solo-only until separately authorized; no VPS or managed relay. Apple Silicon native/managed relay verification is a separate device concern, not a local browser prerequisite.",
   "status": "todo",
   "priority": "normal",
   "labels": [],
@@ -14,7 +14,7 @@
   "acceptance": [
     {
       "text": "Verified Web export or documented incompatibility",
-      "met": false
+      "met": true
     },
     {
       "text": "Validated compatible host/server path",
@@ -23,9 +23,21 @@
     {
       "text": "No public exposure or relay usage without approval",
       "met": false
+    },
+    {
+      "text": "In a local explicitly opted-in test build, two actual browser clients use Host/Join UI and a host close control",
+      "met": false
+    },
+    {
+      "text": "no public/default endpoint is introduced",
+      "met": false
+    },
+    {
+      "text": "Real browser input and confirmed matching game state and leave/rejoin behavior verified, or exact unresolved limitation documented",
+      "met": false
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:53:16.736Z",
-  "updatedAt": "2026-12-28T20:13:08.178Z"
+  "updatedAt": "2026-12-29T02:50:08.752Z"
 }

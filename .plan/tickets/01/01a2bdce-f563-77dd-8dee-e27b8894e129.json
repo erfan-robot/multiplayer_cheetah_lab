@@ -5,7 +5,7 @@
   "title": "Diagnose Windows GDExtension temporary DLL load failure",
   "kind": "bug",
   "description": "Godot 4.8 Windows editor reports Bad Image 0xC0E90002 when loading temporary ~purr_godot.windows.x86_64.dll. Godot deliberately copies GDExtension DLLs in editor mode. Distinguish an enforced Code Integrity policy from stale/mismatched bytes or a Windows loader dependency issue. Original vendor DLL matches pinned upstream; do not disable Windows security or modify vendor binary. Confirmed cause: Smart App Control enforcement, not a file permission error. Await vendor-supported signed release or verified compatible outcome; no change to host security. Windows runtime still not verified.",
-  "status": "todo",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -21,7 +21,7 @@
     },
     {
       "text": "Confirm Windows editor/runtime opens with existing security policy or identify documented unresolved blocker",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -48,5 +48,11 @@
     "environment": "Windows x86_64; Godot 4.8 Standard; Purr 0.56.0."
   },
   "createdAt": "2026-12-28T17:59:46.787Z",
-  "updatedAt": "2026-12-28T18:09:34.025Z"
+  "updatedAt": "2026-12-29T02:50:06.990Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Diagnosis completed, not Windows compatibility: owner supplied CodeIntegrity 3077 policy evidence, README records Smart App Control block, unsigned pinned vendor DLL and safe diagnostic procedure. Hash verified again; temporary copies ignored only. Native Windows startup remains unresolved, do not disable protection.",
+    "verifiedBy": "SHA256 b3c97c1a0cb85dfeb228d26a757bc5e39e8004ad6c609e372e891f0195b239b3 matches documented vendor DLL; actual owner policy event and docs; no Windows runtime retest"
+  },
+  "completedAt": "2026-12-29T02:50:06.990Z"
 }

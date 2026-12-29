@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfb4-7f17-71a3-ac01-5a9a4626604d",
+  "ticketId": "01a2bdce-f563-77dd-8dee-e27b8894e129",
+  "body": "Diagnosis completed, not Windows compatibility: owner supplied CodeIntegrity 3077 policy evidence, README records Smart App Control block, unsigned pinned vendor DLL and safe diagnostic procedure. Hash verified again; temporary copies ignored only. Native Windows startup remains unresolved, do not disable protection.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T02:50:06.999Z"
+}

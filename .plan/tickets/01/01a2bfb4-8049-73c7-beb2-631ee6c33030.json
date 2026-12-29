@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bfb4-8049-73c7-beb2-631ee6c33030",
+  "number": 23,
+  "title": "Verify native Windows startup when a supported signed extension is available",
+  "kind": "task",
+  "description": "CHT-11 diagnosed the unresolved Windows Code Integrity / Smart App Control blocker. Retry a pinned, officially compatible vendor extension on an authorized Windows device with security policy unchanged. Do not disable policy, sign unknown binaries or contact vendor without authorization.",
+  "status": "in_planning",
+  "priority": "low",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Diagnosis is finished but actual Windows runtime compatibility is not established.",
+  "acceptance": [
+    {
+      "text": "Vendor-supported compatible DLL provenance verified",
+      "met": false
+    },
+    {
+      "text": "Actual pinned Windows editor and local runtime smoke verified with protection intact",
+      "met": false
+    },
+    {
+      "text": "Any remaining Code Integrity block documented without modifying security",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T02:50:07.305Z",
+  "updatedAt": "2026-12-29T02:50:07.305Z"
+}
