@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c37a-8697-7d35-a059-f92fafe479c7",
+  "ticketId": "01a2c33a-03c8-7b7e-b22c-e3f3b6e80d1b",
+  "body": "Exact PR10 test and Main CI 52602265312/52602265442/52602265627 green. Public manifest revision 50be45ccbb6dd937bede63ad2186a8705e09a398 confirms actual 221 native-to-Web checked ticks, differs 0, same final hash 575bd72646018dbe, otherBuild=1; actual public index matches SHA256 and no local room marker. No gameplay or route changes.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T20:25:16.695Z"
+}

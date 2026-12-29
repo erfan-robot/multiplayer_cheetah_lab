@@ -5,7 +5,7 @@
   "title": "Verify native Cheetah recording and replay in the lab",
   "kind": "task",
   "description": "Prove the pinned Godot Cheetah MVP can record confirmed input and replay the actual movement and switch simulation locally. Keep the existing deterministic tests and all current game routes.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -41,10 +41,11 @@
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-29T19:14:48.904Z",
-  "updatedAt": "2026-12-29T19:52:43.690Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T19:52:41.700Z",
-    "expiresAt": "2026-12-29T20:52:41.700Z"
-  }
+  "updatedAt": "2026-12-29T20:25:16.680Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Exact PR10 test and Main CI 52602265312/52602265442/52602265627 green. Public manifest revision 50be45ccbb6dd937bede63ad2186a8705e09a398 confirms actual 221 native-to-Web checked ticks, differs 0, same final hash 575bd72646018dbe, otherBuild=1; actual public index matches SHA256 and no local room marker. No gameplay or route changes.",
+    "verifiedBy": "full native Solo network/replay suite, fresh browser Web export and native to Web playback, exact public manifest"
+  },
+  "completedAt": "2026-12-29T20:25:16.680Z"
 }
