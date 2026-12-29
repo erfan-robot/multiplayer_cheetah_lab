@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c16a-f91a-766c-bdab-c8abd7db1cd2",
+  "ticketId": "01a2be36-df1b-7a40-af72-c7cae54e8bc3",
+  "body": "Design in docs/STAGING-PREFLIGHT.md; only prerequisites documented. Verified main 2cf1e37776c82974765a73182700bac5bfdbb977 Pages CI 52493709999 and exact live Solo manifest. Client-hosted simulation, separate signaling/infrastructure. Actual health, atomic promotion/rollback and owner-authorized deployment remain open; no VM changes.",
+  "author": "local",
+  "createdAt": "2026-12-29T10:49:03.002Z"
+}

@@ -84,9 +84,7 @@ im Manifest aufgezeichnet; damit wird kein bitidentischer Browser-Build behaupte
   prüfen. Offizielle Referenzen:
   [Godot Web](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_web.html),
   [Cheetah Consensus](https://purrnet.dev/docs/cheetah/multiplayer/consensus).
-- CHT-19: Infrastruktur und ggf. je Spiel eigener Dienst/Container in separatem
-  Infrastruktur-Repo. Backend-Code bleibt ebenfalls in separaten, bei Bedarf
-  spielbezogenen Repositories, niemals im Spiel-Repo. Ein selbst gehosteter
-  Dedicated Server ist nicht einfach das verwaltete Consensus-Angebot. Vor dem
-  Deployment Ziel-VM und unterstützte Schnittstelle klären; scoped
-  Deploy-Rechte, Healthchecks und atomare Rücknahme vorsehen.
+- CHT-19: [Staging-Voraussetzungen und Rückrollverfahren](STAGING-PREFLIGHT.md).
+  Die Spielsimulation bleibt client-hosted. Signalisierung und Infrastruktur
+  werden separat betrieben; kein Dedicated Gameplay Server für diesen Pilot.
+  Echte Staging-Healthchecks, Rollback und Freigabe bleiben offen.
