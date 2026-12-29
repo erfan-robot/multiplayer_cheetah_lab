@@ -39,7 +39,32 @@ Keine Sicherheitsrichtlinie deaktivieren oder DLL aus unbekannter Quelle install
 
 Für einen **lokalen PurrRelay-Server** konnte ich im gepinnten Godot-Paket keine dokumentierte Start- und Endpoint-Konfiguration verifizieren. Deshalb gibt es keinen spekulativen Serverbefehl. Host lokal ist direkter Godot-UDP-Transport von Cheetah. Auch der Lab-Proxy ist kein PurrRelay. Eine eigene Serverinstanz und Relay sind getrennte Entscheidungen.
 
-Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) mit Web-Exportvorlagen derselben Godot-Version. Web-Preset hinzufügen, in einen separaten Ordner als index.html exportieren und per lokalem Webserver ausliefern, z. B. im Ausgabeordner `python3 -m http.server 8080 --bind 127.0.0.1`. Zwei sichtbare Fenster auf http://127.0.0.1:8080 öffnen. Relay host und Code-Join testen, Box betätigen, Rejoin prüfen. Der Web-Runner nennt WebRTC/PurrLay. Keine lokalen UDP-Buttons im Browser verwenden. Der öffentliche Solo-Build ist separat durch die Web-Pipeline geprüft. Ein isolierter lokaler Versuch mit dem unveränderten Webexport bestätigte inzwischen direkte WebRTC-DataChannels, nativen CLOSED-Lock und weiterlaufenden Datenverkehr nach Abschalten der WebSocket-Signalisierung. Das ist kein öffentlicher Server, keine verifizierte Anbieter-Schnittstelle und kein WAN-/Rejoin-Nachweis. Das Browser-Menü bleibt öffentlich Solo-only; der nächste Schritt ist die lokale Testintegration.
+Browser-Smoke-Test nach [offizieller Anleitung](addons/purr/docs/share-link.md) mit Web-Exportvorlagen derselben Godot-Version. Web-Preset hinzufügen, in einen separaten Ordner als index.html exportieren und per lokalem Webserver ausliefern, z. B. im Ausgabeordner `python3 -m http.server 8080 --bind 127.0.0.1`. Zwei sichtbare Fenster auf http://127.0.0.1:8080 öffnen. Relay host und Code-Join testen, Box betätigen, Rejoin prüfen. Der Web-Runner nennt WebRTC/PurrLay. Keine lokalen UDP-Buttons im Browser verwenden. Der öffentliche Solo-Build ist separat durch die Web-Pipeline geprüft. Ein isolierter lokaler Versuch mit dem unveränderten Webexport bestätigte inzwischen direkte WebRTC-DataChannels, nativen CLOSED-Lock und weiterlaufenden Datenverkehr nach Abschalten der WebSocket-Signalisierung. Das ist kein öffentlicher Server, keine verifizierte Anbieter-Schnittstelle und kein WAN-/Rejoin-Nachweis. Das Browser-Menü bleibt öffentlich Solo-only. Ein explizites lokales Testprofil ist davon getrennt (siehe unten).
+
+### Lokaler WebRTC-Menütest (CHT-18, kein Deployment)
+
+Das unveränderte, überprüfte Web-Artefakt bleibt im öffentlichen Build **Solo-only**.
+Für den isolierten Test mit einem bereits laufenden, ausdrücklich autorisierten
+kompatiblen Signalisierungsdienst auf Loopback:
+
+1. `deno task release:setup`, dann den aktuellen Commit mit `deno task release:web` exportieren.
+2. Den bereits geprüften Signalisierungsdienst separat auf `127.0.0.1` starten. Kein Standard- oder externer Endpoint wird ausgewählt.
+3. `deno task preview:local-room dist/web-release/<revision-12>/play <signal-port>`.
+   Der Preview-Prozess prüft das Manifest und die SHA-256-Hashes der Web-Assets,
+   bindet ausschließlich an Loopback, und ergänzt nur die ausgelieferte HTML-Antwort
+   vor dem Purr-Runtime-Script. Das Original-Artefakt bleibt unverändert.
+4. Die ausgegebene lokale URL in zwei Browserfenstern öffnen. A wählt **Host lokal Web**,
+   B tippt den sechsstelligen Raumcode aus dem HUD ein und wählt **Join**.
+   Pfeiltasten, Space, E wie im nativen Test. **Raum sperren** verwendet Cheetahs
+   `Session.close()`: die laufende Partie darf dabei nicht beendet werden.
+   **Leave** und **Rejoin** sind gesondert zu prüfen; nach dem Sperren darf kein
+   neuer Gast hinein. Kein TURN/WAN-, Wiederverbindungs- oder Produktionsnachweis.
+
+Das Testprofil erwartet Loopback-HTTP, expliziten Signal-Port 1024–65535 und den
+dazu passenden lokalen Runtime-Endpoint. Keine URL-Eingabe im Spielmenü und kein
+Fallback auf den externen Testdienst. Der lokale Browser-View enthält ausschließlich
+temporäre, lesbare HUD-/Spielzustände für UI-Prüfungen; er exponiert keine Methoden
+zum Auslösen von Spielbefehlen und erscheint nicht auf Pages.
 
 ## Konfiguration und Debug
 

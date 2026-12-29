@@ -8,6 +8,11 @@ var _message: String = ""
 var _bar: HBoxContainer = HBoxContainer.new()
 var _reruns: int = 0
 var _bursts: int = 0
+var _web_rooms: bool = false
+var _lock_button: Button
+var _rejoin_button: Button
+var _observe_at: int = 0
+var _controls: Dictionary = {}
 
 func _ready() -> void:
 	add_child(_network)
@@ -17,27 +22,39 @@ func _ready() -> void:
 	add_child(layer)
 	layer.add_child(_bar)
 	_bar.position = Vector2(16, 12)
+	_web_rooms = LabSession.local_web_rooms_enabled()
 	_button("Solo", _network.start_solo)
-	if not OS.has_feature("web") or not OS.has_feature("local_ci"):
+	if _web_rooms:
+		_button("Host lokal Web", _network.host.bind(true))
+	elif not OS.has_feature("web"):
 		_button("Host lokal", _network.host.bind(false))
-	if not OS.has_feature("local_ci"):
-		_button("Relay host", _network.host.bind(true))
-	_code.placeholder_text = "Lokal" if OS.has_feature("local_ci") else "Code / leer lokal"
-	_code.editable = not OS.has_feature("local_ci")
+		if not OS.has_feature("local_ci"):
+			_button("Relay host", _network.host.bind(true))
+	_code.placeholder_text = "Raumcode" if _web_rooms else ("Lokal" if OS.has_feature("local_ci") else "Code / leer lokal")
+	_code.editable = _web_rooms or (not OS.has_feature("web") and not OS.has_feature("local_ci"))
 	_code.custom_minimum_size.x = 165
+	if _web_rooms:
+		_code.max_length = 6
 	_bar.add_child(_code)
-	if not OS.has_feature("web") or not OS.has_feature("local_ci"):
+	_controls["Raumcode"] = _code
+	if _web_rooms:
+		_button("Join", _join)
+		_lock_button = _button("Raum sperren", _network.lock_room)
+	elif not OS.has_feature("web"):
 		_button("Join", _join)
 		_button("Join Lab", _network.join_room.bind("", true))
-	var preset: OptionButton = OptionButton.new()
-	for title: String in LinkLab.MODES:
-		preset.add_item(title)
-	preset.item_selected.connect(_preset)
-	preset.focus_mode = Control.FOCUS_NONE
-	_bar.add_child(preset)
+	if not _web_rooms:
+		var preset: OptionButton = OptionButton.new()
+		for title: String in LinkLab.MODES:
+			preset.add_item(title)
+		preset.item_selected.connect(_preset)
+		preset.focus_mode = Control.FOCUS_NONE
+		_bar.add_child(preset)
 	_button("Leave", _network.leave)
-	if not OS.has_feature("web") or not OS.has_feature("local_ci"):
-		_button("Rejoin", _network.reconnect)
+	if _web_rooms or not OS.has_feature("web"):
+		_rejoin_button = _button("Rejoin", _network.reconnect)
+	if _web_rooms:
+		_message = "Nur lokaler WebRTC-Test"
 	layer.add_child(_hud)
 	_hud.position = Vector2(18, 54)
 	_hud.add_theme_color_override("font_color", Color("bbf6fc"))
@@ -61,13 +78,15 @@ func _preset(index: int) -> void:
 func _join() -> void:
 	_network.join_room(_code.text)
 
-func _button(title: String, action: Callable) -> void:
+func _button(title: String, action: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = title
 	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(_code.release_focus)
 	button.pressed.connect(action)
 	_bar.add_child(button)
+	_controls[title] = button
+	return button
 
 func _process(_delta: float) -> void:
 	var state: LabSessionStatus = _network.status_view()
@@ -78,6 +97,36 @@ func _process(_delta: float) -> void:
 	_hud.text = "%s   %s #%d   Raum %s   %s" % [state.connection_label(),state.role_label(),state.player,state.room,_message]
 	_hud.text += "\nTick %d / bestätigt %d   %d Hz   RTT %d ms   Rollbacks ≥%d   Replay-Ticks %d   Resync %d" % [state.tick,state.verified_tick,state.tick_rate,state.ping_ms,_bursts,count,state.resyncs]
 	_hud.text += "\n" + _view.draw_state($Switch as LabSwitch, $Beacon as LabBeacon)
+	if _web_rooms:
+		_lock_button.disabled = state.state != 2 or not state.server or not state.open or not state.local_web_host
+		_rejoin_button.disabled = _network.destination.is_empty() or state.state == 1
+		# A read-only local test observation, no hidden game commands. Throttle
+		# browser diagnostics separately from the simulation.
+		if Time.get_ticks_msec() >= _observe_at:
+			_observe_at = Time.get_ticks_msec() + 100
+			_observe_local_room(state)
+
+func _observe_local_room(state: LabSessionStatus) -> void:
+	if not LabSession.local_web_rooms_enabled():
+		return
+	var controls: Dictionary = {}
+	for title: String in _controls:
+		var control := _controls[title] as Control
+		var bounds := control.get_global_rect()
+		controls[title] = [bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y]
+	var box := $Switch as LabSwitch
+	var pawns: Dictionary = {}
+	for pawn: LabPawn in Simulated.find_all(LabPawn):
+		pawns[str(pawn.owner_id)] = {"seat": pawn.seat, "position": [pawn.position.x, pawn.position.y, pawn.position.z]}
+	var view := {
+		"state": state.state, "server": state.server, "open": state.open,
+		"player": state.player, "room": state.room, "verified_tick": state.verified_tick,
+		"tick": state.tick, "players": pawns, "box": box.changes, "actor": box.actor,
+		"box_remaining": box.remaining, "notice": _message,
+		"controls": controls, "viewport": [get_viewport().get_visible_rect().size.x, get_viewport().get_visible_rect().size.y],
+	}
+	JavaScriptBridge.eval("window.__mimicoRoomView = %s" % JSON.stringify(view), true)
+
 
 # Only an explicitly requested local test artifact self-check. No external room.
 func _release_smoke() -> void:

@@ -19,7 +19,9 @@
     "release:pages": "deno run --no-lock --no-npm --no-remote --allow-read=dist/web-release,dist/cheetah-pages --allow-write=dist/cheetah-pages --allow-run=git tools/play-pages.ts",
     "release:setup": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write=.release --allow-run=curl,unzip,sha256sum tools/release.ts setup",
     "release:build": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write=.release,dist/release --allow-run=git,sha256sum,tar,deno,.release/toolchain/godot/Godot_v4.7.2-stable_linux.x86_64,timeout tools/release.ts build",
-    "release:check": "deno check --no-lock --no-npm --no-remote tools/release.ts tools/web-smoke.ts tools/play-pages.ts",
-    "release:web": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write=.release,dist/web-release --allow-run=git,sha256sum,tar,deno,.release/toolchain/godot/Godot_v4.7.2-stable_linux.x86_64,timeout tools/release.ts web"
+    "release:check": "deno check --no-lock --no-npm --no-remote tools/release.ts tools/web-smoke.ts tools/play-pages.ts tools/local-room-preview.ts tools/local-room-preview.test.ts",
+    "release:web": "deno run --no-lock --no-npm --no-remote --allow-read --allow-write=.release,dist/web-release --allow-run=git,sha256sum,tar,deno,.release/toolchain/godot/Godot_v4.7.2-stable_linux.x86_64,timeout tools/release.ts web",
+    "test:local-room-preview": "deno check --no-lock --no-npm --no-remote tools/local-room-preview.ts tools/local-room-preview.test.ts && deno test --no-lock --no-npm --no-remote tools/local-room-preview.test.ts",
+    "preview:local-room": "deno run --no-lock --no-npm --no-remote --allow-read=dist/web-release --allow-net=127.0.0.1 tools/local-room-preview.ts"
   }
 }

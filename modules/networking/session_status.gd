@@ -4,6 +4,7 @@ extends RefCounted
 ## Disposable presentation value. No reference to the runner or simulated state.
 var state: int = 0
 var server: bool = false
+var local_web_host: bool = false
 var open: bool = false
 var player: int = 0
 var room: String = ""
@@ -32,7 +33,7 @@ static func from_raw(raw: Dictionary, room_value: String, tick_value: int, rate:
 func role_label() -> String:
 	if not server:
 		return "Client"
-	return "Host" if open else "Solo"
+	return "Host" if open else ("Host gesperrt" if local_web_host else "Solo")
 
 func connection_label() -> String:
 	match state:

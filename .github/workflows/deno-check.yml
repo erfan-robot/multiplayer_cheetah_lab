@@ -36,6 +36,7 @@ jobs:
         with:
           deno-version: v2.9.10
       - run: deno task test:runner
+      - run: deno task test:local-room-preview
       - run: deno task test:architecture
       - run: deno task plan validate
       # The verified native Godot/purr integration suite remains a local gate.
