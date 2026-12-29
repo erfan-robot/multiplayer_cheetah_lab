@@ -6,8 +6,14 @@ const profile = Deno.args[1];
 const browser = Deno.args[2] ?? "google-chrome";
 const nativeRecording = Deno.args[3];
 const nativeWitness = Deno.args[4];
-if (Boolean(nativeRecording) !== Boolean(nativeWitness)) {
-  throw Error("Native replay requires both recording and witness, or neither");
+const incompatibleRecording = Deno.args[5];
+if (
+  Boolean(nativeRecording) !== Boolean(nativeWitness) ||
+  Boolean(nativeRecording) !== Boolean(incompatibleRecording)
+) {
+  throw Error(
+    "Native replay requires recording, witness, and layout fixture, or none",
+  );
 }
 if (
   !payload || !profile ||
@@ -94,7 +100,7 @@ const child = new Deno.Command(browser, {
   stdout: "null",
   stderr: "null",
 }).spawn();
-const deadline = Date.now() + 120000;
+const deadline = Date.now() + 240000;
 async function until<T>(probe: () => Promise<T | undefined>): Promise<T> {
   while (Date.now() < deadline) {
     const value = await probe();
@@ -331,6 +337,7 @@ try {
   // test project. This tests the real native -> Web boundary, not a second
   // synthetic game or the public client transmitting a replay to a server.
   let nativeToWeb: unknown = null;
+  let layoutProven = false;
   if (nativeRecording && nativeWitness) {
     const bytes = await Deno.readFile(nativeRecording);
     const raw = await Deno.readTextFile(nativeWitness);
@@ -373,7 +380,272 @@ try {
       return {recordingBytes:native.length,checked:result.checked,differs:result.differs,hash:result.hash,otherBuild:result.otherBuild,restored:true};
     })()`);
     if (!nativeToWeb) throw Error("Missing native-Web replay evidence");
+    // Independently ask the Purr ABI to classify the genuine recording
+    // produced by the disposable native build with a different simulated field.
+    if (!incompatibleRecording) {
+      throw Error("Missing incompatible native fixture");
+    }
+    const incompatibleBytes = await Deno.readFile(incompatibleRecording);
+    if (!incompatibleBytes.length || incompatibleBytes.length > 1024 * 1024) {
+      throw Error("Malformed incompatible fixture size");
+    }
+    const layoutClass = await evalReplay(`(async()=>{${travelRead}
+      const original=travel();
+      const b=Uint8Array.from(atob(${
+      JSON.stringify(incompatibleBytes.toBase64())
+    }),x=>x.charCodeAt(0));
+      const accepted=host.ask("replay",b)===1;
+      const kind=accepted?travel().otherBuild:-1;
+      if(accepted){host.ask("replay_end");await settle();}
+      if(travel().shown!==original.shown||travel().hash!==original.hash)throw Error("Layout diagnostic changed prior live state");
+      return kind;
+    })()`);
+    if (layoutClass !== 2 && layoutClass !== -1) {
+      throw Error("Genuine altered layout did not differ");
+    }
+    layoutProven = true;
   }
+
+  // CHT-25: exercise the actual visible local file workflow, with no calls
+  // to the simulation's mutation API. All recording/playback actions use the
+  // Godot menu and actual browser file chooser/download path.
+  const uiState = () => evalReplay("window.__mimicoReplayView ?? null");
+  const uiWait = async (predicate: (v: any) => boolean, label: string) => {
+    const end = Date.now() + 20000;
+    let last: any;
+    while (Date.now() < end) {
+      last = await uiState();
+      if (last && predicate(last)) return last;
+      await delay(100);
+    }
+    throw Error(label + ": " + JSON.stringify(last));
+  };
+  const mouse = async (x: number, y: number) => {
+    await call("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      x,
+      y,
+      button: "left",
+      clickCount: 1,
+    });
+    await call("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      x,
+      y,
+      button: "left",
+      clickCount: 1,
+    });
+    await delay(150);
+  };
+  const clickReplay = async (name: string) => {
+    const v = await uiWait(
+      (v) => Boolean(v.controls?.[name]),
+      "Replay control " + name,
+    );
+    const [x, y, w, h] = v.controls[name];
+    const bounds = await evalReplay(
+      "(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()",
+    );
+    await mouse(
+      bounds[0] + (x + w / 2) * bounds[2] / v.viewport[0],
+      bounds[1] + (y + h / 2) * bounds[3] / v.viewport[1],
+    );
+  };
+  const key = async (
+    key: string,
+    code: string,
+    keyCode: number,
+    down: boolean,
+  ) =>
+    await call("Input.dispatchKeyEvent", {
+      type: down ? "rawKeyDown" : "keyUp",
+      key,
+      code,
+      windowsVirtualKeyCode: keyCode,
+      nativeVirtualKeyCode: keyCode,
+    });
+  const freshReplayPage = async () => {
+    await call("Page.navigate", { url: "about:blank" });
+    await call("Page.navigate", { url: origin + "/play/?replay-proof=1" });
+    await uiWait(
+      (v) =>
+        v.controls?.Import && !v.travel.replaying && v.position.length === 0,
+      "Fresh local replay page",
+    );
+  };
+  await freshReplayPage();
+  // Existing Solo and Leave controls are native Godot buttons in the top bar.
+  await mouse(34, 27);
+  const initialUi = await uiWait(
+    (v) => v.travel.state === 2 && v.position.length === 3,
+    "UI Solo start",
+  );
+  let pose = initialUi.position;
+  for (let i = 0; i < 20 && Math.abs(pose[0]) > 0.7; i++) {
+    const code = pose[0] < 0 ? "ArrowRight" : "ArrowLeft";
+    const n = code === "ArrowRight" ? 39 : 37;
+    await key(code, code, n, true);
+    await delay(110);
+    await key(code, code, n, false);
+    await delay(300);
+    const p = await uiState();
+    pose = p.position;
+  }
+  if (
+    Math.abs(pose[0]) > 0.9 || Math.abs(initialUi.position[0] - pose[0]) < 1
+  ) throw Error("UI movement not witnessed");
+  await key("e", "KeyE", 69, true);
+  await delay(90);
+  await key("e", "KeyE", 69, false);
+  await uiWait((v) => v.box === 1, "UI switch action");
+  await key(" ", "Space", 32, true);
+  await uiWait((v) => v.position[1] > 0.1, "UI jump");
+  await key(" ", "Space", 32, false);
+  await uiWait((v) => v.position[1] < 0.03, "UI landed");
+  // Finish the local match; the last real Purr recording remains downloadable.
+  await mouse(376, 27);
+  const ended = await uiWait(
+    (v) => v.saved?.tick > 0 && v.saved?.hash && v.position.length === 0,
+    "Finished UI match recording",
+  );
+  const downloadDir = profile + "/downloads";
+  await Deno.mkdir(downloadDir);
+  await call("Page.setDownloadBehavior", {
+    behavior: "allow",
+    downloadPath: downloadDir,
+  });
+  await clickReplay("Download");
+  const replayPath = downloadDir + "/cheetah-match.purrrec";
+  const recorded = await until(async () => {
+    try {
+      const b = await Deno.readFile(replayPath);
+      return b.length > 0 ? b : undefined;
+    } catch (e) {
+      if (e instanceof Deno.errors.NotFound) return undefined;
+      throw e;
+    }
+  });
+  // A fresh page has no previous simulation, replay or saved witness; choose
+  // the actual downloaded file using the browser's real File input.
+  await freshReplayPage();
+  const selectFile = async (file: string) => {
+    await call("Page.setInterceptFileChooserDialog", { enabled: true });
+    await clickReplay("Import");
+    const doc = await call("DOM.getDocument");
+    const node = await call("DOM.querySelector", {
+      nodeId: doc.root.nodeId,
+      selector: "#mimico-replay-file",
+    });
+    if (!node.nodeId) throw Error("Replay file chooser missing");
+    await call("DOM.setFileInputFiles", { nodeId: node.nodeId, files: [file] });
+    await call("Page.setInterceptFileChooserDialog", { enabled: false });
+  };
+  await selectFile(replayPath);
+  const imported = await uiWait(
+    (v) => v.travel.replaying && v.notice.includes("geprüft"),
+    "Fresh browser actual replay file import",
+  );
+  const firstShown = imported.travel.shown;
+  await clickReplay("PlayPause");
+  await uiWait(
+    (v) => v.travel.playing && v.travel.shown > firstShown,
+    "Replay play",
+  );
+  await clickReplay("PlayPause");
+  const paused = await uiWait(
+    (v) => v.travel.replaying && !v.travel.playing,
+    "Replay pause",
+  );
+  await delay(300);
+  if ((await uiState()).travel.shown !== paused.travel.shown) {
+    throw Error("Paused replay advanced");
+  }
+  await clickReplay("Last");
+  const loaded = await uiWait(
+    (v) =>
+      v.travel.shown === ended.saved.tick && v.travel.hash === ended.saved.hash,
+    "UI replay final confirmed hash",
+  );
+  if (
+    loaded.travel.checked !== ended.saved.tick ||
+    loaded.travel.other_build !== 0 || loaded.travel.differs !== 0 ||
+    loaded.travel.unreadable !== 0 || loaded.box !== 1
+  ) throw Error("UI recording evidence incomplete");
+  const invalidPath = downloadDir + "/invalid.purrrec";
+  await Deno.writeFile(invalidPath, new Uint8Array([1, 2, 3, 4]));
+  await selectFile(invalidPath);
+  const invalid = await uiWait(
+    (v) => v.notice.includes("abgelehnt"),
+    "Invalid replay file rejected",
+  );
+  if (
+    !invalid.travel.replaying || invalid.travel.shown !== loaded.travel.shown ||
+    invalid.travel.hash !== loaded.travel.hash
+  ) throw Error("Invalid file replaced active replay");
+  let nativeFileUi: unknown = null;
+  if (
+    nativeRecording && nativeWitness && incompatibleRecording && layoutProven
+  ) {
+    const witness = JSON.parse(await Deno.readTextFile(nativeWitness));
+    await selectFile(nativeRecording);
+    await uiWait(
+      (v) => v.travel.replaying && v.notice.includes("geprüft"),
+      "Native replay file actual browser import",
+    );
+    await clickReplay("Last");
+    const nativeLoaded = await uiWait(
+      (v) =>
+        v.travel.shown === witness.final.tick &&
+        v.travel.hash === witness.final.hash,
+      "Native replay UI final hash",
+    );
+    if (
+      nativeLoaded.travel.checked !== witness.final.tick ||
+      nativeLoaded.travel.differs !== 0 ||
+      nativeLoaded.travel.unreadable !== 0 || nativeLoaded.box !== 1
+    ) throw Error("Native replay UI verification incomplete");
+    await selectFile(incompatibleRecording);
+    const refused = await uiWait(
+      (v) => v.notice.includes("abgelehnt"),
+      "Layout incompatible file rejected",
+    );
+    if (
+      !refused.travel.replaying ||
+      refused.travel.shown !== nativeLoaded.travel.shown ||
+      refused.travel.hash !== nativeLoaded.travel.hash
+    ) throw Error("Layout-incompatible file replaced previous native replay");
+    nativeFileUi = {
+      tick: nativeLoaded.travel.shown,
+      hash: nativeLoaded.travel.hash,
+      otherBuild: nativeLoaded.travel.other_build,
+      incompatiblePreserved: true,
+    };
+  }
+  // Use CDP's normal file-drop events on the rendered browser canvas. The
+  // app receives a File object, not a byte-string or hidden command.
+  const data = { items: [], files: [replayPath], dragOperationsMask: 1 };
+  for (const type of ["dragEnter", "dragOver", "drop"]) {
+    await call("Input.dispatchDragEvent", { type, x: 400, y: 400, data });
+  }
+  await uiWait(
+    (v) => v.travel.replaying && v.notice.includes("geprüft"),
+    "Local browser file drop",
+  );
+  await clickReplay("Last");
+  await uiWait(
+    (v) =>
+      v.travel.shown === ended.saved.tick && v.travel.hash === ended.saved.hash,
+    "Dropped file confirmed final hash",
+  );
+  const localReplayUI = {
+    recordingBytes: recorded.length,
+    first: firstShown,
+    final: ended.saved,
+    verified: loaded.travel.checked,
+    invalidPreserved: true,
+    playPause: true,
+    box: loaded.box,
+  };
 
   for (
     const asset of [
@@ -399,6 +671,9 @@ try {
       smokePassed: sawPass,
       replay: webReplay,
       nativeToWeb,
+      localReplayUI,
+      nativeFileUi,
+      dragDropPassed: true,
       logs,
     }),
   );

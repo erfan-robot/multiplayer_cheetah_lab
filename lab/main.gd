@@ -13,9 +13,11 @@ var _lock_button: Button
 var _rejoin_button: Button
 var _observe_at: int = 0
 var _controls: Dictionary = {}
+@onready var _replay_panel: LabReplayPanel = $ReplayLayer/ReplayPanel
 
 func _ready() -> void:
 	add_child(_network)
+	_replay_panel.network = _network
 	add_child(_view)
 	_network.notice.connect(_show)
 	var layer: CanvasLayer = CanvasLayer.new()
@@ -83,7 +85,12 @@ func _button(title: String, action: Callable) -> Button:
 	button.text = title
 	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(_code.release_focus)
-	button.pressed.connect(action)
+	if title in ["Solo", "Host lokal", "Relay host", "Host lokal Web", "Join", "Join Lab", "Leave", "Rejoin"]:
+		button.pressed.connect(func() -> void:
+			if _replay_panel.before_session_change():
+				action.call())
+	else:
+		button.pressed.connect(action)
 	_bar.add_child(button)
 	_controls[title] = button
 	return button

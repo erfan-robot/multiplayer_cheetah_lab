@@ -174,3 +174,9 @@ Die Web-Version ist Solo-only; kein Server oder Relay wird bereitgestellt.
 [Technischer Nachweis: natives Replay und Native → Web](docs/REPLAY-VERIFICATION.md).
 CLI-/CI-Tests mit der vorhandenen Session-API, keine zusätzliche öffentliche
 Replay-Oberfläche und keine Änderung des normalen Solo-Modus.
+
+## Lokale Replay-Dateien (Solo)
+
+In einem lokalen Solo-Spiel werden die nativen Purr-Ticks aufgenommen. **Replay speichern** lädt die tatsächliche `.purrrec`-Datei im Browser herunter; nach **Leave** bleibt die letzte Aufnahme zum Speichern verfügbar. Auf dem Desktop öffnet sich ein lokaler Speicherdialog. **Replay öffnen** wählt später eine Datei aus; alternativ eine einzelne `.purrrec`-Datei auf das Browserfenster ziehen. Die Datei wird nur lokal gelesen, nie an einen Server geschickt.
+
+Der Player startet pausiert am Anfang, **Play/Pause** steuert die Wiedergabe, **Anfang/Ende** sucht den jeweiligen Tick, und **Zurück zum Spiel** beendet die Replay-Ansicht. Der Player akzeptiert nur ein passendes Datenlayout mit vollständig übereinstimmenden nativen Tick-Hashes (auch zwischen Native und Web). Ungültige, inkompatible oder zu große Dateien bleiben abgelehnt. Begrenzung: 8 MiB und 36.000 Ticks (10 Minuten bei 60 Hz). Die öffentliche Seite bleibt weiterhin Solo-only; der separate lokale WebRTC-Raumtest wird nicht verändert.
