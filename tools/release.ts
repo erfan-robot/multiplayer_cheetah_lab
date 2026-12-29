@@ -484,6 +484,49 @@ async function build(
       if (!nativeLog.split(/\r?\n/).includes("PASS replay_record")) {
         throw Error("Native cross-build recording failed");
       }
+      // Build a genuine different-layout recording from a disposable copy
+      // of the native test project, AFTER the exact release export is built.
+      // The released project and its recorded source manifest are untouched.
+      const incompatibleRecording = browserDir + "/incompatible.purrrec";
+      const incompatibleWitness = browserDir + "/incompatible.json";
+      const pawnPath = test + "/modules/player/pawn.gd";
+      const pawn = await Deno.readTextFile(pawnPath);
+      if (
+        pawn.split("func _advance(delta: float) -> void:\n").length !== 2 ||
+        pawn.includes("replay_layout_probe")
+      ) throw Error("Unexpected layout fixture source");
+      await Deno.writeTextFile(
+        pawnPath,
+        pawn.replace(
+          "func _advance(delta: float) -> void:\n",
+          "var replay_layout_probe: int = 0\n\nfunc _advance(delta: float) -> void:\n\treplay_layout_probe += 1\n",
+        ),
+      );
+      await run(editor, [
+        "--headless",
+        "--path",
+        test,
+        "--script",
+        "tests/build.gd",
+      ], { cwd: test, env: testEnv, timeout: 180000, strict: true });
+      const incompatibleLog = await run(editor, [
+        "--headless",
+        "--path",
+        test,
+        "--fixed-fps",
+        "120",
+        "--script",
+        "tests/replay_probe.gd",
+        "--",
+        "record",
+        incompatibleRecording,
+        incompatibleWitness,
+      ], { cwd: test, env: testEnv, timeout: 45000, strict: true });
+      if (!incompatibleLog.split(/\r?\n/).includes("PASS replay_record")) {
+        throw Error(
+          "Different-layout native fixture did not produce a valid recording",
+        );
+      }
       const log = await run("deno", [
         "run",
         "--no-lock",
@@ -500,7 +543,8 @@ async function build(
         browser,
         nativeRecording,
         nativeWitness,
-      ], { timeout: 150000, strict: true });
+        incompatibleRecording,
+      ], { timeout: 270000, strict: true });
       const lines = log.trim().split("\n");
       if (lines.at(-1) !== "PASS web_exported_solo") {
         throw Error("Web browser check did not pass");

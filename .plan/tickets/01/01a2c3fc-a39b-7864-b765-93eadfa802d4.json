@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c3fc-a39b-7864-b765-93eadfa802d4",
+  "number": 25,
+  "title": "Local match replay file download and import UI",
+  "kind": "feature",
+  "description": "Expose the verified native Purr recording in visible local controls. Download actual .purrrec after playing; later choose or drop a local file and replay in a fresh session. Native file dialog where feasible. No external storage, no transport activation or competing simulator.",
+  "status": "in_progress",
+  "priority": "normal",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "Owner wants to inspect and share replay files locally.",
+  "acceptance": [
+    {
+      "text": "Actual varied movement jump and switch recording downloads as .purrrec",
+      "met": true
+    },
+    {
+      "text": "Fresh browser import verifies native replay through same confirmed final tick and hash with play pause",
+      "met": true
+    },
+    {
+      "text": "Invalid and incompatible file leave existing replay intact",
+      "met": true
+    },
+    {
+      "text": "Native file dialog supported or documented limitation",
+      "met": true
+    },
+    {
+      "text": "No unexpected network requests and public default Solo preserved",
+      "met": true
+    },
+    {
+      "text": "Native and exported Web regressions green",
+      "met": false
+    }
+  ],
+  "files": [
+    "lab/main.tscn",
+    "lab/main.gd",
+    "lab/replay_panel.tscn",
+    "lab/replay_panel.gd",
+    "README.md"
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T22:47:23.803Z",
+  "updatedAt": "2026-12-29T23:06:02.460Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T22:48:51.154Z",
+    "expiresAt": "2026-12-29T23:48:51.154Z"
+  }
+}

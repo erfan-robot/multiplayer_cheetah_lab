@@ -17,6 +17,7 @@ enabled=PackedStringArray("res://addons/purr/plugin.cfg")
 
 max_players=2
 prediction=0
+debug/time_travel_seconds=10.0
 testing/start_server_flags=0
 testing/start_client_flags=0
 
