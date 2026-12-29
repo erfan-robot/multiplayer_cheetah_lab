@@ -502,6 +502,14 @@ try {
   await uiWait((v) => v.position[1] > 0.1, "UI jump");
   await key(" ", "Space", 32, false);
   await uiWait((v) => v.position[1] < 0.03, "UI landed");
+  const longRetention = await uiWait(
+    (v) => v.travel.last >= 660,
+    "Recording beyond retained 10-second history",
+  );
+  if (
+    longRetention.travel.first > 1 ||
+    longRetention.travel.last - longRetention.travel.first < 660
+  ) throw Error("Live recording lost its beginning");
   // Finish the local match; the last real Purr recording remains downloadable.
   await mouse(376, 27);
   const ended = await uiWait(
@@ -546,6 +554,11 @@ try {
     "Fresh browser actual replay file import",
   );
   const firstShown = imported.travel.shown;
+  if (firstShown > 1 || ended.saved.tick < 660) {
+    throw Error(
+      "Downloaded recording did not include its start after ten seconds",
+    );
+  }
   await clickReplay("PlayPause");
   await uiWait(
     (v) => v.travel.playing && v.travel.shown > firstShown,
@@ -672,6 +685,11 @@ try {
       replay: webReplay,
       nativeToWeb,
       localReplayUI,
+      longRetention: {
+        first: longRetention.travel.first,
+        kept: longRetention.travel.kept,
+        last: longRetention.travel.last,
+      },
       nativeFileUi,
       dragDropPassed: true,
       logs,

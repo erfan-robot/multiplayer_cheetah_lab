@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c40d-b5b3-7831-83a3-a69c9eb37448",
+  "ticketId": "01a2c3fc-a39b-7864-b765-93eadfa802d4",
+  "body": "Exact local Godot 4.7.2/Purr 0.56.0 native+Web suite passed. Actual local browser download/import/play/pause/drag-drop and compatible native file replay, invalid and genuine changed-layout rejection preserved prior replay. >10s live retention witness first0/kept64/last663, downloaded tick676 hashc6daa179492041ac verified from tick0. Native desktop dialog compiled, Windows/macOS manual chooser pending (documented). Final exact CI remains pending; no merge or deployment.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T23:06:02.547Z"
+}

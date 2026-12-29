@@ -172,11 +172,12 @@ Die Web-Version ist Solo-only; kein Server oder Relay wird bereitgestellt.
 ### Recording und Replay (CHT-24)
 
 [Technischer Nachweis: natives Replay und Native → Web](docs/REPLAY-VERIFICATION.md).
-CLI-/CI-Tests mit der vorhandenen Session-API, keine zusätzliche öffentliche
-Replay-Oberfläche und keine Änderung des normalen Solo-Modus.
+CHT-24 prüfte zunächst die vorhandene Session-API nur über CLI-/CI-Tests. Die
+separate Benutzeroberfläche aus CHT-25 ist unten beschrieben; der normale
+Solo-Modus bleibt der öffentliche Standard.
 
 ## Lokale Replay-Dateien (Solo)
 
 In einem lokalen Solo-Spiel werden die nativen Purr-Ticks aufgenommen. **Replay speichern** lädt die tatsächliche `.purrrec`-Datei im Browser herunter; nach **Leave** bleibt die letzte Aufnahme zum Speichern verfügbar. Auf dem Desktop öffnet sich ein lokaler Speicherdialog. **Replay öffnen** wählt später eine Datei aus; alternativ eine einzelne `.purrrec`-Datei auf das Browserfenster ziehen. Die Datei wird nur lokal gelesen, nie an einen Server geschickt.
 
-Der Player startet pausiert am Anfang, **Play/Pause** steuert die Wiedergabe, **Anfang/Ende** sucht den jeweiligen Tick, und **Zurück zum Spiel** beendet die Replay-Ansicht. Der Player akzeptiert nur ein passendes Datenlayout mit vollständig übereinstimmenden nativen Tick-Hashes (auch zwischen Native und Web). Ungültige, inkompatible oder zu große Dateien bleiben abgelehnt. Begrenzung: 8 MiB und 36.000 Ticks (10 Minuten bei 60 Hz). Die öffentliche Seite bleibt weiterhin Solo-only; der separate lokale WebRTC-Raumtest wird nicht verändert.
+Der Player startet pausiert am Anfang, **Play/Pause** steuert die Wiedergabe, **Anfang/Ende** sucht den jeweiligen Tick, und **Zurück zum Spiel** beendet die Replay-Ansicht. Der Player akzeptiert nur ein passendes Datenlayout mit vollständig übereinstimmenden nativen Tick-Hashes (auch zwischen Native und Web). Ungültige, inkompatible oder zu große Dateien bleiben abgelehnt. Begrenzung für gespeicherte/importierte Dateien: 8 MiB und 36.000 Ticks (10 Minuten bei 60 Hz). Purr hält die jüngsten 10 Sekunden als schnellen Zeitreise-Cache; die Aufnahme enthält trotzdem den Matchbeginn (im Browser-Test über 660 Ticks geprüft, keine 10-Minuten-Lastprüfung). Native Dateidialoge sind implementiert; die tatsächliche Dateiauswahl unter Windows/macOS ist noch nicht manuell geprüft. Die öffentliche Seite bleibt weiterhin Solo-only; der separate lokale WebRTC-Raumtest wird nicht verändert.

@@ -14,23 +14,23 @@
   "acceptance": [
     {
       "text": "Actual varied movement jump and switch recording downloads as .purrrec",
-      "met": false
+      "met": true
     },
     {
       "text": "Fresh browser import verifies native replay through same confirmed final tick and hash with play pause",
-      "met": false
+      "met": true
     },
     {
       "text": "Invalid and incompatible file leave existing replay intact",
-      "met": false
+      "met": true
     },
     {
       "text": "Native file dialog supported or documented limitation",
-      "met": false
+      "met": true
     },
     {
       "text": "No unexpected network requests and public default Solo preserved",
-      "met": false
+      "met": true
     },
     {
       "text": "Native and exported Web regressions green",
@@ -47,7 +47,7 @@
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-29T22:47:23.803Z",
-  "updatedAt": "2026-12-29T22:48:51.185Z",
+  "updatedAt": "2026-12-29T23:06:02.460Z",
   "assignee": {
     "agent": "Dot",
     "claimedAt": "2026-12-29T22:48:51.154Z",
