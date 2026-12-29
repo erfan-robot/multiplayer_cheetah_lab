@@ -5,7 +5,7 @@
   "title": "Verify Web export and server transport before hosted release",
   "kind": "task",
   "description": "User prioritizes client-hosted browser Host/Join by room code and session lock, no dedicated game simulation. The actual original pinned Cheetah Web export has proven local P2P WebRTC, guest signaling disconnect, CLOSED rejection and continued data after complete local server stop. Integrate a bounded, explicitly opted-in local test menu path and verify two real browser clients, active input/state, lock, leave and rejoin separately. Keep public Pages Solo-only until separately authorized; no VPS or managed relay. Apple Silicon native/managed relay verification is a separate device concern, not a local browser prerequisite.",
-  "status": "todo",
+  "status": "in_progress",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -39,5 +39,10 @@
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T19:53:16.736Z",
-  "updatedAt": "2026-12-29T02:50:08.752Z"
+  "updatedAt": "2026-12-29T03:46:31.797Z",
+  "assignee": {
+    "agent": "Dot",
+    "claimedAt": "2026-12-29T03:46:31.743Z",
+    "expiresAt": "2026-12-29T04:46:31.743Z"
+  }
 }

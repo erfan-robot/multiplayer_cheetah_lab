@@ -219,6 +219,14 @@ try {
   await call("Page.navigate", { url: origin + "/play/?smoke=1" });
   await until(async () => sawPass ? true : undefined);
   await delay(200);
+  const localRoomState = await call("Runtime.evaluate", {
+    expression:
+      'typeof window.__mimicoLocalRoomPort === "undefined" && typeof window.__mimicoRoomView === "undefined"',
+    returnByValue: true,
+  });
+  if (localRoomState.result?.value !== true) {
+    throw Error("Public Solo artifact unexpectedly enabled local room mode");
+  }
   for (
     const asset of [
       "index.html",

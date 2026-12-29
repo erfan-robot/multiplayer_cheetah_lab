@@ -21,6 +21,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.9.10
+      - run: deno task test:local-room-preview
       - run: deno task test:architecture
       - run: deno task plan:roadmap
       - run: deno task architecture:setup

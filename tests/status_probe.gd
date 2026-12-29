@@ -18,6 +18,16 @@ func _initialize() -> void:
 	var unknown := LabSessionStatus.from_raw({"state": 99}, "", 0, 60)
 	if not _check(solo.role_label() == "Solo" and joining.connection_label() == "Verbinde" and unknown.connection_label() == "Offline", "other role and state labels"):
 		return
+	if not _check(not LabSession.local_web_rooms_enabled(), "native never enables browser room profile"):
+		return
+	if not _check(LabSession.normalize_local_room_code(" abcd23 ") == "ABCD23", "room-code normalization"):
+		return
+	for invalid: String in ["", "127.0.0.1:7777", "ws://127.0.0.1", "ABCDEF7", "ABC01O", "ABCD 2"]:
+		if not _check(LabSession.normalize_local_room_code(invalid).is_empty(), "invalid room code"):
+			return
+	solo.local_web_host = true
+	if not _check(solo.role_label() == "Host gesperrt", "closed local room remains a host"):
+		return
 	print("PASS status")
 	quit(0)
 
