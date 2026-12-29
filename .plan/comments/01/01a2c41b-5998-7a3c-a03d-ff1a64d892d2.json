@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c41b-5998-7a3c-a03d-ff1a64d892d2",
+  "ticketId": "01a2c3fc-a39b-7864-b765-93eadfa802d4",
+  "body": "Owner approved PR #11 and normal Solo Pages release. Main 2cfef0bec4602bd654d8cfd82369f8220427f240 exact reviewed tree. Live public manifest and all listed SHA-256 assets verified; public HTML has no local-room marker, no recording fixtures published. Real browser recording after Leave, file chooser, drag/drop, playback, invalid and incompatible rejection all pass. Native FileDialog implemented and compiled; actual Windows/macOS chooser interaction not manually verified, as documented.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T23:20:56.472Z"
+}

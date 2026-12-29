@@ -5,7 +5,7 @@
   "title": "Local match replay file download and import UI",
   "kind": "feature",
   "description": "Expose the verified native Purr recording in visible local controls. Download actual .purrrec after playing; later choose or drop a local file and replay in a fresh session. Native file dialog where feasible. No external storage, no transport activation or competing simulator.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "normal",
   "labels": [],
   "properties": {},
@@ -34,7 +34,7 @@
     },
     {
       "text": "Native and exported Web regressions green",
-      "met": false
+      "met": true
     }
   ],
   "files": [
@@ -47,10 +47,28 @@
   "size": "m",
   "createdBy": "Dot",
   "createdAt": "2026-12-29T22:47:23.803Z",
-  "updatedAt": "2026-12-29T23:06:02.460Z",
-  "assignee": {
-    "agent": "Dot",
-    "claimedAt": "2026-12-29T22:48:51.154Z",
-    "expiresAt": "2026-12-29T23:48:51.154Z"
-  }
+  "updatedAt": "2026-12-29T23:20:56.466Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Owner approved PR #11 and normal Solo Pages release. Main 2cfef0bec4602bd654d8cfd82369f8220427f240 exact reviewed tree. Live public manifest and all listed SHA-256 assets verified; public HTML has no local-room marker, no recording fixtures published. Real browser recording after Leave, file chooser, drag/drop, playback, invalid and incompatible rejection all pass. Native FileDialog implemented and compiled; actual Windows/macOS chooser interaction not manually verified, as documented.",
+    "verifiedBy": "Main CI 52634807910, 52634807882, 52634807915 all success. Browser live manifest: 75,093 bytes, 687 confirmed ticks/hash1c92b18431d03db8, first0/kept71/last670, native221/hash575bd72646018dbe, incompatible preserved, drag/drop, diagnostics/external empty. All live manifest hashes matched.",
+    "changedFiles": [
+      ".plan/comments/01/01a2c40d-b5b3-7831-83a3-a69c9eb37448.json",
+      ".plan/relationships/01/01a2c3fc-a3b8-798e-9958-f3a9929f91ce.json",
+      ".plan/tickets/01/01a2c3fc-a39b-7864-b765-93eadfa802d4.json",
+      "README.md",
+      "lab/main.gd",
+      "lab/main.tscn",
+      "lab/replay_panel.gd",
+      "lab/replay_panel.gd.uid",
+      "lab/replay_panel.tscn",
+      "project.godot",
+      "tools/release.ts",
+      "tools/web-smoke.ts"
+    ],
+    "commits": [
+      "2cfef0bec4602bd654d8cfd82369f8220427f240"
+    ]
+  },
+  "completedAt": "2026-12-29T23:20:56.466Z"
 }
