@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c12e-6fd8-70e1-ae8e-518271f3facd",
+  "ticketId": "01a2be36-dec0-71b9-b345-15b62c70a8f0",
+  "body": "Exact PR8 local opt-in proof with two real browsers passed Host/Join, input/matching poses, E switch, leave/rejoin and lock with CLOSED rejection. Main CI 52484846206,52484846122,52484846239 green; public manifest exact revision shows exported Solo PASS, no external traffic/diagnostics and no preview marker. Public remains Solo only.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T09:42:55.704Z"
+}
