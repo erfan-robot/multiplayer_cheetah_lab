@@ -168,3 +168,9 @@ Archiv und Manifest werden als temporäres [Actions-Artefakt](https://github.com
 bereitgestellt. Pages baut und prüft unabhängig denselben Commit und veröffentlicht ausschließlich
 das verifizierte Browser-Payload einschließlich Manifest unter [`/play/`](https://erfan-robot.github.io/multiplayer_cheetah_lab/play/).
 Die Web-Version ist Solo-only; kein Server oder Relay wird bereitgestellt.
+
+### Recording und Replay (CHT-24)
+
+[Technischer Nachweis: natives Replay und Native → Web](docs/REPLAY-VERIFICATION.md).
+CLI-/CI-Tests mit der vorhandenen Session-API, keine zusätzliche öffentliche
+Replay-Oberfläche und keine Änderung des normalen Solo-Modus.
