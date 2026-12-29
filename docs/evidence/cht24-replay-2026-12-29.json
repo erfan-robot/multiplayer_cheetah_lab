@@ -1,0 +1,362 @@
+{
+  "base": "3a8ab51b9d60bba0db20c980f15730feafd66f3f",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "purr": "0.56.0",
+  "recordingBytes": 73146,
+  "recordingSha256": "987afe677d20a8c9d93b47ed832413f54ec7c12d905e374f7f401dc9ee142d63",
+  "witnessSha256": "77ca6026a22daf149033193369e13a730997e709770baef4d6901fc5b5393c3f",
+  "native": {
+    "bytes": 73146,
+    "final": {
+      "actor": 1,
+      "beacon_phase": 41,
+      "changes": 1,
+      "direction": [
+        0.0,
+        0.0
+      ],
+      "hash": "575bd72646018dbe",
+      "position": [
+        -1.33333325386047,
+        0.0029999241232872,
+        0.0
+      ],
+      "remaining": 0,
+      "tick": 221,
+      "vertical": 0.0
+    },
+    "samples": [
+      {
+        "actor": 0,
+        "beacon_phase": 1,
+        "changes": 0,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "d574ac42c90f4d94",
+        "position": [
+          -2.5,
+          0.0,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 1,
+        "vertical": 0.0
+      },
+      {
+        "actor": 0,
+        "beacon_phase": 26,
+        "changes": 0,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "6d7c13d803333081",
+        "position": [
+          -2.5,
+          0.0,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 26,
+        "vertical": 0.0
+      },
+      {
+        "actor": 0,
+        "beacon_phase": 52,
+        "changes": 0,
+        "direction": [
+          1.0,
+          0.0
+        ],
+        "hash": "4671e407e677826d",
+        "position": [
+          -0.333333224058151,
+          0.00299995858222246,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 52,
+        "vertical": 0.0
+      },
+      {
+        "actor": 0,
+        "beacon_phase": 70,
+        "changes": 0,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "d3b7cf09179d968e",
+        "position": [
+          -0.24999988079071,
+          0.00299998465925455,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 70,
+        "vertical": 0.0
+      },
+      {
+        "actor": 1,
+        "beacon_phase": 89,
+        "changes": 1,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "9e4423e8a1d95281",
+        "position": [
+          -0.24999988079071,
+          0.0029999790713191,
+          0.0
+        ],
+        "remaining": 6,
+        "tick": 89,
+        "vertical": 0.0
+      },
+      {
+        "actor": 1,
+        "beacon_phase": 102,
+        "changes": 1,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "780f21592fe54db9",
+        "position": [
+          -0.24999988079071,
+          1.12244427204132,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 102,
+        "vertical": 3.16666531562805
+      },
+      {
+        "actor": 1,
+        "beacon_phase": 131,
+        "changes": 1,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "8a93a44ce0db4adf",
+        "position": [
+          -0.24999988079071,
+          0.236332386732101,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 131,
+        "vertical": -6.50000238418579
+      },
+      {
+        "actor": 1,
+        "beacon_phase": 143,
+        "changes": 1,
+        "direction": [
+          -1.0,
+          0.0
+        ],
+        "hash": "7f13ea26d211f797",
+        "position": [
+          -1.24999988079071,
+          0.00300000980496407,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 143,
+        "vertical": 0.0
+      },
+      {
+        "actor": 1,
+        "beacon_phase": 41,
+        "changes": 1,
+        "direction": [
+          0.0,
+          0.0
+        ],
+        "hash": "575bd72646018dbe",
+        "position": [
+          -1.33333325386047,
+          0.0029999241232872,
+          0.0
+        ],
+        "remaining": 0,
+        "tick": 221,
+        "vertical": 0.0
+      }
+    ],
+    "start": 1,
+    "sampleCount": 221
+  },
+  "browserRuns": [
+    {
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "replay": {
+        "start": {
+          "state": 3,
+          "first": 44,
+          "last": 44,
+          "shown": 44,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "df1b8a5f6d6314cb"
+        },
+        "final": {
+          "state": 3,
+          "first": 44,
+          "last": 148,
+          "shown": 148,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "70c0c94d4913227c"
+        },
+        "replay": {
+          "state": 4,
+          "first": 44,
+          "last": 148,
+          "shown": 148,
+          "checked": 148,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "70c0c94d4913227c"
+        },
+        "recordingBytes": 99442,
+        "samples": 105,
+        "restored": {
+          "state": 3,
+          "first": 44,
+          "last": 148,
+          "shown": 148,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "70c0c94d4913227c"
+        }
+      },
+      "nativeToWeb": null,
+      "diagnostics": [],
+      "external": [],
+      "smokePassed": true
+    },
+    {
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "replay": {
+        "start": {
+          "state": 3,
+          "first": 39,
+          "last": 39,
+          "shown": 39,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "03c03e9162ac0783"
+        },
+        "final": {
+          "state": 3,
+          "first": 39,
+          "last": 143,
+          "shown": 143,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "9a056e197dd9a685"
+        },
+        "replay": {
+          "state": 4,
+          "first": 39,
+          "last": 143,
+          "shown": 143,
+          "checked": 143,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "9a056e197dd9a685"
+        },
+        "recordingBytes": 99442,
+        "samples": 105,
+        "restored": {
+          "state": 3,
+          "first": 39,
+          "last": 143,
+          "shown": 143,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "hash": "9a056e197dd9a685"
+        }
+      },
+      "nativeToWeb": null,
+      "diagnostics": [],
+      "external": [],
+      "smokePassed": true
+    },
+    {
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "replay": {
+        "start": {
+          "state": 3,
+          "first": 55,
+          "last": 55,
+          "shown": 55,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "otherBuild": 0,
+          "hash": "e4c92dbd6487cffb"
+        },
+        "final": {
+          "state": 3,
+          "first": 55,
+          "last": 159,
+          "shown": 159,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "otherBuild": 0,
+          "hash": "6f7dd7ddb783d07b"
+        },
+        "replay": {
+          "state": 4,
+          "first": 55,
+          "last": 159,
+          "shown": 159,
+          "checked": 159,
+          "differs": 0,
+          "unreadable": 0,
+          "otherBuild": 0,
+          "hash": "6f7dd7ddb783d07b"
+        },
+        "recordingBytes": 99442,
+        "samples": 105,
+        "restored": {
+          "state": 3,
+          "first": 55,
+          "last": 159,
+          "shown": 159,
+          "checked": 0,
+          "differs": 0,
+          "unreadable": 0,
+          "otherBuild": 0,
+          "hash": "6f7dd7ddb783d07b"
+        }
+      },
+      "nativeToWeb": {
+        "recordingBytes": 73146,
+        "checked": 221,
+        "differs": 0,
+        "hash": "575bd72646018dbe",
+        "otherBuild": 1,
+        "restored": true
+      },
+      "diagnostics": [],
+      "external": [],
+      "smokePassed": true
+    }
+  ],
+  "originalNativeSuitePassed": true
+}

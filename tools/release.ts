@@ -464,6 +464,26 @@ async function build(
         dir: cache,
         prefix: "web-browser-",
       });
+      // Re-create the bounded native recording from the already-tested build.
+      // Keep it in the transient browser directory, never in the payload.
+      const nativeRecording = browserDir + "/native.purrrec";
+      const nativeWitness = browserDir + "/native.json";
+      const nativeLog = await run(editor, [
+        "--headless",
+        "--path",
+        test,
+        "--fixed-fps",
+        "120",
+        "--script",
+        "tests/replay_probe.gd",
+        "--",
+        "record",
+        nativeRecording,
+        nativeWitness,
+      ], { cwd: test, env: testEnv, timeout: 45000, strict: true });
+      if (!nativeLog.split(/\r?\n/).includes("PASS replay_record")) {
+        throw Error("Native cross-build recording failed");
+      }
       const log = await run("deno", [
         "run",
         "--no-lock",
@@ -478,6 +498,8 @@ async function build(
         artifact,
         browserDir + "/profile",
         browser,
+        nativeRecording,
+        nativeWitness,
       ], { timeout: 150000, strict: true });
       const lines = log.trim().split("\n");
       if (lines.at(-1) !== "PASS web_exported_solo") {

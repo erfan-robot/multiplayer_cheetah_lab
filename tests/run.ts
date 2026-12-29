@@ -203,6 +203,37 @@ async function runBaseline(): Promise<void> {
       "PASS native_geometry",
     );
     await finish(probe("solo", 0), 45000, "solo");
+    console.log("REPLAY NATIVE");
+    for (const id of ["a", "b"]) {
+      const recording = temp + "/replay-" + id + ".purrrec";
+      const witness = temp + "/replay-" + id + ".json";
+      const replay = (mode: "record" | "verify") =>
+        start(
+          "--fixed-fps",
+          "120",
+          "--script",
+          "tests/replay_probe.gd",
+          "--",
+          mode,
+          recording,
+          witness,
+        );
+      await finish(replay("record"), 45000, undefined, "PASS replay_record");
+      await finish(replay("verify"), 45000, undefined, "PASS replay_verify");
+    }
+    const a = await Deno.readFile(temp + "/replay-a.purrrec");
+    const b = await Deno.readFile(temp + "/replay-b.purrrec");
+    if (
+      a.length === 0 || a.length !== b.length ||
+      !a.every((byte, i) => byte === b[i])
+    ) {
+      throw new Error("Independent native recordings differ");
+    }
+    if (
+      await Deno.readTextFile(temp + "/replay-a.json") !==
+        await Deno.readTextFile(temp + "/replay-b.json")
+    ) throw new Error("Independent replay state witnesses differ");
+    console.log("PASS replay_pair");
     for (let mode = 0; mode < 5; mode++) {
       console.log("MODE", mode);
       const host = probe("host", mode);
