@@ -5,7 +5,7 @@
   "title": "Prepare clean static Web build and optional Pages game deployment",
   "kind": "task",
   "description": "Turn the verified local Web probe into a repeatable gated Web artifact. Investigate expected native WASM GDExtension diagnostics without altering vendor binaries; keep precise allowlist only if necessary. Check browser rendering and solo via CI; provide /play/ Pages layout but do not deploy publicly until owner approves. Do not mix backend/relay verification.",
-  "status": "in_progress",
+  "status": "done",
   "priority": "high",
   "labels": [],
   "properties": {},
@@ -14,18 +14,24 @@
   "acceptance": [
     {
       "text": "Reproducible Web artifact with manifest and browser test",
-      "met": false
+      "met": true
     },
     {
       "text": "Expected diagnostics resolved or narrowly documented",
-      "met": false
+      "met": true
     },
     {
       "text": "Explicit approved public publication gate",
-      "met": false
+      "met": true
     }
   ],
   "createdBy": "Dot",
   "createdAt": "2026-12-28T20:19:02.014Z",
-  "updatedAt": "2026-12-28T20:28:31.279Z"
+  "updatedAt": "2026-12-29T01:52:17.019Z",
+  "assignee": null,
+  "outcome": {
+    "summary": "Approved Solo-only public Pages build deployed from dc9f56f61c7fbffdd18c17b86076f6269745277a. Clean verified native+Web smoke, zero diagnostics/external network; Web preset excludes only native purr.gdextension, no vendor binary changes. Public /play/ and revision-stamped manifest verified; no hosted transport or relay. Owner visual review remains open in follow-up.",
+    "verifiedBy": "Main CI runs 52427881223 (Pages build/deploy), 52427881152 (Deno), 52427881187 (Linux/Web) successful. Live HTTP200 /play/ and /play/manifest.json; all 39 payload files match size/SHA-256; manifest exact merged revision; nativeSuite PASS, exportedSolo PASS, browser smokePassed true, diagnostics/external empty."
+  },
+  "completedAt": "2026-12-29T01:52:17.019Z"
 }

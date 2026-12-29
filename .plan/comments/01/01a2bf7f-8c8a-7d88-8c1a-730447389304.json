@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf7f-8c8a-7d88-8c1a-730447389304",
+  "ticketId": "01a2be4e-72fe-79fb-aa2a-2a936d575ecd",
+  "body": "Approved Solo-only public Pages build deployed from dc9f56f61c7fbffdd18c17b86076f6269745277a. Clean verified native+Web smoke, zero diagnostics/external network; Web preset excludes only native purr.gdextension, no vendor binary changes. Public /play/ and revision-stamped manifest verified; no hosted transport or relay. Owner visual review remains open in follow-up.",
+  "author": "Dot",
+  "createdAt": "2026-12-29T01:52:17.034Z"
+}

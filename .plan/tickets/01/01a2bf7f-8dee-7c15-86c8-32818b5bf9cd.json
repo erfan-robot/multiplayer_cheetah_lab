@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2bf7f-8dee-7c15-86c8-32818b5bf9cd",
+  "number": 22,
+  "title": "Owner browser Solo playtest and next-step prioritization",
+  "kind": "task",
+  "description": "Owner tests the current public Solo browser demo at https://erfan-robot.github.io/multiplayer_cheetah_lab/play/ on their device. Start Solo, move with arrows, jump with Space, approach and switch the box with E; record whether controls, visibility and interaction work and any specific issues. Use the actual feedback and tested revision to agree the next technical or visual task. CHT-18 transport and CHT-19 staging remain separate, no backend or multiplayer changes here.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": "01a2be36-de07-728c-b446-5fb733f28669",
+  "why": "Prioritize the next steps using the owner's actual browser experience, not assumed feedback.",
+  "acceptance": [
+    {
+      "text": "Owner tests movement, jump and switch and records observed results/issues with build revision",
+      "met": false
+    },
+    {
+      "text": "Agree one next technical or visual priority from actual feedback",
+      "met": false
+    },
+    {
+      "text": "No invented owner feedback or backend/relay changes",
+      "met": false
+    }
+  ],
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T01:52:17.390Z",
+  "updatedAt": "2026-12-29T01:52:25.157Z"
+}
