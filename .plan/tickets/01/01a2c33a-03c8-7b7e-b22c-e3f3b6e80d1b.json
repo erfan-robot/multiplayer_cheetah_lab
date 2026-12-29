@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "01a2c33a-03c8-7b7e-b22c-e3f3b6e80d1b",
+  "number": 24,
+  "title": "Verify native Cheetah recording and replay in the lab",
+  "kind": "task",
+  "description": "Prove the pinned Godot Cheetah MVP can record confirmed input and replay the actual movement and switch simulation locally. Keep the existing deterministic tests and all current game routes.",
+  "status": "todo",
+  "priority": "high",
+  "labels": [],
+  "properties": {},
+  "parentId": null,
+  "why": "The lab is the smallest real integration to establish a reusable recording contract before considering a combat port.",
+  "acceptance": [
+    {
+      "text": "Inspect pinned Godot runtime recording/time-travel APIs and exact compatibility",
+      "met": false
+    },
+    {
+      "text": "Two independent native Solo recordings from scripted varying input, movement, jump and switch reproduce the same confirmed state and checksum per sampled tick",
+      "met": false
+    },
+    {
+      "text": "Save actual .purrrec and reopen in a fresh local session, verify seek, end state and mismatch/rejection behavior",
+      "met": false
+    },
+    {
+      "text": "Probe actual exported Web runtime separately, report any unavailable APIs honestly",
+      "met": false
+    },
+    {
+      "text": "Existing native and browser suites remain green, offline/local-only, no public multiplayer or changes to default gameplay",
+      "met": false
+    }
+  ],
+  "files": [
+    "tests",
+    "modules/simulation",
+    "docs"
+  ],
+  "size": "m",
+  "createdBy": "Dot",
+  "createdAt": "2026-12-29T19:14:48.904Z",
+  "updatedAt": "2026-12-29T19:14:48.904Z"
+}
